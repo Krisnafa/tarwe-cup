@@ -1121,16 +1121,13 @@
     const bottomNav = document.getElementById("bottomNav");
     const subEl = document.getElementById("headerSub");
     const headerActions = document.querySelector(".header-actions");
-    const appEl = document.getElementById("app");
     if (!state || currentScene !== "GAME") {
-      if (appEl) appEl.classList.add("no-nav-mode");
       topStats.classList.add("hidden");
       bottomNav.classList.add("hidden");
       if (headerActions) headerActions.classList.add("hidden");
       subEl.textContent = "Piala Agustusan Antar-RW • By Gamer ID 62";
       return;
     }
-    if (appEl) appEl.classList.remove("no-nav-mode");
     if (headerActions) headerActions.classList.remove("hidden");
     topStats.classList.remove("hidden");
     bottomNav.classList.remove("hidden");
@@ -1791,78 +1788,72 @@
     const posCost = state.facilities.poskamling * 160000;
 
     main.innerHTML = `
-      <div class="card card-grow pc-home-split" style="justify-content:space-between;overflow-y:auto;">
-        <div class="pc-col-stack">
-          <div>
-            <div class="cal-strip">
-              <span>📅 <strong>${monthName} ${state.year}</strong> • Minggu ke-${state.weekInMonth}/4</span>
-              <span class="cal-pill">⏳ ${monthsToAug} Bln ke RW Cup</span>
-            </div>
-
-            <div class="card-title" style="margin-bottom:4px;">
-              <span>🤝 Laga Persahabatan & Pemanasan</span>
-              <span class="badge">XI Rtg ${teamRating} • Stm ${avgStam}%</span>
-            </div>
-
-            <div class="jersey-matchup-box" style="padding:6px 8px;margin-bottom:5px;">
-              <div class="jersey-row">
-                <div class="jersey-side">
-                  ${renderJerseySvg(state.userKit, state.rwNumber || "TM")}
-                  <div class="jersey-team-name">${state.userShortRw}</div>
-                </div>
-                <div class="vs-center-col">
-                  <div class="vs-badge">VS</div>
-                  <div class="vs-week-pill">Uji Coba</div>
-                </div>
-                <div class="jersey-side">
-                  ${renderJerseySvg(friendlyOpp.kit, oppNum)}
-                  <div class="jersey-team-name">${friendlyOpp.shortName}</div>
-                </div>
-              </div>
-              <div class="next-match-sub">Lawan: ${friendlyOpp.name} (Rtg ${friendlyOpp.rating}) • Saweran & Latih Skill</div>
-            </div>
-
-            <div class="grid-2" style="margin-bottom:6px;">
-              <button class="btn" style="padding:7px 8px;font-size:11px;" id="btnFriendlyMatch">⚽ Main Uji Coba (-Rp 25rb)</button>
-              <button class="btn btn-amber" style="padding:7px 8px;font-size:11px;" id="btnNextWeek">⏭️ Lanjut Minggu Depan</button>
-            </div>
+      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
+        <div>
+          <div class="cal-strip">
+            <span>📅 <strong>${monthName} ${state.year}</strong> • Minggu ke-${state.weekInMonth}/4</span>
+            <span class="cal-pill">⏳ ${monthsToAug} Bln ke RW Cup</span>
           </div>
 
-          <div>
-            <div class="card-title" style="margin-bottom:4px;">
-              <span>🏗️ Upgrade Fasilitas Kampung</span>
-              <span class="badge">🏆 ${state.trophies.length} Trofi</span>
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>🤝 Laga Persahabatan & Pemanasan</span>
+            <span class="badge">XI Rtg ${teamRating} • Stm ${avgStam}%</span>
+          </div>
+
+          <div class="jersey-matchup-box" style="padding:6px 8px;margin-bottom:5px;">
+            <div class="jersey-row">
+              <div class="jersey-side">
+                ${renderJerseySvg(state.userKit, state.rwNumber || "TM")}
+                <div class="jersey-team-name">${state.userShortRw}</div>
+              </div>
+              <div class="vs-center-col">
+                <div class="vs-badge">VS</div>
+                <div class="vs-week-pill">Uji Coba</div>
+              </div>
+              <div class="jersey-side">
+                ${renderJerseySvg(friendlyOpp.kit, oppNum)}
+                <div class="jersey-team-name">${friendlyOpp.shortName}</div>
+              </div>
             </div>
-            <div class="facility-grid" style="margin-bottom:0;">
-              <div class="fac-card">
-                <div class="fac-title">⚽ Lapangan</div>
-                <div class="fac-lvl">Lv.${state.facilities.pitch} (+Skill)</div>
-                <button class="fac-btn" id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
-              </div>
-              <div class="fac-card">
-                <div class="fac-title">🏪 Sponsor</div>
-                <div class="fac-lvl">Lv.${state.facilities.sponsor} (+Kas/W)</div>
-                <button class="fac-btn" id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
-              </div>
-              <div class="fac-card">
-                <div class="fac-title">🛖 Poskamling</div>
-                <div class="fac-lvl">Lv.${state.facilities.poskamling} (+Stm)</div>
-                <button class="fac-btn" id="btnUpPos">Up ${formatRp(posCost)}</button>
-              </div>
+            <div class="next-match-sub">Lawan: ${friendlyOpp.name} (Rtg ${friendlyOpp.rating}) • Saweran & Latih Skill</div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:6px;">
+            <button class="btn" style="padding:7px 8px;font-size:11px;" id="btnFriendlyMatch">⚽ Main Uji Coba (-Rp 25rb)</button>
+            <button class="btn btn-amber" style="padding:7px 8px;font-size:11px;" id="btnNextWeek">⏭️ Lanjut Minggu Depan</button>
+          </div>
+
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>🏗️ Upgrade Fasilitas Kampung</span>
+            <span class="badge">🏆 ${state.trophies.length} Trofi</span>
+          </div>
+          <div class="facility-grid">
+            <div class="fac-card">
+              <div class="fac-title">⚽ Lapangan</div>
+              <div class="fac-lvl">Lv.${state.facilities.pitch} (+Skill)</div>
+              <button class="fac-btn" id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
+            </div>
+            <div class="fac-card">
+              <div class="fac-title">🏪 Sponsor</div>
+              <div class="fac-lvl">Lv.${state.facilities.sponsor} (+Kas/W)</div>
+              <button class="fac-btn" id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
+            </div>
+            <div class="fac-card">
+              <div class="fac-title">🛖 Poskamling</div>
+              <div class="fac-lvl">Lv.${state.facilities.poskamling} (+Stm)</div>
+              <button class="fac-btn" id="btnUpPos">Up ${formatRp(posCost)}</button>
             </div>
           </div>
         </div>
 
-        <div class="pc-col-stack">
+        <div>
           ${renderKampungDioramaSvg()}
-          <div>
-            <div class="card-title" style="margin-bottom:4px;">🧰 Aktivitas Warga & Cari Dana</div>
-            <div class="grid-2">
-              <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnFundraise">🎪 Bazar & Jimpitan<br><span style="font-size:9px;color:#6ee7b7;">+Kas Warga (1 Minggu)</span></button>
-              <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnKopi">☕ Ngopi Bareng Warga<br><span style="font-size:9px;color:var(--muted);">-Rp 50rb (+12% Moral)</span></button>
-              <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnDrink">💧 Beli Air Dus<br><span style="font-size:9px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span></button>
-              <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnEvent">🎲 Cek Situasi Kampung<br><span style="font-size:9px;color:#fde047;">Event Acak Warga</span></button>
-            </div>
+          <div class="card-title" style="margin-bottom:4px;">🧰 Aktivitas Warga & Cari Dana</div>
+          <div class="grid-2">
+            <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnFundraise">🎪 Bazar & Jimpitan<br><span style="font-size:9px;color:#6ee7b7;">+Kas Warga (1 Minggu)</span></button>
+            <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnKopi">☕ Ngopi Bareng Warga<br><span style="font-size:9px;color:var(--muted);">-Rp 50rb (+12% Moral)</span></button>
+            <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnDrink">💧 Beli Air Dus<br><span style="font-size:9px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span></button>
+            <button class="btn btn-sec" style="padding:5px 7px;font-size:10.5px;" id="btnEvent">🎲 Cek Situasi Kampung<br><span style="font-size:9px;color:#fde047;">Event Acak Warga</span></button>
           </div>
         </div>
       </div>
@@ -2991,35 +2982,31 @@
     }
 
     main.innerHTML = `
-      <div class="card card-grow pc-live-split">
-        <div class="pc-live-left">
-          <div class="card-title">
-            <span>🔴 LIVE RW CUP • ${TACTICS[state.tactic].short}</span>
-            <span class="badge">${phaseBadge}</span>
-          </div>
-          <div class="scoreboard">
-            <div style="width:38%;font-size:12px;font-weight:800;">${state.userShortRw}</div>
-            <div class="score-num">${m.userScore} - ${m.oppScore}</div>
-            <div style="width:38%;font-size:12px;font-weight:800;">${m.opp.shortName}</div>
-          </div>
-          <canvas id="pitchCanvas"></canvas>
+      <div class="card card-grow">
+        <div class="card-title">
+          <span>🔴 LIVE RW CUP • ${TACTICS[state.tactic].short}</span>
+          <span class="badge">${phaseBadge}</span>
+        </div>
+        <div class="scoreboard">
+          <div style="width:38%;font-size:12px;font-weight:800;">${state.userShortRw}</div>
+          <div class="score-num">${m.userScore} - ${m.oppScore}</div>
+          <div style="width:38%;font-size:12px;font-weight:800;">${m.opp.shortName}</div>
+        </div>
+        <canvas id="pitchCanvas"></canvas>
 
-          <div class="speed-bar" style="margin-bottom:0;">
-            <span class="speed-label">⏱️ Tempo Teks:</span>
-            <div class="speed-group">
-              <button type="button" class="speed-btn ${curSpeed === 3000 ? "active" : ""}" data-speed="3000">3 detik</button>
-              <button type="button" class="speed-btn ${curSpeed === 2000 ? "active" : ""}" data-speed="2000">2 detik</button>
-              <button type="button" class="speed-btn ${curSpeed === 1000 ? "active" : ""}" data-speed="1000">1 detik</button>
-            </div>
+        <div class="speed-bar">
+          <span class="speed-label">⏱️ Tempo Teks:</span>
+          <div class="speed-group">
+            <button type="button" class="speed-btn ${curSpeed === 3000 ? "active" : ""}" data-speed="3000">3 detik</button>
+            <button type="button" class="speed-btn ${curSpeed === 2000 ? "active" : ""}" data-speed="2000">2 detik</button>
+            <button type="button" class="speed-btn ${curSpeed === 1000 ? "active" : ""}" data-speed="1000">1 detik</button>
           </div>
         </div>
 
-        <div class="pc-live-right">
-          <div class="match-feed">
-            ${m.logs.map((l) => `<div class="log-item">${l}</div>`).join("")}
-          </div>
-          ${actionArea}
+        <div class="match-feed">
+          ${m.logs.map((l) => `<div class="log-item">${l}</div>`).join("")}
         </div>
+        ${actionArea}
       </div>
     `;
 
