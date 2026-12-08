@@ -24,7 +24,7 @@
   const TACTICS = {
     POSSESSION: {
       id: "POSSESSION",
-      label: "🎯 Tiki-Taka Kampung (Penguasaan Bola)",
+      label: "Tiki-Taka Kampung (Penguasaan Bola)",
       short: "Tiki-Taka",
       counters: "LOW_BLOCK",
       counteredBy: "HIGH_PRESS",
@@ -34,7 +34,7 @@
     },
     HIGH_PRESS: {
       id: "HIGH_PRESS",
-      label: "🔥 Gegenpressing Karang Taruna (Tekan Atas)",
+      label: "Gegenpressing Karang Taruna (Tekan Atas)",
       short: "High Press",
       counters: "POSSESSION",
       counteredBy: "COUNTER_ATTACK",
@@ -44,7 +44,7 @@
     },
     COUNTER_ATTACK: {
       id: "COUNTER_ATTACK",
-      label: "⚡ Serangan Balik Kilat (Direct Ball)",
+      label: "Serangan Balik Kilat (Direct Ball)",
       short: "Counter Attack",
       counters: "HIGH_PRESS",
       counteredBy: "LOW_BLOCK",
@@ -54,7 +54,7 @@
     },
     LOW_BLOCK: {
       id: "LOW_BLOCK",
-      label: "🛡️ Parkir Traktor (Bertahan Total)",
+      label: "Parkir Traktor (Bertahan Total)",
       short: "Parkir Traktor",
       counters: "COUNTER_ATTACK",
       counteredBy: "POSSESSION",
@@ -180,7 +180,7 @@
   // Event acak situasi kampung yang banyak, variatif, dan gokil!
   const RANDOM_EVENTS = [
     {
-      title: "📢 Patungan Jimpitan Warga",
+      title: "Patungan Jimpitan Warga",
       desc: "Ibu-ibu PKK dan warga keliling narik jimpitan beras & recehan buat nambahin uang kas tim RW.",
       options: [
         { text: "Terima & Ucapkan Terima Kasih (+Rp 150.000, Moral +5%)", cash: 150000, morale: 5 },
@@ -188,7 +188,7 @@
       ]
     },
     {
-      title: "🏍️ Striker Izin Nganter Galon",
+      title: "Striker Izin Nganter Galon",
       desc: "Menjelang latihan sore, Agus Knalpot dipanggil bos depot air buat nganter 15 galon mendadak ke blok ujung.",
       options: [
         { text: "Izinkan Aja, Biar Tetap Akur (Moral +6%, Stamina -4)", cash: 0, morale: 6, staminaDelta: -4 },
@@ -196,7 +196,7 @@
       ]
     },
     {
-      title: "🌧️ Lapangan Becek Habis Hujan",
+      title: "Lapangan Becek Habis Hujan",
       desc: "Lapangan desa tergenang air di kotak penalti. Panitia bingung mau lanjut latihan atau kerja bakti dulu.",
       options: [
         { text: "Ajak Skuad Kerja Bakti Serok Air (Moral +10%, Stamina -6)", cash: 0, morale: 10, staminaDelta: -6 },
@@ -204,7 +204,7 @@
       ]
     },
     {
-      title: "🕵️ Tawaran 'Sabun' Oknum Bandar",
+      title: "Tawaran 'Sabun'Oknum Bandar",
       desc: "Orang tak dikenal pakai kacamata hitam di warung kopi nawarin duit supaya tim kamu sengaja ngalah di laga berikutnya.",
       options: [
         { text: "Tolak Mentah-Mentah! Harga Diri RW! (Moral +12%)", cash: 0, morale: 12 },
@@ -212,7 +212,7 @@
       ]
     },
     {
-      title: "🍲 Traktiran Bubur Kacang Ijo",
+      title: "Traktiran Bubur Kacang Ijo",
       desc: "Warung Pojok ngasih diskon borongan bubur kacang ijo + ketan hitam buat pemulihan fisik pemain.",
       options: [
         { text: "Borong Buat Satu Tim (-Rp 80.000, Stamina +12, Moral +6%)", cash: -80000, morale: 6, staminaDelta: 12 },
@@ -220,7 +220,7 @@
       ]
     },
     {
-      title: "🐕 Kejar-Kejaran Sama Anjing Galak Pak Haji",
+      title: "Kejar-Kejaran Sama Anjing Galak Pak Haji",
       desc: "Saat jogging pagi keliling kampung, anjing herder Pak Haji lepas dari kandang dan ngejar seluruh pemain inti!",
       options: [
         { text: "Jadikan Latihan Sprint Dadakan! (Skill +0.08, Stamina -8)", cash: 0, morale: 4, skillDelta: 0.08, staminaDelta: -8 },
@@ -228,7 +228,7 @@
       ]
     },
     {
-      title: "🎤 Dangdutan Hajatan Tetangga Sebelah",
+      title: "Dangdutan Hajatan Tetangga Sebelah",
       desc: "Tenda hajatan nikahan nutupin separuh jalan menuju lapangan dan biduannya nyanyi lagu koplo kenceng banget.",
       options: [
         { text: "Ikut Nyawer Sekalian Promosi Tim (-Rp 60.000, Moral +11%)", cash: -60000, morale: 11 },
@@ -236,7 +236,7 @@
       ]
     },
     {
-      title: "⚽ Bola Nyangkut di Genteng Rumah Bu RT",
+      title: "Bola Nyangkut di Genteng Rumah Bu RT",
       desc: "Tendangan geledek Rizky Galon melenceng jauh dan mecahin pot bunga sekaligus nyangkut di atap rumah Bu RT!",
       options: [
         { text: "Ganti Rugi Pot & Minta Maaf Baik-Baik (-Rp 65.000, Moral +5%)", cash: -65000, morale: 5 },
@@ -244,7 +244,7 @@
       ]
     },
     {
-      title: "🧙‍♂️ Dukun Bola Kampung Tawarkan Jimat",
+      title: "Dukun Bola Kampung Tawarkan Jimat",
       desc: "Mbah Karso datang bawa air kendi yang katanya sudah dijampi-jampi biar gawang tim kita anti kebobolan.",
       options: [
         { text: "Beli Buat Nambah PD Pemain (-Rp 70.000, Moral +9%)", cash: -70000, morale: 9 },
@@ -252,7 +252,7 @@
       ]
     },
     {
-      title: "📱 Tantangan Konten TikTok dari RW Sebelah",
+      title: "Tantangan Konten TikTok dari RW Sebelah",
       desc: "Anak-anak muda RW sebelah bikin video sindiran soal skill juggling pemain kampung kita yang katanya kaku kayak kanebo kering.",
       options: [
         { text: "Bales Bikin Video Latihan Keras! (Skill +0.09, Stamina -7)", cash: 0, morale: 6, skillDelta: 0.09, staminaDelta: -7 },
@@ -260,7 +260,7 @@
       ]
     },
     {
-      title: "🐓 Ayam Jago Aduan Masuk Tengah Lapangan",
+      title: "Ayam Jago Aduan Masuk Tengah Lapangan",
       desc: "Latihan sore bubar mendadak karena dua ayam jago warga masuk lapangan dan tarung sengit di titik penalti.",
       options: [
         { text: "Tonton Sambil Analisis Kelincahan Kaki (Moral +7%, Skill +0.04)", cash: 0, morale: 7, skillDelta: 0.04 },
@@ -268,7 +268,7 @@
       ]
     },
     {
-      title: "🥤 Sponsor Dadakan Warung Es Teh Jumbo",
+      title: "Sponsor Dadakan Warung Es Teh Jumbo",
       desc: "Juragan Es Teh Jumbo pinggir jalan nawarin kerja sama pasang spanduk di pinggir lapangan latihan.",
       options: [
         { text: "Pasang Spanduk & Bagi Es Teh Gratis (+Rp 130.000, Stamina +8)", cash: 130000, morale: 5, staminaDelta: 8 },
@@ -276,7 +276,7 @@
       ]
     },
     {
-      title: "🔌 Mati Lampu Pas Nobar Liga Champions",
+      title: "Mati Lampu Pas Nobar Liga Champions",
       desc: "Nobar di poskamling mendadak gelap gulita pas menit ke-89 karena token listrik habis dan belum ada yang isi.",
       options: [
         { text: "Patungan Isi Token & Beli Kacang Rebus (-Rp 45.000, Moral +10%)", cash: -45000, morale: 10 },
@@ -284,7 +284,7 @@
       ]
     },
     {
-      title: "👟 Sepatu Bola Kiper Jebol Menganga",
+      title: "Sepatu Bola Kiper Jebol Menganga",
       desc: "Sepatu kesayangan Bang Udin sobek bagian depannya pas latihan menendang gawang, bunyinya kayak mulut buaya.",
       options: [
         { text: "Belikan Sepatu Baru di Pasar (-Rp 110.000, Skill +0.07, Moral +6%)", cash: -110000, morale: 6, skillDelta: 0.07 },
@@ -292,7 +292,7 @@
       ]
     },
     {
-      title: "🚑 Razia Knalpot Brong Lewat Depan Lapangan",
+      title: "Razia Knalpot Brong Lewat Depan Lapangan",
       desc: "Pak Polisi patroli lewat depan lapangan, beberapa pemain yang motornya berisik langsung panik ngumpetin motor di kebun singkong.",
       options: [
         { text: "Bantu Ngumpetin Motor Sambil Pemanasan (Moral +8%, Stamina -4)", cash: 0, morale: 8, staminaDelta: -4 },
@@ -496,10 +496,10 @@
       const inMatch = Boolean(liveMatch && !liveMatch.paused);
       const volScale = inMatch ? 1.2 : 0.8;
 
-      if (bassNote > 0) {
+      if (bassNote >0) {
         playTone(bassNote, bassNote * 0.98, 0.24, "triangle", 0.6 * volScale, "bgm", 0);
       }
-      if (step % 2 === 0 && leadNote > 0) {
+      if (step % 2 === 0 && leadNote >0) {
         playTone(leadNote, leadNote, 0.18, "sine", 0.32 * volScale, "bgm", 0.04);
       }
       if (step % 2 === 1) {
@@ -515,58 +515,26 @@
     if (!audioPrefs.muted) {
       ensureAudioContext();
       SFX.click();
-      showToast("🔊 Suara KERAS (SFX + BGM) AKTIF!");
+      showToast("Suara KERAS (SFX + BGM) AKTIF!");
     } else {
       if (bgmBus && audioCtx) bgmBus.gain.setValueAtTime(0, audioCtx.currentTime);
       if (sfxBus && audioCtx) sfxBus.gain.setValueAtTime(0, audioCtx.currentTime);
-      showToast("🔇 Suara dimatikan");
+      showToast("Suara dimatikan");
     }
     updateAudioQuickButton();
   }
 
   function updateAudioQuickButton() {
-    const btn = document.getElementById("btnQuickAudio");
-    if (!btn) return;
-    btn.textContent = audioPrefs.muted ? "🔇" : "🔊";
-    btn.title = audioPrefs.muted ? "Aktifkan Suara (SFX & BGM)" : "Mute Suara (SFX & BGM)";
+    // Tombol audio dipindahkan ke popup Pengaturan pojok kanan atas
   }
 
   function injectAudioStylesAndControls() {
-    if (!document.getElementById("tarweAudioStyle")) {
-      const style = document.createElement("style");
-      style.id = "tarweAudioStyle";
-      style.textContent = `
-        .btn-audio-quick {
-          background: #16a34a;
-          color: #ffffff;
-          border: 1px solid #4ade80;
-          border-radius: 7px;
-          padding: 4px 8px;
-          font-size: 12px;
-          font-weight: 800;
-          cursor: pointer;
-          line-height: 1.1;
-        }
-        .btn-audio-quick:active { transform: scale(0.95); }
-      `;
-      document.head.appendChild(style);
+    if (!window._tarweAudioPointerBound) {
+      window._tarweAudioPointerBound = true;
+      document.addEventListener("pointerdown", () => {
+        ensureAudioContext();
+      }, { passive: true });
     }
-
-    const headerActions = document.querySelector(".header-actions");
-    if (headerActions && !document.getElementById("btnQuickAudio")) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "btnQuickAudio";
-      btn.className = "btn-audio-quick";
-      btn.textContent = audioPrefs.muted ? "🔇" : "🔊";
-      btn.title = "Toggle Suara Keras (SFX & BGM)";
-      btn.onclick = toggleMuteAudio;
-      headerActions.prepend(btn);
-    }
-
-    document.addEventListener("pointerdown", () => {
-      ensureAudioContext();
-    }, { passive: true });
   }
 
   function showToast(msg) {
@@ -593,14 +561,14 @@
   function getAvgStarterStamina() {
     const xi = getStartingEleven();
     if (!xi.length) return 75;
-    return Math.round(xi.reduce((sum, p) => sum + p.stamina, 0) / xi.length);
+    return Math.round(xi.reduce((sum, p) =>sum + p.stamina, 0) / xi.length);
   }
 
   // Menghitung Overall Murni Skuad (65 - 68+ poin dengan ketelitian desimal)
   function getBaseSquadOverall() {
     if (!state || !state.players || !state.players.length) return 66.5;
     const xi = getStartingEleven();
-    const avg = xi.reduce((sum, p) => sum + Number(p.skill || 66), 0) / xi.length;
+    const avg = xi.reduce((sum, p) =>sum + Number(p.skill || 66), 0) / xi.length;
     return Number(avg.toFixed(1));
   }
 
@@ -609,7 +577,7 @@
     if (state && state.rivalRatings && typeof state.rivalRatings[rivalId] === "number") {
       return Number(state.rivalRatings[rivalId].toFixed(1));
     }
-    const r = RIVALS.find((x) => x.id === rivalId);
+    const r = RIVALS.find((x) =>x.id === rivalId);
     return r ? Number(r.rating.toFixed(1)) : 66.0;
   }
 
@@ -700,14 +668,14 @@
     const cond = evaluateTacticCondition(userTacKey);
 
     let baseBonus = 0;
-    let matchupLabel = `⚖️ Duel Taktik Seimbang (${uTac.short} vs ${oTac.short})`;
+    let matchupLabel = `Duel Taktik Seimbang (${uTac.short} vs ${oTac.short})`;
 
     if (uTac.counters === oTac.id) {
       baseBonus = 9;
-      matchupLabel = `✅ COUNTER BERHASIL! ${uTac.short} membongkar ${oTac.short} lawan (+9)`;
+      matchupLabel = `COUNTER BERHASIL! ${uTac.short} membongkar ${oTac.short} lawan (+9)`;
     } else if (uTac.counteredBy === oTac.id) {
       baseBonus = -8;
-      matchupLabel = `⚠️ TERKENA COUNTER! ${uTac.short} kewalahan hadapi ${oTac.short} lawan (-8)`;
+      matchupLabel = `TERKENA COUNTER! ${uTac.short} kewalahan hadapi ${oTac.short} lawan (-8)`;
     }
 
     const totalBonus = baseBonus + cond.penalty;
@@ -719,7 +687,7 @@
     }
 
     return {
-      status: cond.penalty < 0 ? "STRAINED" : totalBonus > 0 ? "COUNTER_WIN" : totalBonus < 0 ? "COUNTER_LOSE" : "NEUTRAL",
+      status: cond.penalty < 0 ? "STRAINED" : totalBonus >0 ? "COUNTER_WIN" : totalBonus < 0 ? "COUNTER_LOSE" : "NEUTRAL",
       bonus: totalBonus,
       cond,
       label: summary
@@ -739,15 +707,15 @@
         badge: "LOGISTIK STAMINA",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
-              <rect x="20" y="42" width="44" height="36" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
-              <rect x="20" y="42" width="44" height="10" rx="2" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
-              <line x1="42" y1="42" x2="42" y2="78" stroke="#0f172a" stroke-width="2.5"/>
-              <polygon points="74,40 100,40 96,78 78,78" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-              <polygon class="vec-water-wave" points="76,54 98,54 95,76 79,76" fill="#0ea5e9"/>
-              <line x1="72" y1="40" x2="102" y2="40" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
-              <path class="vec-drop-1" d="M84 12 C84 12 78 21 78 25 A6 6 0 0 0 90 25 C90 21 84 12 84 12 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
-              <path class="vec-drop-2" d="M97 18 C97 18 93 24 93 27 A4 4 0 0 0 101 27 C101 24 97 18 97 18 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
+              <rect x="20"y="42"width="44"height="36"rx="4"fill="#38bdf8"stroke="#0f172a"stroke-width="3"/>
+              <rect x="20"y="42"width="44"height="10"rx="2"fill="#0284c7"stroke="#0f172a"stroke-width="3"/>
+              <line x1="42"y1="42"x2="42"y2="78"stroke="#0f172a"stroke-width="2.5"/>
+              <polygon points="74,40 100,40 96,78 78,78"fill="#ffffff"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
+              <polygon class="vec-water-wave"points="76,54 98,54 95,76 79,76"fill="#0ea5e9"/>
+              <line x1="72"y1="40"x2="102"y2="40"stroke="#0f172a"stroke-width="3.5"stroke-linecap="round"/>
+              <path class="vec-drop-1"d="M84 12 C84 12 78 21 78 25 A6 6 0 0 0 90 25 C90 21 84 12 84 12 Z"fill="#0284c7"stroke="#0f172a"stroke-width="2.5"/>
+              <path class="vec-drop-2"d="M97 18 C97 18 93 24 93 27 A4 4 0 0 0 101 27 C101 24 97 18 97 18 Z"fill="#38bdf8"stroke="#0f172a"stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -759,12 +727,12 @@
         badge: "LATIHAN TAKTIK & FISIK",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="34,68 46,34 58,68" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="30" y="68" width="32" height="6" rx="2" fill="#ea580c" stroke="#0f172a" stroke-width="2.5"/>
-              <circle class="vec-cup-rock" cx="82" cy="54" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-              <polygon points="82,45 89,50 86,59 78,59 75,50" fill="#0f172a"/>
-              <polygon class="vec-star-pulse" points="62,22 65,28 72,28 66,32 68,39 62,35 56,39 58,32 52,28 59,28" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
+              <polygon points="34,68 46,34 58,68"fill="#f97316"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
+              <rect x="30"y="68"width="32"height="6"rx="2"fill="#ea580c"stroke="#0f172a"stroke-width="2.5"/>
+              <circle class="vec-cup-rock"cx="82"cy="54"r="15"fill="#ffffff"stroke="#0f172a"stroke-width="3"/>
+              <polygon points="82,45 89,50 86,59 78,59 75,50"fill="#0f172a"/>
+              <polygon class="vec-star-pulse"points="62,22 65,28 72,28 66,32 68,39 62,35 56,39 58,32 52,28 59,28"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -776,16 +744,16 @@
         badge: "TERAPI TUKANG URUT",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 58 L64 58 L78 44 L94 52 L76 74 L24 74 Z" fill="#fdba74" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="56" y="54" width="14" height="20" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 58 L64 58 L78 44 L94 52 L76 74 L24 74 Z"fill="#fdba74"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
+              <rect x="56"y="54"width="14"height="20"rx="3"fill="#ffffff"stroke="#0f172a"stroke-width="2.5"/>
               <g class="vec-hand-press">
-                <rect x="44" y="20" width="32" height="18" rx="9" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
-                <line x1="52" y1="30" x2="52" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="60" y1="30" x2="60" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="68" y1="30" x2="68" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="44"y="20"width="32"height="18"rx="9"fill="#fbbf24"stroke="#0f172a"stroke-width="3"/>
+                <line x1="52"y1="30"x2="52"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
+                <line x1="60"y1="30"x2="60"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
+                <line x1="68"y1="30"x2="68"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
               </g>
-              <polygon class="vec-pain-spark" points="88,22 91,29 98,32 91,35 88,42 85,35 78,32 85,29" fill="#10b981" stroke="#0f172a" stroke-width="2"/>
+              <polygon class="vec-pain-spark"points="88,22 91,29 98,32 91,35 88,42 85,35 78,32 85,29"fill="#10b981"stroke="#0f172a"stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -797,15 +765,15 @@
         badge: "KEKOMPAKAN WARGA",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
-              <path class="vec-steam-1" d="M48 34 Q43 26 48 18" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
-              <path class="vec-steam-2" d="M66 34 Q71 26 66 18" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
+              <path class="vec-steam-1"d="M48 34 Q43 26 48 18"fill="none"stroke="#9a3412"stroke-width="3.5"stroke-linecap="round"/>
+              <path class="vec-steam-2"d="M66 34 Q71 26 66 18"fill="none"stroke="#9a3412"stroke-width="3.5"stroke-linecap="round"/>
               <g class="vec-cup-rock">
-                <path d="M80 46 H90 A8 8 0 0 1 90 62 H80" fill="none" stroke="#0f172a" stroke-width="3.5"/>
-                <path d="M36 42 H80 V64 A16 16 0 0 1 64 80 H52 A16 16 0 0 1 36 64 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-                <rect x="38" y="48" width="40" height="8" fill="#78350f"/>
+                <path d="M80 46 H90 A8 8 0 0 1 90 62 H80"fill="none"stroke="#0f172a"stroke-width="3.5"/>
+                <path d="M36 42 H80 V64 A16 16 0 0 1 64 80 H52 A16 16 0 0 1 36 64 Z"fill="#ffffff"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
+                <rect x="38"y="48"width="40"height="8"fill="#78350f"/>
               </g>
-              <rect x="28" y="80" width="60" height="6" rx="3" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="28"y="80"width="60"height="6"rx="3"fill="#f97316"stroke="#0f172a"stroke-width="2.5"/>
             </svg>
           </div>
         `,
@@ -817,16 +785,16 @@
         badge: "KABAR KAMPUNG",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
-              <circle class="vec-star-pulse" cx="26" cy="28" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
-              <circle class="vec-star-pulse" cx="94" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
+              <circle class="vec-star-pulse"cx="26"cy="28"r="5"fill="#facc15"stroke="#0f172a"stroke-width="2"/>
+              <circle class="vec-star-pulse"cx="94"cy="64"r="5"fill="#38bdf8"stroke="#0f172a"stroke-width="2"/>
               <g class="vec-dice-spin">
-                <rect x="38" y="24" width="44" height="44" rx="10" fill="#a855f7" stroke="#0f172a" stroke-width="3.5"/>
-                <circle cx="50" cy="36" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="70" cy="36" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="60" cy="46" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="50" cy="56" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                <circle cx="70" cy="56" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <rect x="38"y="24"width="44"height="44"rx="10"fill="#a855f7"stroke="#0f172a"stroke-width="3.5"/>
+                <circle cx="50"cy="36"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
+                <circle cx="70"cy="36"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
+                <circle cx="60"cy="46"r="4.5"fill="#fde047"stroke="#0f172a"stroke-width="1.5"/>
+                <circle cx="50"cy="56"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
+                <circle cx="70"cy="56"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
               </g>
             </svg>
           </div>
@@ -888,58 +856,58 @@
     let pattern = "";
     if (kit.stripe === "vertical") {
       pattern = `
-        <rect x="34" y="20" width="9" height="68" fill="${s}" opacity="0.92"/>
-        <rect x="57" y="20" width="9" height="68" fill="${s}" opacity="0.92"/>
+        <rect x="34"y="20"width="9"height="68"fill="${s}"opacity="0.92"/>
+        <rect x="57"y="20"width="9"height="68"fill="${s}"opacity="0.92"/>
       `;
     } else if (kit.stripe === "hoops") {
       pattern = `
-        <rect x="24" y="36" width="52" height="9" fill="${s}" opacity="0.92"/>
-        <rect x="24" y="56" width="52" height="9" fill="${s}" opacity="0.92"/>
+        <rect x="24"y="36"width="52"height="9"fill="${s}"opacity="0.92"/>
+        <rect x="24"y="56"width="52"height="9"fill="${s}"opacity="0.92"/>
       `;
     } else if (kit.stripe === "chest") {
       pattern = `
-        <rect x="24" y="32" width="52" height="22" fill="${s}" opacity="0.92"/>
+        <rect x="24"y="32"width="52"height="22"fill="${s}"opacity="0.92"/>
       `;
     } else if (kit.stripe === "solid") {
       pattern = `
-        <rect x="25" y="18" width="6" height="70" fill="${s}" opacity="0.85"/>
-        <rect x="69" y="18" width="6" height="70" fill="${s}" opacity="0.85"/>
+        <rect x="25"y="18"width="6"height="70"fill="${s}"opacity="0.85"/>
+        <rect x="69"y="18"width="6"height="70"fill="${s}"opacity="0.85"/>
       `;
     } else {
       pattern = `
-        <polygon points="24,24 38,20 76,76 62,88" fill="${s}" opacity="0.92"/>
+        <polygon points="24,24 38,20 76,76 62,88"fill="${s}"opacity="0.92"/>
       `;
     }
 
     return `
-      <svg class="jersey-svg" viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg">
+      <svg class="jersey-svg"viewBox="0 0 100 96"xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="${clipId}">
             <path d="M28 16 L40 12 Q50 20 60 12 L72 16 L92 32 L81 47 L72 40 L72 88 L28 88 L28 40 L19 47 L8 32 Z"/>
           </clipPath>
         </defs>
         <path d="M28 16 L40 12 Q50 20 60 12 L72 16 L92 32 L81 47 L72 40 L72 88 L28 88 L28 40 L19 47 L8 32 Z"
-              fill="${p}" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+              fill="${p}"stroke="#0f172a"stroke-width="2.5"stroke-linejoin="round"/>
         <g clip-path="url(#${clipId})">
           ${pattern}
         </g>
-        <path d="M40 12 Q50 22 60 12" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M40 12 Q50 22 60 12"fill="none"stroke="${c}"stroke-width="4.5"stroke-linecap="round"/>
       </svg>
     `;
   }
 
   function renderRwCupTrophySvg() {
     return `
-      <svg width="54" height="58" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
-        <path d="M25 22 H14 C10 22 10 38 18 42 L28 46" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M65 22 H76 C80 22 80 38 72 42 L62 46" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M24 14 H66 L61 46 C59 56 52 61 45 61 C38 61 31 56 29 46 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M31 19 H37 L34 45 H29 Z" fill="#fef08a" opacity="0.85"/>
-        <polygon points="45,25 48,32 55,32 49,37 51,44 45,40 39,44 41,37 35,32 42,32" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-        <rect x="40" y="61" width="10" height="14" fill="#d97706" stroke="#0f172a" stroke-width="2.5"/>
-        <path d="M31 75 H59 L63 83 H27 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-        <rect x="23" y="83" width="44" height="9" rx="2" fill="#1e293b" stroke="#fde047" stroke-width="2"/>
-        <text x="45" y="89.5" text-anchor="middle" fill="#fde047" font-size="6.5" font-weight="900" font-family="sans-serif">RW CUP</text>
+      <svg width="54"height="58"viewBox="0 0 90 96"xmlns="http://www.w3.org/2000/svg"style="display:block;margin:0 auto;">
+        <path d="M25 22 H14 C10 22 10 38 18 42 L28 46"fill="none"stroke="#f59e0b"stroke-width="4.5"stroke-linecap="round"/>
+        <path d="M65 22 H76 C80 22 80 38 72 42 L62 46"fill="none"stroke="#f59e0b"stroke-width="4.5"stroke-linecap="round"/>
+        <path d="M24 14 H66 L61 46 C59 56 52 61 45 61 C38 61 31 56 29 46 Z"fill="#fbbf24"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
+        <path d="M31 19 H37 L34 45 H29 Z"fill="#fef08a"opacity="0.85"/>
+        <polygon points="45,25 48,32 55,32 49,37 51,44 45,40 39,44 41,37 35,32 42,32"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
+        <rect x="40"y="61"width="10"height="14"fill="#d97706"stroke="#0f172a"stroke-width="2.5"/>
+        <path d="M31 75 H59 L63 83 H27 Z"fill="#f59e0b"stroke="#0f172a"stroke-width="2.5"stroke-linejoin="round"/>
+        <rect x="23"y="83"width="44"height="9"rx="2"fill="#1e293b"stroke="#fde047"stroke-width="2"/>
+        <text x="45"y="89.5"text-anchor="middle"fill="#fde047"font-size="6.5"font-weight="900"font-family="sans-serif">RW CUP</text>
       </svg>
     `;
   }
@@ -950,7 +918,7 @@
 
   function manualSaveGame() {
     if (!state) {
-      showToast("⚠️ Daftarkan tim dulu sebelum Save!");
+      showToast("Daftarkan tim dulu sebelum Save!");
       return;
     }
     const payload = {
@@ -959,14 +927,14 @@
     };
     localStorage.setItem(MANUAL_SAVE_KEY, JSON.stringify(payload));
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    showToast(`💾 Game tersimpan (${state.userShortRw} • ${getStageShortLabel(state.stage)})`);
+    showToast(`Game tersimpan (${state.userShortRw} • ${getStageShortLabel(state.stage)})`);
   }
 
   function manualLoadGame() {
     const rawManual = localStorage.getItem(MANUAL_SAVE_KEY);
     const rawAuto = localStorage.getItem(SAVE_KEY);
     if (!rawManual && !rawAuto) {
-      showToast("❌ Belum ada data simpanan!");
+      showToast("Belum ada data simpanan!");
       return;
     }
     try {
@@ -975,12 +943,12 @@
       if (rawManual) {
         const parsed = JSON.parse(rawManual);
         loadedState = parsed.data || parsed;
-        timeLabel = parsed.savedAt ? ` (${parsed.savedAt})` : "";
+        timeLabel = parsed.savedAt ? `(${parsed.savedAt})` : "";
       } else {
         loadedState = JSON.parse(rawAuto);
       }
       if (!loadedState || !loadedState.userTeamName || !loadedState.bracket) {
-        showToast("❌ File simpanan tidak valid!");
+        showToast("File simpanan tidak valid!");
         return;
       }
       if (!loadedState.rivalRatings) loadedState.rivalRatings = initRivalRatings();
@@ -993,9 +961,9 @@
       state = loadedState;
       saveGame();
       render();
-      showToast(`📂 Save dimuat: ${state.userShortRw}${timeLabel}`);
+      showToast(`Save dimuat: ${state.userShortRw}${timeLabel}`);
     } catch (e) {
-      showToast("❌ Gagal memuat data simpanan!");
+      showToast("Gagal memuat data simpanan!");
     }
   }
 
@@ -1037,7 +1005,7 @@
       if (!parsed.friendlyOppId) parsed.friendlyOppId = RIVALS[1].id;
       if (!Array.isArray(parsed.topScorers)) parsed.topScorers = [];
       if (!Array.isArray(parsed.topAssists)) parsed.topAssists = [];
-      if (parsed.players && !parsed.players.some((p) => typeof p.isStarter === "boolean")) {
+      if (parsed.players && !parsed.players.some((p) =>typeof p.isStarter === "boolean")) {
         parsed.players.forEach((p, i) => {
           p.isStarter = i < 11;
         });
@@ -1066,7 +1034,7 @@
 
   function buildTournamentBracket(userTeamObj) {
     const getRivalRef = (id) => {
-      const r = RIVALS.find((x) => x.id === id);
+      const r = RIVALS.find((x) =>x.id === id);
       return { id: r.id, shortName: r.shortName, name: r.name, isUser: false };
     };
 
@@ -1216,16 +1184,16 @@
 
   function recordGoalStat(playerName, teamShort, goalsDelta, assistsDelta) {
     if (!state || !playerName) return;
-    if (goalsDelta > 0) {
-      let row = state.topScorers.find((x) => x.name === playerName && x.team === teamShort);
+    if (goalsDelta >0) {
+      let row = state.topScorers.find((x) =>x.name === playerName && x.team === teamShort);
       if (!row) {
         row = { name: playerName, team: teamShort, count: 0 };
         state.topScorers.push(row);
       }
       row.count += goalsDelta;
     }
-    if (assistsDelta > 0) {
-      let rowA = state.topAssists.find((x) => x.name === playerName && x.team === teamShort);
+    if (assistsDelta >0) {
+      let rowA = state.topAssists.find((x) =>x.name === playerName && x.team === teamShort);
       if (!rowA) {
         rowA = { name: playerName, team: teamShort, count: 0 };
         state.topAssists.push(rowA);
@@ -1236,8 +1204,8 @@
 
   function simulateAiKnockoutMatch(matchSlot) {
     if (!matchSlot || matchSlot.played || !matchSlot.home || !matchSlot.away) return null;
-    const homeRival = RIVALS.find((r) => r.id === matchSlot.home.id);
-    const awayRival = RIVALS.find((r) => r.id === matchSlot.away.id);
+    const homeRival = RIVALS.find((r) =>r.id === matchSlot.home.id);
+    const awayRival = RIVALS.find((r) =>r.id === matchSlot.away.id);
     const hRtg = homeRival ? getRivalRating(homeRival.id) : 66.5;
     const aRtg = awayRival ? getRivalRating(awayRival.id) : 66.5;
 
@@ -1247,9 +1215,9 @@
 
     let penNote = "";
     let winner = null;
-    if (homeGoals > awayGoals) {
+    if (homeGoals >awayGoals) {
       winner = matchSlot.home;
-    } else if (awayGoals > homeGoals) {
+    } else if (awayGoals >homeGoals) {
       winner = matchSlot.away;
     } else {
       const homePen = Math.random() < 0.5;
@@ -1308,7 +1276,7 @@
     if (!slot) return null;
     const oppRef = slot.home && slot.home.isUser ? slot.away : slot.home;
     if (!oppRef) return null;
-    return RIVALS.find((r) => r.id === oppRef.id) || RIVALS[0];
+    return RIVALS.find((r) =>r.id === oppRef.id) || RIVALS[0];
   }
 
   function advanceKnockoutBracketAfterUserMatch(slot, userWon, userGoals, oppGoals, penNote) {
@@ -1433,14 +1401,14 @@
   }
 
   function getStartingEleven() {
-    const starters = state.players.filter((p) => p.isStarter);
+    const starters = state.players.filter((p) =>p.isStarter);
     if (starters.length === 11) return starters;
-    const sorted = [...state.players].sort((a, b) => (b.isStarter ? 1 : 0) - (a.isStarter ? 1 : 0) || b.skill - a.skill);
+    const sorted = [...state.players].sort((a, b) =>(b.isStarter ? 1 : 0) - (a.isStarter ? 1 : 0) || b.skill - a.skill);
     return sorted.slice(0, 11);
   }
 
   function getBenchPlayers() {
-    const xiIds = new Set(getStartingEleven().map((p) => p.id));
+    const xiIds = new Set(getStartingEleven().map((p) =>p.id));
     return state.players.filter((p) => !xiIds.has(p.id));
   }
 
@@ -1448,10 +1416,10 @@
     const xi = getStartingEleven();
     const active = xi.filter((p) => !p.injured);
     if (active.length === 0) return 45;
-    const avgSkill = active.reduce((acc, p) => acc + p.skill, 0) / xi.length;
+    const avgSkill = active.reduce((acc, p) =>acc + p.skill, 0) / xi.length;
     const avgStam = getAvgStarterStamina();
     const moraleBonus = (state.morale - 70) * 0.14;
-    const stamFactor = avgStam < 45 ? -7 : avgStam > 80 ? 2 : 0;
+    const stamFactor = avgStam < 45 ? -7 : avgStam >80 ? 2 : 0;
     const tacticBonus = oppTactic ? evaluateTacticMatchup(state.tactic, oppTactic).bonus : evaluateTacticCondition(state.tactic).penalty;
     return Number((avgSkill + moraleBonus + stamFactor + tacticBonus).toFixed(1));
   }
@@ -1467,17 +1435,17 @@
   }
 
   function showWeeklyRecapModal(recap) {
-    const moraleColor = recap.moraleDelta < 0 ? "#f87171" : recap.moraleDelta > 0 ? "#34d399" : "#94a3b8";
-    const moraleSign = recap.moraleDelta > 0 ? "+" : "";
-    const ovrSign = recap.userOvrDelta > 0 ? "+" : "";
-    const ovrColor = recap.userOvrDelta > 0 ? "#34d399" : recap.userOvrDelta < 0 ? "#f87171" : "#94a3b8";
+    const moraleColor = recap.moraleDelta < 0 ? "#f87171" : recap.moraleDelta >0 ? "#34d399" : "#94a3b8";
+    const moraleSign = recap.moraleDelta >0 ? "+" : "";
+    const ovrSign = recap.userOvrDelta >0 ? "+" : "";
+    const ovrColor = recap.userOvrDelta >0 ? "#34d399" : recap.userOvrDelta < 0 ? "#f87171" : "#94a3b8";
 
     let monthlyHtml = "";
     if (recap.isNewMonth && recap.monthlyOvrList && recap.monthlyOvrList.length) {
       const rows = recap.monthlyOvrList
         .map((item) => {
-          const dSign = item.delta > 0 ? "+" : "";
-          const dCol = item.delta > 0 ? "#34d399" : item.delta < 0 ? "#f87171" : "#94a3b8";
+          const dSign = item.delta >0 ? "+" : "";
+          const dCol = item.delta >0 ? "#34d399" : item.delta < 0 ? "#f87171" : "#94a3b8";
           return `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 6px;border-radius:5px;background:${item.isUser ? "rgba(16,185,129,0.14)" : "rgba(15,23,42,0.55)"};font-size:10.5px;">
               <span style="font-weight:${item.isUser ? "800" : "600"};color:${item.isUser ? "#fde047" : "#e2e8f0"};">
@@ -1495,7 +1463,7 @@
       monthlyHtml = `
         <div style="margin-top:8px;padding:7px;border-radius:8px;background:rgba(30,41,59,0.85);border:1px solid #475569;">
           <div style="font-size:10.5px;font-weight:800;color:#fde047;margin-bottom:5px;">
-            📊 Update Overall Bulanan Semua RW (${recap.newMonthName} ${recap.newYear})
+             Update Overall Bulanan Semua RW (${recap.newMonthName} ${recap.newYear})
           </div>
           <div style="display:flex;flex-direction:column;gap:3px;max-height:138px;overflow-y:auto;">
             ${rows}
@@ -1506,32 +1474,32 @@
 
     const augustAlert = recap.isAugustStart
       ? `<div style="margin-top:8px;padding:7px;border-radius:8px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;color:#fde047;font-size:11px;font-weight:800;text-align:center;">
-          🏆 AGUSTUS ${recap.newYear} TIBA! Turnamen Resmi RW Cup Resmi Dimulai!
+           AGUSTUS ${recap.newYear} TIBA! Turnamen Resmi RW Cup Resmi Dimulai!
          </div>`
       : "";
 
     showModal(`
       <div style="text-align:center;margin-bottom:8px;">
-        <div style="font-size:28px;margin-bottom:2px;">📅</div>
+        <div class="badge"style="margin-bottom:4px;font-size:10px;padding:2px 8px;">LAPORAN PEKANAN</div>
         <h3 style="font-size:15px;color:#fff;">Rekap Pekanan • ${recap.newMonthName} ${recap.newYear} (W${recap.newWeek})</h3>
         <p style="font-size:10.5px;color:var(--muted);">Laporan perkembangan kampung & skuad minggu ini</p>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:5px;background:var(--bg);padding:9px;border-radius:9px;border:1px solid var(--border);font-size:11.5px;">
         <div style="display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);">💰 Pemasukan Sponsor:</span>
+          <span style="color:var(--muted);">Pemasukan Sponsor:</span>
           <strong style="color:#34d399;">+${formatRp(recap.sponsorIncome)}</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);">⚡ Pemulihan Stamina:</span>
+          <span style="color:var(--muted);">Pemulihan Stamina:</span>
           <strong style="color:#38bdf8;">+${recap.stamRec}%</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);">📈 Overall ${state.userShortRw}:</span>
+          <span style="color:var(--muted);">Overall ${state.userShortRw}:</span>
           <strong style="color:${ovrColor};">${recap.newUserOvr.toFixed(1)} (${ovrSign}${recap.userOvrDelta.toFixed(2)})</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);">🔥 Perubahan Moral:</span>
+          <span style="color:var(--muted);">Perubahan Moral:</span>
           <strong style="color:${moraleColor};">${state.morale}% (${moraleSign}${recap.moraleDelta}%)</strong>
         </div>
         <div style="font-size:10px;color:${recap.isIdleSkip ? "#fca5a5" : "#6ee7b7"};margin-top:2px;line-height:1.35;border-top:1px dashed #334155;padding-top:4px;">
@@ -1542,7 +1510,7 @@
       ${monthlyHtml}
       ${augustAlert}
 
-      <button class="btn" style="margin-top:10px;" id="btnCloseWeeklyRecap">Siap Lanjutkan! 👍</button>
+      <button class="btn"style="margin-top:10px;"id="btnCloseWeeklyRecap">Siap Lanjutkan!</button>
     `);
 
     const btnClose = document.getElementById("btnCloseWeeklyRecap");
@@ -1577,10 +1545,10 @@
       const drop = 5 + Math.floor(Math.random() * 4);
       moraleDelta = -drop;
       state.morale = Math.max(15, state.morale - drop);
-      moraleReason = `⚠️ Pemain bosan & jenuh karena minggu ini tidak ada latihan, uji coba, maupun acara kumpul warga (-${drop}% Moral).`;
+      moraleReason = `Pemain bosan & jenuh karena minggu ini tidak ada latihan, uji coba, maupun acara kumpul warga (-${drop}% Moral).`;
     } else {
       moraleDelta = 0;
-      moraleReason = "✅ Aktivitas tim minggu ini menjaga kekompakan skuad tetap stabil.";
+      moraleReason = "Aktivitas tim minggu ini menjaga kekompakan skuad tetap stabil.";
     }
 
     state.weeklyTrainedCount = 0;
@@ -1601,11 +1569,11 @@
     let monthlyOvrList = [];
 
     state.weekInMonth += 1;
-    if (state.weekInMonth > 4) {
+    if (state.weekInMonth >4) {
       state.weekInMonth = 1;
       state.monthIdx += 1;
       isNewMonth = true;
-      if (state.monthIdx > 11) {
+      if (state.monthIdx >11) {
         state.monthIdx = 0;
         state.year += 1;
       }
@@ -1654,9 +1622,9 @@
         monthlyOvrList
       });
     } else if (isAugustStart) {
-      showToast(`🏆 AGUSTUS ${state.year} TIBA! Turnamen Resmi RW Cup Dimulai!`);
+      showToast(`AGUSTUS ${state.year} TIBA! Turnamen Resmi RW Cup Dimulai!`);
     } else {
-      showToast(`📅 ${MONTHS_ID[state.monthIdx]} ${state.year} W${state.weekInMonth} (+${formatRp(sponsorIncome)})`);
+      showToast(` ${MONTHS_ID[state.monthIdx]} ${state.year} W${state.weekInMonth} (+${formatRp(sponsorIncome)})`);
     }
   }
 
@@ -1705,26 +1673,26 @@
 
   function renderVectorGameLogoSvg() {
     return `
-      <svg width="290" height="175" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.45));">
+      <svg width="290"height="175"viewBox="0 0 320 190"xmlns="http://www.w3.org/2000/svg"style="display:block;max-width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.45));">
         <path d="M160 12 L252 34 L240 116 C234 150 198 172 160 182 C122 172 86 150 80 116 L68 34 Z"
-              fill="#064e3b" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+              fill="#064e3b"stroke="#0f172a"stroke-width="5"stroke-linejoin="round"/>
         <path d="M160 20 L242 40 L231 113 C226 142 194 162 160 171 C126 162 94 142 89 113 L78 40 Z"
-              fill="#10b981" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="160" cy="54" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
-        <polygon points="160,41 171,49 167,62 153,62 149,49" fill="#0f172a"/>
-        <line x1="160" y1="32" x2="160" y2="41" stroke="#0f172a" stroke-width="2.5"/>
-        <line x1="181" y1="47" x2="171" y2="49" stroke="#0f172a" stroke-width="2.5"/>
-        <line x1="174" y1="71" x2="167" y2="62" stroke="#0f172a" stroke-width="2.5"/>
-        <line x1="146" y1="71" x2="153" y2="62" stroke="#0f172a" stroke-width="2.5"/>
-        <line x1="139" y1="47" x2="149" y2="49" stroke="#0f172a" stroke-width="2.5"/>
-        <polygon points="114,50 117,56 124,56 118,60 120,67 114,63 108,67 110,60 104,56 111,56" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
-        <polygon points="206,50 209,56 216,56 210,60 212,67 206,63 200,67 202,60 196,56 203,56" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
-        <rect x="24" y="80" width="272" height="42" rx="10" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/>
-        <text x="160" y="108" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="900" font-family="sans-serif" letter-spacing="1.5">TARWE FOOTBALL</text>
-        <rect x="74" y="118" width="172" height="26" rx="7" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
-        <text x="160" y="136" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" font-family="sans-serif" letter-spacing="4">MANAGER</text>
-        <rect x="114" y="149" width="92" height="18" rx="9" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
-        <text x="160" y="161" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="900" font-family="sans-serif" letter-spacing="1">RW CUP 2D</text>
+              fill="#10b981"stroke="#fde047"stroke-width="3"stroke-linejoin="round"/>
+        <circle cx="160"cy="54"r="22"fill="#ffffff"stroke="#0f172a"stroke-width="3.5"/>
+        <polygon points="160,41 171,49 167,62 153,62 149,49"fill="#0f172a"/>
+        <line x1="160"y1="32"x2="160"y2="41"stroke="#0f172a"stroke-width="2.5"/>
+        <line x1="181"y1="47"x2="171"y2="49"stroke="#0f172a"stroke-width="2.5"/>
+        <line x1="174"y1="71"x2="167"y2="62"stroke="#0f172a"stroke-width="2.5"/>
+        <line x1="146"y1="71"x2="153"y2="62"stroke="#0f172a"stroke-width="2.5"/>
+        <line x1="139"y1="47"x2="149"y2="49"stroke="#0f172a"stroke-width="2.5"/>
+        <polygon points="114,50 117,56 124,56 118,60 120,67 114,63 108,67 110,60 104,56 111,56"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
+        <polygon points="206,50 209,56 216,56 210,60 212,67 206,63 200,67 202,60 196,56 203,56"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
+        <rect x="24"y="80"width="272"height="42"rx="10"fill="#0f172a"stroke="#fde047"stroke-width="3.5"/>
+        <text x="160"y="108"text-anchor="middle"fill="#ffffff"font-size="25"font-weight="900"font-family="sans-serif"letter-spacing="1.5">TARWE FOOTBALL</text>
+        <rect x="74"y="118"width="172"height="26"rx="7"fill="#f59e0b"stroke="#0f172a"stroke-width="3"/>
+        <text x="160"y="136"text-anchor="middle"fill="#0f172a"font-size="14"font-weight="900"font-family="sans-serif"letter-spacing="4">MANAGER</text>
+        <rect x="114"y="149"width="92"height="18"rx="9"fill="#dc2626"stroke="#ffffff"stroke-width="2"/>
+        <text x="160"y="161"text-anchor="middle"fill="#fde047"font-size="9.5"font-weight="900"font-family="sans-serif"letter-spacing="1">RW CUP 2D</text>
       </svg>
     `;
   }
@@ -1732,35 +1700,35 @@
   function openTitleSettingsModal() {
     const curSpeed = state ? state.textSpeedMs : defaultTextSpeedMs;
     showModal(`
-      <h3 style="margin-bottom:6px;font-size:15px;">⚙️ Pengaturan Game</h3>
+      <h3 style="margin-bottom:6px;font-size:15px;">Pengaturan Game</h3>
       <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">
         Atur kekuatan suara keras (SFX + BGM), kecepatan jalannya teks pertandingan, dan kelola data tersimpan.
       </p>
 
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="font-size:11.5px;color:#fde047;">🔊 Audio Keras (SFX + BGM)</strong>
-          <button type="button" class="btn btn-sm ${audioPrefs.muted ? "btn-danger" : ""}" id="btnModalToggleAudio">
-            ${audioPrefs.muted ? "🔇 MATI" : "🔊 NYALA"}
+          <strong style="font-size:11.5px;color:#fde047;">Audio Keras (SFX + BGM)</strong>
+          <button type="button"class="btn btn-sm ${audioPrefs.muted ? "btn-danger" : ""}"id="btnModalToggleAudio">
+            ${audioPrefs.muted ? "MATI" : "NYALA"}
           </button>
         </div>
         <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
           Kekuatan SFX: <strong id="lblSfxBoost">${Math.round(audioPrefs.sfxBoost * 100)}%</strong>
         </label>
-        <input type="range" id="rngSfxBoost" min="100" max="300" step="10" value="${Math.round(audioPrefs.sfxBoost * 100)}" style="width:100%;margin-bottom:6px;" />
+        <input type="range"id="rngSfxBoost"min="100"max="300"step="10"value="${Math.round(audioPrefs.sfxBoost * 100)}"style="width:100%;margin-bottom:6px;" />
         <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
           Volume BGM: <strong id="lblBgmGain">${Math.round(audioPrefs.bgmGain * 100)}%</strong>
         </label>
-        <input type="range" id="rngBgmGain" min="20" max="200" step="10" value="${Math.round(audioPrefs.bgmGain * 100)}" style="width:100%;" />
+        <input type="range"id="rngBgmGain"min="20"max="200"step="10"value="${Math.round(audioPrefs.bgmGain * 100)}"style="width:100%;" />
       </div>
 
       <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px;">Kecepatan Teks Pertandingan</label>
-      <select id="selTitleSpeed" style="margin-bottom:10px;">
-        ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}>⏱️ ${opt.label}</option>`).join("")}
+      <select id="selTitleSpeed"style="margin-bottom:10px;">
+        ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}> ${opt.label}</option>`).join("")}
       </select>
 
-      <button class="btn btn-danger" style="margin-bottom:8px;font-size:11px;" id="btnTitleClearSave">🗑️ Hapus Semua Data Save</button>
-      <button class="btn" id="btnCloseTitleSettings">Simpan & Tutup</button>
+      <button class="btn btn-danger"style="margin-bottom:8px;font-size:11px;"id="btnTitleClearSave">Hapus Semua Data Save</button>
+      <button class="btn"id="btnCloseTitleSettings">Simpan & Tutup</button>
     `);
 
     const btnModAudio = document.getElementById("btnModalToggleAudio");
@@ -1781,7 +1749,7 @@
         const lbl = document.getElementById("lblSfxBoost");
         if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
       };
-      rngSfx.onchange = () => SFX.goal();
+      rngSfx.onchange = () =>SFX.goal();
     }
 
     const rngBgm = document.getElementById("rngBgmGain");
@@ -1811,15 +1779,132 @@
         state = null;
         closeModal();
         render();
-        showToast("🗑️ Semua data save berhasil dihapus!");
+        showToast("Semua data save berhasil dihapus!");
       }
     };
 
     document.getElementById("btnCloseTitleSettings").onclick = () => {
       SFX.click();
       closeModal();
-      showToast("✅ Pengaturan disimpan");
+      showToast("Pengaturan disimpan");
     };
+  }
+
+
+  function getLastManualSaveInfo() {
+    try {
+      const rawManual = localStorage.getItem(MANUAL_SAVE_KEY);
+      if (!rawManual) return "Belum ada save manual";
+      const parsed = JSON.parse(rawManual);
+      return parsed && parsed.savedAt ? `Terakhir disimpan pukul ${parsed.savedAt}` : "Save manual tersimpan";
+    } catch (e) {
+      return "Belum ada save manual";
+    }
+  }
+
+  function openInGameSettingsModal() {
+    showModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:15px;margin:0;">Pengaturan</h3>
+        <span class="badge">${state ? state.userShortRw : "TFM"}</span>
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px;margin-bottom:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:11.5px;color:#fde047;">Pengaturan Suara (SFX + BGM)</strong>
+          <button type="button" class="btn btn-sm ${audioPrefs.muted ? "btn-danger" : ""}" id="btnInGameToggleAudio">
+            ${audioPrefs.muted ? "MATI" : "NYALA"}
+          </button>
+        </div>
+        <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
+          Kekuatan SFX: <strong id="lblInGameSfxBoost">${Math.round(audioPrefs.sfxBoost * 100)}%</strong>
+        </label>
+        <input type="range" id="rngInGameSfxBoost" min="100" max="300" step="10" value="${Math.round(audioPrefs.sfxBoost * 100)}" style="width:100%;margin-bottom:6px;" />
+        <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
+          Volume BGM: <strong id="lblInGameBgmGain">${Math.round(audioPrefs.bgmGain * 100)}%</strong>
+        </label>
+        <input type="range" id="rngInGameBgmGain" min="20" max="200" step="10" value="${Math.round(audioPrefs.bgmGain * 100)}" style="width:100%;" />
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px;margin-bottom:9px;display:flex;flex-direction:column;gap:7px;">
+        <div>
+          <button type="button" class="btn" id="btnPopupSave">Save Game</button>
+          <div id="lblPopupSaveStatus" style="font-size:10px;color:#6ee7b7;text-align:center;margin-top:3px;">
+            ${getLastManualSaveInfo()}
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber" id="btnPopupMainMenu">Menu Utama</button>
+      </div>
+
+      <button type="button" class="btn btn-sec" id="btnCloseInGameSettings">Tutup</button>
+    `);
+
+    const btnToggle = document.getElementById("btnInGameToggleAudio");
+    if (btnToggle) {
+      btnToggle.onclick = () => {
+        toggleMuteAudio();
+        openInGameSettingsModal();
+      };
+    }
+
+    const rngSfx = document.getElementById("rngInGameSfxBoost");
+    if (rngSfx) {
+      rngSfx.oninput = (e) => {
+        const val = Number(e.target.value) / 100;
+        audioPrefs.sfxBoost = val;
+        saveAudioPrefs();
+        if (sfxBus && audioCtx && !audioPrefs.muted) sfxBus.gain.setValueAtTime(val, audioCtx.currentTime);
+        const lbl = document.getElementById("lblInGameSfxBoost");
+        if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
+      };
+      rngSfx.onchange = () => SFX.goal();
+    }
+
+    const rngBgm = document.getElementById("rngInGameBgmGain");
+    if (rngBgm) {
+      rngBgm.oninput = (e) => {
+        const val = Number(e.target.value) / 100;
+        audioPrefs.bgmGain = val;
+        saveAudioPrefs();
+        if (bgmBus && audioCtx && !audioPrefs.muted) bgmBus.gain.setValueAtTime(val, audioCtx.currentTime);
+        const lbl = document.getElementById("lblInGameBgmGain");
+        if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
+      };
+    }
+
+    const btnSavePopup = document.getElementById("btnPopupSave");
+    if (btnSavePopup) {
+      btnSavePopup.onclick = () => {
+        SFX.upgrade();
+        manualSaveGame();
+        const statusLbl = document.getElementById("lblPopupSaveStatus");
+        if (statusLbl) statusLbl.textContent = getLastManualSaveInfo();
+      };
+    }
+
+    const btnMainMenu = document.getElementById("btnPopupMainMenu");
+    if (btnMainMenu) {
+      btnMainMenu.onclick = () => {
+        SFX.click();
+        if (confirm("Kembali ke Menu Utama? Pastikan progres sudah di-Save.")) {
+          if (matchTimer) clearInterval(matchTimer);
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          closeModal();
+          liveMatch = null;
+          currentTab = "home";
+          currentScene = "TITLE";
+          render();
+        }
+      };
+    }
+
+    const btnClose = document.getElementById("btnCloseInGameSettings");
+    if (btnClose) {
+      btnClose.onclick = () => {
+        SFX.click();
+        closeModal();
+      };
+    }
   }
 
   function renderTitleScreen() {
@@ -1834,14 +1919,14 @@
         </div>
 
         <div class="title-menu-stack">
-          <button type="button" class="btn-title-main btn-title-new" id="btnTitleNewGame">
-            ⚽ NEW GAME
+          <button type="button"class="btn-title-main btn-title-new"id="btnTitleNewGame">
+            NEW GAME
           </button>
-          <button type="button" class="btn-title-main btn-title-load" id="btnTitleLoadGame">
-            📂 LOAD ${hasSave ? "" : "(Kosong)"}
+          <button type="button"class="btn-title-main btn-title-load"id="btnTitleLoadGame">
+            LOAD ${hasSave ? "" : "(Kosong)"}
           </button>
-          <button type="button" class="btn-title-main btn-title-settings" id="btnTitleSettings">
-            ⚙️ PENGATURAN
+          <button type="button"class="btn-title-main btn-title-settings"id="btnTitleSettings">
+            PENGATURAN
           </button>
         </div>
 
@@ -1860,7 +1945,7 @@
       const rawManual = localStorage.getItem(MANUAL_SAVE_KEY);
       const rawAuto = localStorage.getItem(SAVE_KEY);
       if (!rawManual && !rawAuto) {
-        showToast("❌ Belum ada data save! Klik NEW GAME dulu.");
+        showToast("Belum ada data save! Klik NEW GAME dulu.");
         return;
       }
       manualLoadGame();
@@ -1889,36 +1974,36 @@
     let customCollarPicked = false;
 
     main.innerHTML = `
-      <div class="setup-logo-card" style="padding:9px 10px;">
+      <div class="setup-logo-card"style="padding:9px 10px;">
         <div style="display:flex;align-items:center;gap:9px;">
-          <div class="logo-emblem" style="width:36px;height:36px;font-size:18px;margin-bottom:0;">⚽</div>
+          <div class="logo-emblem"style="width:36px;height:36px;font-size:11px;font-weight:900;margin-bottom:0;">TFM</div>
           <div style="text-align:left;">
-            <div class="logo-main-text" style="font-size:17px;">TARWE FOOTBALL</div>
+            <div class="logo-main-text"style="font-size:17px;">TARWE FOOTBALL</div>
             <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-              <span class="logo-sub-text" style="margin-top:0;font-size:9.5px;letter-spacing:3px;padding-left:0;">MANAGER</span>
-              <span style="background:#0f172a;color:#fde047;border:1px solid rgba(255,255,255,0.3);font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:999px;">🏆 9 TIM RW CUP</span>
+              <span class="logo-sub-text"style="margin-top:0;font-size:9.5px;letter-spacing:3px;padding-left:0;">MANAGER</span>
+              <span style="background:#0f172a;color:#fde047;border:1px solid rgba(255,255,255,0.3);font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:999px;">9 TIM RW CUP</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
+      <div class="card card-grow"style="justify-content:space-between;overflow-y:auto;">
         <div>
-          <div class="card-title" style="margin-bottom:5px;">🏆 Pendaftaran Tim RW & Kustom Jersey</div>
+          <div class="card-title"style="margin-bottom:5px;">Pendaftaran Tim RW & Kustom Jersey</div>
 
-          <div class="grid-2" style="gap:6px;">
+          <div class="grid-2"style="gap:6px;">
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Nama Manajer</label>
-              <input type="text" id="inpManager" placeholder="Contoh: Bang Krisna" value="Krisna" style="margin-bottom:5px;padding:5px 7px;" />
+              <input type="text"id="inpManager"placeholder="Contoh: Bang Krisna"value="Krisna"style="margin-bottom:5px;padding:5px 7px;" />
             </div>
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Nomor RW (Opsional 1–9)</label>
-              <select id="selRwOptional" style="margin-bottom:5px;padding:5px 7px;font-size:11px;">
+              <select id="selRwOptional"style="margin-bottom:5px;padding:5px 7px;font-size:11px;">
                 <option value="">Tanpa Angka RW</option>
                 <option value="1">RW 01</option>
                 <option value="2">RW 02</option>
                 <option value="3">RW 03</option>
-                <option value="4" selected>RW 04</option>
+                <option value="4"selected>RW 04</option>
                 <option value="5">RW 05</option>
                 <option value="6">RW 06</option>
                 <option value="7">RW 07</option>
@@ -1929,7 +2014,7 @@
           </div>
 
           <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Julukan Kampung</label>
-          <input type="text" id="inpVillage" placeholder="Contoh: Kampung Pojok" value="Tunas Muda" style="margin-bottom:7px;padding:5px 7px;" />
+          <input type="text"id="inpVillage"placeholder="Contoh: Kampung Pojok"value="Tunas Muda"style="margin-bottom:7px;padding:5px 7px;" />
 
           <div class="custom-preview-box">
             <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
@@ -1939,36 +2024,36 @@
           </div>
 
           <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Model Motif Jersey</label>
-          <select id="selJerseyModel" style="margin-bottom:6px;padding:5px 7px;font-size:11px;">
+          <select id="selJerseyModel"style="margin-bottom:6px;padding:5px 7px;font-size:11px;">
             ${JERSEY_MODELS.map((m) => `<option value="${m.id}" ${m.id === draftKit.stripe ? "selected" : ""}>${m.label}</option>`).join("")}
           </select>
 
-          <div class="grid-2" style="gap:6px;margin-bottom:6px;">
+          <div class="grid-2"style="gap:6px;margin-bottom:6px;">
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Warna Utama</label>
-              <div class="swatch-row" id="swatchPrimary">
-                ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.primary ? "active" : ""}" data-prim="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
+              <div class="swatch-row"id="swatchPrimary">
+                ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.primary ? "active" : ""}"data-prim="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
               </div>
             </div>
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Warna Motif / Lis</label>
-              <div class="swatch-row" id="swatchSecondary">
-                ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.secondary ? "active" : ""}" data-sec="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
+              <div class="swatch-row"id="swatchSecondary">
+                ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.secondary ? "active" : ""}"data-sec="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
               </div>
             </div>
           </div>
 
           <div>
             <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Kustom Warna Kerah</label>
-            <div class="swatch-row" id="swatchCollar">
-              ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.collar ? "active" : ""}" data-collar="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
+            <div class="swatch-row"id="swatchCollar">
+              ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.collar ? "active" : ""}"data-collar="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
             </div>
           </div>
         </div>
 
-        <div class="grid-2" style="margin-top:8px;">
-          <button type="button" class="btn btn-sec" id="btnBackToTitle">⬅️ Layar Utama</button>
-          <button type="button" class="btn" id="btnStartGame">Mulai Musim 2027 ⚽</button>
+        <div class="grid-2"style="margin-top:8px;">
+          <button type="button"class="btn btn-sec"id="btnBackToTitle">Layar Utama</button>
+          <button type="button"class="btn"id="btnStartGame">Mulai Musim 2027</button>
         </div>
       </div>
     `;
@@ -1994,7 +2079,7 @@
       btn.onclick = () => {
         SFX.click();
         draftKit.primary = btn.getAttribute("data-prim");
-        document.querySelectorAll("[data-prim]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-prim]").forEach((b) =>b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2010,7 +2095,7 @@
             cb.classList.toggle("active", cb.getAttribute("data-collar") === draftKit.collar);
           });
         }
-        document.querySelectorAll("[data-sec]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-sec]").forEach((b) =>b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2021,7 +2106,7 @@
         SFX.click();
         draftKit.collar = btn.getAttribute("data-collar");
         customCollarPicked = true;
-        document.querySelectorAll("[data-collar]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-collar]").forEach((b) =>b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2054,139 +2139,48 @@
       const delay = ((i * 0.23) % 2.4).toFixed(2);
       const dur = (2.1 + (i % 5) * 0.35).toFixed(2);
       const col = colors[i % colors.length];
-      html += `<div class="confetti-piece" style="left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
+      html += `<div class="confetti-piece"style="left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
     }
     html += "</div>";
     return html;
   }
 
-  function getKampungAtmosphere() {
-    const seed = (state.year * 48 + state.monthIdx * 4 + state.weekInMonth) % 12;
-    if (seed === 3 || seed === 9) {
-      return {
-        id: "RAIN",
-        label: "🌧️ Hujan Becek",
-        skyTop: "#1e293b",
-        skyBot: "#334155",
-        pitchFill: "#14532d",
-        puddle: true,
-        sunOrMoon: "cloud",
-        note: "Lapangan agak becek, kontrol bola ekstra hati-hati"
-      };
+  let spandukIklanCache = window.__SPANDUK_IKLAN_DATA__ || null;
+
+  function renderSpandukIklanBox() {
+    return `<div class="spanduk-iklan-card" id="spandukIklanBox"></div>`;
+  }
+
+  function applySpandukIklanToDom() {
+    const box = document.getElementById("spandukIklanBox");
+    if (!box) return;
+
+    const data = spandukIklanCache || window.__SPANDUK_IKLAN_DATA__ || null;
+    if (!data || !data.aktif || !data.gambar) {
+      box.classList.remove("active");
+      box.innerHTML = "";
+      box.onclick = null;
+      return;
     }
-    if (seed === 2 || seed === 6 || seed === 10) {
-      return {
-        id: "SUNSET",
-        label: "🌅 Sore Senja",
-        skyTop: "#7c2d12",
-        skyBot: "#f59e0b",
-        pitchFill: "#15803d",
-        puddle: false,
-        sunOrMoon: "sunset",
-        note: "Angin sore sejuk, warga mulai ramai nongkrong"
-      };
-    }
-    if (seed === 5 || seed === 11) {
-      return {
-        id: "NIGHT",
-        label: "🌙 Malam Ronda",
-        skyTop: "#020617",
-        skyBot: "#0f172a",
-        pitchFill: "#14532d",
-        puddle: false,
-        sunOrMoon: "moon",
-        note: "Lampu poskamling menyala, suasana kampung adem"
-      };
-    }
-    return {
-      id: "CLEAR",
-      label: "☀️ Cerah Terang",
-      skyTop: "#0369a1",
-      skyBot: "#38bdf8",
-      pitchFill: "#16a34a",
-      puddle: false,
-      sunOrMoon: "sun",
-      note: "Cuaca cerah mantap buat latihan & kumpul warga"
+
+    box.classList.add("active");
+    box.innerHTML = `
+      <img src="${data.gambar}" alt="Spanduk Iklan" onerror="this.parentElement.classList.remove('active')">
+      <span class="spanduk-iklan-badge">IKLAN</span>
+    `;
+
+    box.onclick = () => {
+      if (data.tautan) {
+        SFX.click();
+        window.open(data.tautan, "_blank", "noopener,noreferrer");
+      }
     };
   }
 
-  function renderKampungDioramaSvg() {
-    const pLv = state.facilities.pitch;
-    const sLv = state.facilities.sponsor;
-    const kLv = state.facilities.poskamling;
-    const kitP = state.userKit.primary || "#10b981";
-    const kitS = state.userKit.secondary || "#fde047";
-    const atm = getKampungAtmosphere();
-
-    const pitchBannerColor = pLv >= 3 ? "#f59e0b" : pLv >= 2 ? "#38bdf8" : "#10b981";
-    const sponsorAwning = sLv >= 3 ? "#dc2626" : sLv >= 2 ? "#2563eb" : "#ea580c";
-    const posRoof = kLv >= 3 ? "#7c3aed" : kLv >= 2 ? "#0d9488" : "#b45309";
-    const winGlow = atm.id === "NIGHT" ? "#fde047" : "#38bdf8";
-
-    let skyDecor = `<circle cx="326" cy="14" r="7" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/>`;
-    if (atm.sunOrMoon === "sunset") {
-      skyDecor = `<circle cx="318" cy="22" r="9" fill="#fb923c" stroke="#fef08a" stroke-width="1.2"/>`;
-    } else if (atm.sunOrMoon === "moon") {
-      skyDecor = `<circle cx="326" cy="14" r="6.5" fill="#fef08a"/><circle cx="329" cy="12" r="5.5" fill="${atm.skyTop}"/>`;
-    } else if (atm.sunOrMoon === "cloud") {
-      skyDecor = `
-        <ellipse cx="320" cy="14" rx="11" ry="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
-        <line x1="313" y1="20" x2="311" y2="25" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="320" y1="20" x2="318" y2="25" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="327" y1="20" x2="325" y2="25" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-      `;
-    }
-
-    const puddleSvg = atm.puddle
-      ? `<ellipse cx="62" cy="56" rx="14" ry="4.5" fill="#38bdf8" opacity="0.45"/><ellipse cx="108" cy="40" rx="11" ry="3.5" fill="#38bdf8" opacity="0.4"/>`
-      : "";
-
-    const rainOverlay = atm.id === "RAIN"
-      ? `
-        <line x1="35" y1="6" x2="31" y2="18" stroke="#bae6fd" stroke-width="1.1" opacity="0.65"/>
-        <line x1="115" y1="10" x2="111" y2="22" stroke="#bae6fd" stroke-width="1.1" opacity="0.65"/>
-        <line x1="195" y1="5" x2="191" y2="17" stroke="#bae6fd" stroke-width="1.1" opacity="0.65"/>
-        <line x1="275" y1="9" x2="271" y2="21" stroke="#bae6fd" stroke-width="1.1" opacity="0.65"/>
-      `
-      : "";
-
-    return `
-      <div class="kampung-diorama-card">
-        <div class="diorama-top-row">
-          <span>🏘️ DIORAMA ${state.userShortRw.toUpperCase()} • ${atm.label}</span>
-          <span style="color:#fde047;">OVR ${getBaseSquadOverall().toFixed(1)} • MORAL ${state.morale}%</span>
-        </div>
-        <svg width="100%" height="78" viewBox="0 0 360 78" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:6px;background:linear-gradient(180deg,${atm.skyTop} 0%,${atm.skyBot} 36%,${atm.pitchFill} 100%);border:1px solid #334155;">
-          ${skyDecor}
-          <polygon points="8,25 148,25 156,73 4,73" fill="${atm.pitchFill}" stroke="#dcfce7" stroke-width="2"/>
-          <line x1="78" y1="25" x2="78" y2="73" stroke="#dcfce7" stroke-width="1.5"/>
-          <ellipse cx="78" cy="49" rx="14" ry="10" fill="none" stroke="#dcfce7" stroke-width="1.5"/>
-          ${puddleSvg}
-          <rect x="6" y="41" width="8" height="16" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/>
-          <rect x="142" y="41" width="8" height="16" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/>
-          <rect x="34" y="8" width="88" height="12" rx="4" fill="#0f172a" stroke="${pitchBannerColor}" stroke-width="1.5"/>
-          <text x="78" y="16.5" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800" font-family="sans-serif">LAPANGAN LV.${pLv}</text>
-          <circle cx="56" cy="45" r="4" fill="${kitP}" stroke="#0f172a" stroke-width="1.5"/>
-          <circle cx="104" cy="53" r="4" fill="${kitS}" stroke="#0f172a" stroke-width="1.5"/>
-          <circle cx="80" cy="50" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
-          <rect x="166" y="34" width="84" height="36" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-          <polygon points="162,34 254,34 247,20 169,20" fill="${sponsorAwning}" stroke="#0f172a" stroke-width="2"/>
-          <rect x="174" y="44" width="24" height="16" rx="2" fill="${winGlow}" stroke="#0f172a" stroke-width="1.3"/>
-          <rect x="208" y="44" width="32" height="26" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3"/>
-          <text x="208" y="15" text-anchor="middle" fill="#fde047" font-size="7.5" font-weight="800" font-family="sans-serif">SPONSOR LV.${sLv}</text>
-          <rect x="264" y="38" width="84" height="32" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
-          <polygon points="260,38 352,38 342,24 270,24" fill="${posRoof}" stroke="#0f172a" stroke-width="2"/>
-          <rect x="274" y="48" width="22" height="14" rx="2" fill="${winGlow}" stroke="#0f172a" stroke-width="1.3"/>
-          <rect x="306" y="46" width="32" height="24" rx="2" fill="#92400e" stroke="#0f172a" stroke-width="1.3"/>
-          <text x="306" y="15" text-anchor="middle" fill="#6ee7b7" font-size="7.5" font-weight="800" font-family="sans-serif">POSKAMLING LV.${kLv}</text>
-          ${rainOverlay}
-        </svg>
-        <div class="diorama-caption">
-          ${atm.note} • ${MONTHS_ID[state.monthIdx]} W${state.weekInMonth}
-        </div>
-      </div>
-    `;
-  }
+  window.syncSpandukIklan = function (data) {
+    spandukIklanCache = data || null;
+    applySpandukIklanToDom();
+  };
 
   function renderHome() {
     const main = document.getElementById("mainContent");
@@ -2201,43 +2195,43 @@
           <div class="champ-celebration-wrap">
             ${renderConfettiHtml()}
             <div style="z-index:2;width:100%;">
-              <div class="badge" style="background:#f59e0b;color:#0f172a;font-size:10px;padding:3px 10px;">🎉 KONVOI JUARA RW CUP ${state.year} 🎉</div>
+              <div class="badge"style="background:#f59e0b;color:#0f172a;font-size:10px;padding:3px 10px;">KONVOI JUARA RW CUP ${state.year}</div>
               <h2 style="font-size:18px;font-weight:900;color:#fde047;margin-top:6px;text-shadow:0 2px 8px rgba(0,0,0,0.6);">
                 ${state.userTeamName.toUpperCase()} JUARA!
               </h2>
             </div>
 
-            <div class="trophy-bounce-hero" style="z-index:2;">
+            <div class="trophy-bounce-hero"style="z-index:2;">
               ${renderRwCupTrophySvg()}
             </div>
 
             <div class="gokil-quote-box">
               ${gokilText}
               <div style="margin-top:5px;color:#6ee7b7;font-weight:800;font-size:10px;">
-                🏆 Koleksi Trofi Kampung: ${state.trophies.length} Piala • Kas RW: ${formatRp(state.cash)}
+                 Koleksi Trofi Kampung: ${state.trophies.length} Piala • Kas RW: ${formatRp(state.cash)}
               </div>
             </div>
 
-            <div class="grid-2" style="width:100%;z-index:2;">
-              <button class="btn btn-sec" id="btnViewBracketEnd">🏆 Lihat Bagan</button>
-              <button class="btn btn-amber" id="btnContinueNextMonth">Lanjut September ${state.year} ➡️</button>
+            <div class="grid-2"style="width:100%;z-index:2;">
+              <button class="btn btn-sec"id="btnViewBracketEnd">Lihat Bagan</button>
+              <button class="btn btn-amber"id="btnContinueNextMonth">Lanjut September ${state.year}</button>
             </div>
           </div>
         `;
       } else {
         main.innerHTML = `
-          <div class="card card-grow" style="text-align:center;justify-content:center;">
-            <div style="font-size:40px;margin-bottom:6px;">💔</div>
+          <div class="card card-grow"style="text-align:center;justify-content:center;">
+            <div class="badge"style="background:#7f1d1d;color:#fca5a5;font-size:11px;padding:4px 12px;margin-bottom:8px;">GUGUR DARI TURNAMEN</div>
             <h3 style="margin-bottom:6px;font-size:16px;">Langkah Terhenti di RW Cup ${state.year}</h3>
             <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
-              <strong>${state.userTeamName}</strong> tersingkir di babak gugur. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
+              <strong>${state.userTeamName}</strong>tersingkir di babak gugur. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
             </p>
             <p style="font-size:11px;color:#6ee7b7;margin-bottom:14px;">
               Tenang Bos! Lanjut ke bulan September ${state.year} buat bangun skuad, kumpulin dana, dan balas dendam di RW Cup ${state.year + 1}!
             </p>
             <div class="grid-2">
-              <button class="btn btn-sec" id="btnViewBracketEnd">🏆 Lihat Bagan</button>
-              <button class="btn" id="btnContinueNextMonth">Lanjut September ${state.year} ➡️</button>
+              <button class="btn btn-sec"id="btnViewBracketEnd">Lihat Bagan</button>
+              <button class="btn"id="btnContinueNextMonth">Lanjut September ${state.year}</button>
             </div>
           </div>
         `;
@@ -2260,7 +2254,7 @@
         applyMonthlyOverallFluctuation();
         saveGame();
         render();
-        showToast(`📅 Memasuki September ${state.year} — Persiapan Musim ${state.year + 1}!`);
+        showToast(`Memasuki September ${state.year} — Persiapan Musim ${state.year + 1}!`);
       };
       return;
     }
@@ -2280,7 +2274,7 @@
 
       const userOvr = getBaseSquadOverall();
       const oppOvr = getRivalRating(opp.id);
-      const bonWageTotal = state.players.reduce((s, p) => s + p.wage, 0);
+      const bonWageTotal = state.players.reduce((s, p) =>s + p.wage, 0);
       const curSpeed = getTickMs();
       const oppTacObj = TACTICS[opp.tactic] || TACTICS.POSSESSION;
       const matchup = evaluateTacticMatchup(state.tactic, opp.tactic);
@@ -2288,10 +2282,10 @@
       const oppNum = opp.shortName.replace(/\D/g, "") || "01";
 
       main.innerHTML = `
-        <div class="card card-grow" style="justify-content:space-between;">
+        <div class="card card-grow"style="justify-content:space-between;">
           <div>
             <div class="card-title">
-              <span>🏆 RW Cup ${state.year} • ${stageShort}</span>
+              <span>RW Cup ${state.year} • ${stageShort}</span>
               <span class="badge">OVR ${userOvr.toFixed(1)} • Stm ${avgStam}%</span>
             </div>
 
@@ -2300,14 +2294,14 @@
               ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
             </select>
 
-            <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}" id="tacticHintBox">
+            <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}"id="tacticHintBox">
               <strong>${matchup.label}</strong><br>
               <span style="color:#cbd5e1;">Lawan: <strong>${oppTacObj.short}</strong> • ${TACTICS[state.tactic].desc}</span>
             </div>
 
             <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">Kecepatan Teks & Pergerakan Bola</label>
             <select id="selSpeedHome">
-              ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}>⏱️ ${opt.label}</option>`).join("")}
+              ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}> ${opt.label}</option>`).join("")}
             </select>
           </div>
 
@@ -2335,15 +2329,16 @@
             <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-align:center;">
               Biaya Operasional Laga (Air + Upah Bon): <strong style="color:#fff;">${formatRp(50000 + bonWageTotal)}</strong>
             </div>
-            <button class="btn" id="btnKickOff">⚽ TANDING ${stageShort.toUpperCase()} (11 vs 11)!</button>
+            <button class="btn"id="btnKickOff">TANDING ${stageShort.toUpperCase()} (11 vs 11)!</button>
           </div>
         </div>
 
-        <div class="card" style="flex-shrink:0;">
-          <div class="card-title">🧰 Logistik Cepat Turnamen</div>
+        ${renderSpandukIklanBox()}
+        <div class="card"style="flex-shrink:0;">
+          <div class="card-title">Logistik Cepat Turnamen</div>
           <div class="grid-2">
-            <button class="btn btn-sec" style="padding:6px 8px;" id="btnDrink">💧 Beli Air Dus<br><span style="font-size:9.5px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span></button>
-            <button class="btn btn-sec" style="padding:6px 8px;" id="btnMassage">💆 Panggil Tukang Urut<br><span style="font-size:9.5px;color:var(--muted);">-Rp 75rb (Sembuh Cedera)</span></button>
+            <button class="btn btn-sec"style="padding:6px 8px;"id="btnDrink">Beli Air Dus<br><span style="font-size:9.5px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span></button>
+            <button class="btn btn-sec"style="padding:6px 8px;"id="btnMassage">Panggil Tukang Urut<br><span style="font-size:9.5px;color:var(--muted);">-Rp 75rb (Sembuh Cedera)</span></button>
           </div>
         </div>
       `;
@@ -2364,32 +2359,33 @@
         SFX.upgrade();
         playActivityLoading("drink", () => {
           state.cash -= 40000;
-          state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 15)));
+          state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 15)));
           saveGame();
           render();
-          showToast("💧 Stamina seluruh skuad bertambah +15!");
+          showToast("Stamina seluruh skuad bertambah +15!");
         });
       };
       document.getElementById("btnMassage").onclick = () => {
-        const injuredCount = state.players.filter((p) => p.injured).length;
+        const injuredCount = state.players.filter((p) =>p.injured).length;
         if (injuredCount === 0) return alert("Nggak ada pemain yang keseleo saat ini.");
         if (state.cash < 75000) return alert("Kas RW nggak cukup bayar tukang urut!");
         SFX.upgrade();
         playActivityLoading("massage", () => {
           state.cash -= 75000;
-          state.players.forEach((p) => (p.injured = false));
+          state.players.forEach((p) =>(p.injured = false));
           saveGame();
           render();
-          showToast("💆 Pemain keseleo sudah pulih & siap tanding!");
+          showToast("Pemain keseleo sudah pulih & siap tanding!");
         });
       };
-      document.getElementById("btnKickOff").onclick = () => startMatch(opp, currentSlot, false);
+      document.getElementById("btnKickOff").onclick = () =>startMatch(opp, currentSlot, false);
+      applySpandukIklanToDom();
       return;
     }
 
     const monthName = MONTHS_ID[state.monthIdx];
     const monthsToAug = state.monthIdx < 7 ? 7 - state.monthIdx : 12 - state.monthIdx + 7;
-    const friendlyOpp = RIVALS.find((r) => r.id === state.friendlyOppId) || RIVALS[1];
+    const friendlyOpp = RIVALS.find((r) =>r.id === state.friendlyOppId) || RIVALS[1];
     const userOvr = getBaseSquadOverall();
     const oppOvr = getRivalRating(friendlyOpp.id);
     const avgStam = getAvgStarterStamina();
@@ -2401,19 +2397,19 @@
     const trainedDone = (state.weeklyTrainedCount || 0) >= 1;
 
     main.innerHTML = `
-      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
+      <div class="card card-grow"style="justify-content:space-between;overflow-y:auto;">
         <div>
           <div class="cal-strip">
-            <span>📅 <strong>${monthName} ${state.year}</strong> • Minggu ke-${state.weekInMonth}/4</span>
-            <span class="cal-pill">⏳ ${monthsToAug} Bln ke RW Cup</span>
+            <span> <strong>${monthName} ${state.year}</strong> • Minggu ke-${state.weekInMonth}/4</span>
+            <span class="cal-pill"> ${monthsToAug} Bln ke RW Cup</span>
           </div>
 
-          <div class="card-title" style="margin-bottom:4px;">
-            <span>🤝 Laga Persahabatan & Pemanasan</span>
+          <div class="card-title"style="margin-bottom:4px;">
+            <span>Laga Persahabatan & Pemanasan</span>
             <span class="badge">OVR ${userOvr.toFixed(1)} • Stm ${avgStam}%</span>
           </div>
 
-          <div class="jersey-matchup-box" style="padding:6px 8px;margin-bottom:5px;">
+          <div class="jersey-matchup-box"style="padding:6px 8px;margin-bottom:5px;">
             <div class="jersey-row">
               <div class="jersey-side">
                 ${renderJerseySvg(state.userKit, "user_home")}
@@ -2430,63 +2426,63 @@
                 <div class="jersey-team-sub">OVR ${oppOvr.toFixed(1)}</div>
               </div>
             </div>
-            <div class="next-match-sub">Lawan: ${friendlyOpp.name} (OVR ${oppOvr.toFixed(1)}) • Saweran & Latih Skill</div>
+            <div class="next-match-sub">Lawan : ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})</div>
           </div>
 
-          <div class="grid-2" style="margin-bottom:6px;">
-            <button class="btn" style="padding:7px 8px;font-size:11px;" id="btnFriendlyMatch">⚽ Main Uji Coba (-Rp 25rb)</button>
-            <button class="btn btn-amber" style="padding:7px 8px;font-size:11px;" id="btnNextWeek">⏭️ Lanjut Minggu Depan</button>
+          <div class="grid-2"style="margin-bottom:6px;">
+            <button class="btn"style="padding:7px 8px;font-size:11px;"id="btnFriendlyMatch">Main Uji Coba (-Rp 25rb)</button>
+            <button class="btn btn-amber"style="padding:7px 8px;font-size:11px;"id="btnNextWeek">Lanjut Minggu Depan</button>
           </div>
 
-          <div class="card-title" style="margin-bottom:4px;">
-            <span>🏗️ Upgrade Fasilitas Kampung</span>
-            <span class="badge">🏆 ${state.trophies.length} Trofi</span>
+          <div class="card-title"style="margin-bottom:4px;">
+            <span>Upgrade Fasilitas Kampung</span>
+            <span class="badge"> ${state.trophies.length} Trofi</span>
           </div>
           <div class="facility-grid">
             <div class="fac-card">
-              <div class="fac-title">⚽ Lapangan</div>
+              <div class="fac-title">Lapangan</div>
               <div class="fac-lvl">Lv.${state.facilities.pitch} (+Skill)</div>
-              <button class="fac-btn" id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
+              <button class="fac-btn"id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
             </div>
             <div class="fac-card">
-              <div class="fac-title">🏪 Sponsor</div>
+              <div class="fac-title">Sponsor</div>
               <div class="fac-lvl">Lv.${state.facilities.sponsor} (+Kas/W)</div>
-              <button class="fac-btn" id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
+              <button class="fac-btn"id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
             </div>
             <div class="fac-card">
-              <div class="fac-title">🛖 Poskamling</div>
+              <div class="fac-title">Poskamling</div>
               <div class="fac-lvl">Lv.${state.facilities.poskamling} (+Stm)</div>
-              <button class="fac-btn" id="btnUpPos">Up ${formatRp(posCost)}</button>
+              <button class="fac-btn"id="btnUpPos">Up ${formatRp(posCost)}</button>
             </div>
           </div>
         </div>
 
         <div>
-          ${renderKampungDioramaSvg()}
-          <div class="card-title" style="margin-bottom:4px;">🧰 Aktivitas & Cari Dana (6 Opsi)</div>
+          ${renderSpandukIklanBox()}
+          <div class="card-title"style="margin-bottom:4px;">Aktivitas & Cari Dana (6 Opsi)</div>
           <div class="grid-2">
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnTrainSquad" ${trainedDone ? "disabled" : ""}>
-              🏃 Latihan Sore Tim<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnTrainSquad" ${trainedDone ? "disabled" : ""}>
+               Latihan Sore Tim<br>
               <span style="font-size:8.5px;color:${trainedDone ? "#94a3b8" : "#38bdf8"};">${trainedDone ? "Sudah Latihan Minggu Ini" : "-Rp 20rb (+0.08% OVR)"}</span>
             </button>
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnFundraise">
-              🎪 Bazar & Jimpitan<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnFundraise">
+               Bazar & Jimpitan<br>
               <span style="font-size:8.5px;color:#6ee7b7;">+Kas Warga (1 Minggu)</span>
             </button>
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnKopi">
-              ☕ Ngopi Bareng Warga<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnKopi">
+               Ngopi Bareng Warga<br>
               <span style="font-size:8.5px;color:var(--muted);">-Rp 50rb (+12% Moral)</span>
             </button>
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnDrink">
-              💧 Beli Air Dus<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnDrink">
+               Beli Air Dus<br>
               <span style="font-size:8.5px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span>
             </button>
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnMassagePre">
-              💆 Panggil Tukang Urut<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnMassagePre">
+               Panggil Tukang Urut<br>
               <span style="font-size:8.5px;color:var(--muted);">-Rp 75rb (Sembuh Cedera)</span>
             </button>
-            <button class="btn btn-sec" style="padding:5px 7px;font-size:10px;" id="btnEvent">
-              🎲 Cek Situasi Kampung<br>
+            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnEvent">
+               Cek Situasi Kampung<br>
               <span style="font-size:8.5px;color:#fde047;">Event Acak Gokil</span>
             </button>
           </div>
@@ -2526,7 +2522,7 @@
         state.morale = Math.min(100, state.morale + 3);
         saveGame();
         render();
-        showToast(`🏃 Latihan sukses! Overall tim naik +${microGain.toFixed(2)} poin (OVR ${getBaseSquadOverall().toFixed(1)})`);
+        showToast(`Latihan sukses! Overall tim naik +${microGain.toFixed(2)} poin (OVR ${getBaseSquadOverall().toFixed(1)})`);
       });
     };
 
@@ -2539,7 +2535,7 @@
         advanceCalendarWeek({ isIdleSkip: false, showRecap: true });
         saveGame();
         render();
-        showToast(`🎪 Bazar & Jimpitan Warga sukses! Kas +${formatRp(gain)} & Moral +5%`);
+        showToast(`Bazar & Jimpitan Warga sukses! Kas +${formatRp(gain)} & Moral +5%`);
       });
     };
 
@@ -2553,7 +2549,7 @@
       SFX.upgrade();
       saveGame();
       render();
-      showToast(`⚽ Lapangan Latihan naik ke Lv.${state.facilities.pitch}! Overall lokal +0.15!`);
+      showToast(`Lapangan Latihan naik ke Lv.${state.facilities.pitch}! Overall lokal +0.15!`);
     };
 
     document.getElementById("btnUpSponsor").onclick = () => {
@@ -2563,18 +2559,18 @@
       SFX.upgrade();
       saveGame();
       render();
-      showToast(`🏪 Warung Sponsor naik ke Lv.${state.facilities.sponsor}! Pemasukan mingguan naik!`);
+      showToast(`Warung Sponsor naik ke Lv.${state.facilities.sponsor}! Pemasukan mingguan naik!`);
     };
 
     document.getElementById("btnUpPos").onclick = () => {
       if (state.cash < posCost) return alert("Kas RW belum cukup untuk upgrade poskamling!");
       state.cash -= posCost;
       state.facilities.poskamling += 1;
-      state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 10)));
+      state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 10)));
       SFX.upgrade();
       saveGame();
       render();
-      showToast(`🛖 Poskamling Pemulihan naik ke Lv.${state.facilities.poskamling}! Pemulihan stamina makin cepat!`);
+      showToast(`Poskamling Pemulihan naik ke Lv.${state.facilities.poskamling}! Pemulihan stamina makin cepat!`);
     };
 
     document.getElementById("btnDrink").onclick = () => {
@@ -2582,10 +2578,10 @@
       SFX.upgrade();
       playActivityLoading("drink", () => {
         state.cash -= 40000;
-        state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 15)));
+        state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 15)));
         saveGame();
         render();
-        showToast("💧 Stamina seluruh skuad bertambah +15!");
+        showToast("Stamina seluruh skuad bertambah +15!");
       });
     };
 
@@ -2597,21 +2593,21 @@
         state.morale = Math.min(100, state.morale + 12);
         saveGame();
         render();
-        showToast("☕ Moral & kekompakan warga naik +12%!");
+        showToast("Moral & kekompakan warga naik +12%!");
       });
     };
 
     document.getElementById("btnMassagePre").onclick = () => {
-      const injuredCount = state.players.filter((p) => p.injured).length;
+      const injuredCount = state.players.filter((p) =>p.injured).length;
       if (injuredCount === 0) return alert("Nggak ada pemain yang keseleo saat ini.");
       if (state.cash < 75000) return alert("Kas RW nggak cukup bayar tukang urut!");
       SFX.upgrade();
       playActivityLoading("massage", () => {
         state.cash -= 75000;
-        state.players.forEach((p) => (p.injured = false));
+        state.players.forEach((p) =>(p.injured = false));
         saveGame();
         render();
-        showToast("💆 Pemain keseleo sudah pulih & siap tanding!");
+        showToast("Pemain keseleo sudah pulih & siap tanding!");
       });
     };
 
@@ -2621,6 +2617,8 @@
         triggerRandomEvent();
       });
     };
+
+    applySpandukIklanToDom();
   }
 
   function triggerRandomEvent() {
@@ -2628,7 +2626,7 @@
     const optsHtml = ev.options
       .map(
         (o, idx) =>
-          `<button class="btn ${idx === 0 ? "" : "btn-sec"}" style="margin-top:8px;" data-ev-idx="${idx}">${o.text}</button>`
+          `<button class="btn ${idx === 0 ? "" : "btn-sec"}"style="margin-top:8px;"data-ev-idx="${idx}">${o.text}</button>`
       )
       .join("");
 
@@ -2665,7 +2663,7 @@
 
   function createVisualState() {
     const xi = getStartingEleven();
-    const starter = xi.find((p) => p.role === "STRIKER") || xi[0] || { name: "Agus Knalpot" };
+    const starter = xi.find((p) =>p.role === "STRIKER") || xi[0] || { name: "Agus Knalpot" };
     return {
       ball: {
         x: 0.5,
@@ -2775,7 +2773,7 @@
 
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
+      if (rect.width >0 && rect.height >0) {
         const targetW = Math.round(rect.width * dpr);
         const targetH = Math.round(rect.height * dpr);
         if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -2971,7 +2969,7 @@
       ctx.textAlign = "right";
       ctx.fillText(`Gawang ${liveMatch.opp.shortName} ▶`, tr.sx - dpr * 4, tr.sy - dpr * 15);
 
-      if (v.flashTimer > 0 && v.flashText) {
+      if (v.flashTimer >0 && v.flashText) {
         if (!liveMatch.paused) v.flashTimer--;
         ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
         const boxW2 = Math.min(w * 0.65, dpr * 185);
@@ -2996,7 +2994,7 @@
       ctx.font = `bold ${Math.round(dpr * 11)}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const statusPrefix = liveMatch.paused ? "⏸️ [PAUSE] " : "⚽ ";
+      const statusPrefix = liveMatch.paused ? "[PAUSE] " : "";
       ctx.fillText(`${statusPrefix}${v.holderText}`, w / 2, barY + barH / 2);
 
       animFrameId = requestAnimationFrame(step);
@@ -3058,7 +3056,7 @@
                 <strong>${p.name}</strong> <span class="badge">${p.role}</span>
                 <div style="font-size:9.5px;color:var(--muted);">OVR ${Number(p.skill).toFixed(1)} • Stamina <strong style="color:${p.stamina < 45 ? "#ef4444" : "#10b981"}">${p.stamina}%</strong></div>
               </div>
-              <button class="btn btn-sm btn-danger" data-sub-out="${p.id}">Tarik Keluar</button>
+              <button class="btn btn-sm btn-danger"data-sub-out="${p.id}">Tarik Keluar</button>
             </div>
           `
             )
@@ -3066,11 +3064,11 @@
         </div>
       `;
     } else {
-      const outPlayer = starters.find((p) => p.id === selectedSubOutId);
+      const outPlayer = starters.find((p) =>p.id === selectedSubOutId);
       subSectionHtml = `
         <div style="font-size:10.5px;color:#fca5a5;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
           <span>Keluar: <strong>${outPlayer ? outPlayer.name : "-"}</strong></span>
-          <button class="btn btn-sm btn-sec" id="btnCancelSubSelect">Batal Pilih</button>
+          <button class="btn btn-sm btn-sec"id="btnCancelSubSelect">Batal Pilih</button>
         </div>
         <div class="pause-sub-list">
           ${
@@ -3084,7 +3082,7 @@
                     <strong>${b.name}</strong> <span class="badge">${b.role}</span>
                     <div style="font-size:9.5px;color:#6ee7b7;">OVR ${Number(b.skill).toFixed(1)} • Stamina ${b.stamina}%</div>
                   </div>
-                  <button class="btn btn-sm" data-sub-in="${b.id}">Masukkan</button>
+                  <button class="btn btn-sm"data-sub-in="${b.id}">Masukkan</button>
                 </div>
               `
                   )
@@ -3096,7 +3094,7 @@
 
     showModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h3 style="font-size:14.5px;">⏸️ Jeda Taktik & Pergantian (${liveMatch.minute}')</h3>
+        <h3 style="font-size:14.5px;">Jeda Taktik & Pergantian (${liveMatch.minute}')</h3>
         <span class="badge">Ganti: ${liveMatch.subsUsed}/${liveMatch.maxSubs}</span>
       </div>
 
@@ -3104,14 +3102,14 @@
       <select id="selPauseTactic">
         ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
       </select>
-      <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}" style="margin-bottom:8px;">
+      <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}"style="margin-bottom:8px;">
         <strong>${matchup.label}</strong>
       </div>
 
-      <div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">🔄 Pergantian Pemain</div>
+      <div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">Pergantian Pemain</div>
       ${subSectionHtml}
 
-      <button class="btn" id="btnResumeMatch">▶️ LANJUTKAN PERTANDINGAN</button>
+      <button class="btn"id="btnResumeMatch">LANJUTKAN PERTANDINGAN</button>
     `);
 
     document.getElementById("selPauseTactic").onchange = (e) => {
@@ -3122,7 +3120,7 @@
       const newMatchup = evaluateTacticMatchup(state.tactic, opp.tactic);
       saveGame();
       liveMatch.logs.unshift(
-        `<span class="log-half">${liveMatch.minute}' 📋 Taktik diubah dari ${oldTac} ke ${newTac}. (${newMatchup.label})</span>`
+        `<span class="log-half">${liveMatch.minute}'Taktik diubah dari ${oldTac} ke ${newTac}. (${newMatchup.label})</span>`
       );
       renderPauseModalContent();
     };
@@ -3148,15 +3146,15 @@
       btn.onclick = () => {
         SFX.click();
         const inId = Number(btn.getAttribute("data-sub-in"));
-        const pOut = state.players.find((p) => p.id === selectedSubOutId);
-        const pIn = state.players.find((p) => p.id === inId);
+        const pOut = state.players.find((p) =>p.id === selectedSubOutId);
+        const pIn = state.players.find((p) =>p.id === inId);
         if (pOut && pIn && liveMatch.subsUsed < liveMatch.maxSubs) {
           pOut.isStarter = false;
           pIn.isStarter = true;
           liveMatch.subsUsed += 1;
           saveGame();
           liveMatch.logs.unshift(
-            `<span class="log-half">${liveMatch.minute}' 🔄 PERGANTIAN PEMAIN! ${pIn.name} (${pIn.role}, Stm ${pIn.stamina}%) masuk menggantikan ${pOut.name}.</span>`
+            `<span class="log-half">${liveMatch.minute}'PERGANTIAN PEMAIN! ${pIn.name} (${pIn.role}, Stm ${pIn.stamina}%) masuk menggantikan ${pOut.name}.</span>`
           );
           selectedSubOutId = null;
           renderPauseModalContent();
@@ -3169,7 +3167,7 @@
 
   function startMatch(opp, bracketSlot, isFriendly) {
     SFX.whistle(false);
-    const bonWageTotal = isFriendly ? 0 : state.players.reduce((s, p) => s + p.wage, 0);
+    const bonWageTotal = isFriendly ? 0 : state.players.reduce((s, p) =>s + p.wage, 0);
     const matchCost = (isFriendly ? 25000 : 50000) + bonWageTotal;
     state.cash -= matchCost;
 
@@ -3177,8 +3175,8 @@
     const oppTacObj = TACTICS[opp.tactic] || TACTICS.POSSESSION;
     const titleLabel = isFriendly ? `Uji Coba (${MONTHS_ID[state.monthIdx]} W${state.weekInMonth})` : getStageShortLabel(state.stage);
     const fullBanner = isFriendly
-      ? `🤝 LAGA PERSAHABATAN PRA-MUSIM • ${MONTHS_ID[state.monthIdx]} ${state.year} Week ${state.weekInMonth}`
-      : `🏆 ${getStageFullLabel(state.stage)} (${state.year})`;
+      ? `LAGA PERSAHABATAN PRA-MUSIM • ${MONTHS_ID[state.monthIdx]} ${state.year} Week ${state.weekInMonth}`
+      : ` ${getStageFullLabel(state.stage)} (${state.year})`;
 
     liveMatch = {
       opp,
@@ -3196,8 +3194,8 @@
       visual: createVisualState(),
       logs: [
         `<span class="log-half">0' ${fullBanner}</span>`,
-        `<span class="log-half">0' 📋 Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
-        `0' 📣 PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`
+        `<span class="log-half">0'Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
+        `0'PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`
       ]
     };
 
@@ -3227,10 +3225,10 @@
           showArrow: false,
           team: "NEUTRAL",
           caption: `Half Time (45') — Turun Minum`,
-          flash: "⏸️ HALF TIME"
+          flash: "HALF TIME"
         });
         liveMatch.logs.unshift(
-          `<span class="log-half">45' ⏸️ HALF TIME! Peluit turun minum berbunyi. Pemain melipir ke pinggir lapangan minum es teh plastik & makan pisang.</span>`
+          `<span class="log-half">45'HALF TIME! Peluit turun minum berbunyi. Pemain melipir ke pinggir lapangan minum es teh plastik & makan pisang.</span>`
         );
       }
 
@@ -3261,7 +3259,7 @@
           showArrow: false,
           team: "USER",
           caption: `Peluit Panjang (90') — Laga ${state.userShortRw} vs ${liveMatch.opp.shortName} Usai!`,
-          flash: "🏁 FULL TIME"
+          flash: "FULL TIME"
         });
       }
 
@@ -3284,10 +3282,10 @@
       team: "OPP",
       arrowColor: "#f87171",
       caption: `Bola di kaki ${oppStarter} (${liveMatch.opp.shortName})`,
-      flash: "▶️ BABAK 2"
+      flash: "BABAK 2"
     });
     liveMatch.logs.unshift(
-      `<span class="log-half">46' ▶️ BABAK KEDUA DIMULAI! Habis nenggak es teh plastik, tenaga pemain langsung ngecas lagi!</span>`
+      `<span class="log-half">46'BABAK KEDUA DIMULAI! Habis nenggak es teh plastik, tenaga pemain langsung ngecas lagi!</span>`
     );
     renderLiveMatch();
     runSecondHalfLoop();
@@ -3314,22 +3312,22 @@
     const roll = Math.random();
 
     const xi = getStartingEleven().filter((p) => !p.injured);
-    const outfielders = xi.filter((p) => p.role !== "KIPER");
-    const gk = xi.find((p) => p.role === "KIPER") || { name: "Kiper" };
+    const outfielders = xi.filter((p) =>p.role !== "KIPER");
+    const gk = xi.find((p) =>p.role === "KIPER") || { name: "Kiper" };
     const p1 = outfielders.length ? outfielders[Math.floor(Math.random() * outfielders.length)].name : "Pemain Warga";
     const p2 = outfielders.length ? outfielders[Math.floor(Math.random() * outfielders.length)].name : "Rekan Setim";
     const oppPlayer = m.opp.roster[Math.floor(Math.random() * m.opp.roster.length)];
 
     if (roll < atkChance) {
       SFX.goal();
-      const krisnaPlayer = xi.find((p) => p.id === 101);
+      const krisnaPlayer = xi.find((p) =>p.id === 101);
       const scorerName = krisnaPlayer && Math.random() < 0.30 ? krisnaPlayer.name : p1;
       m.userScore++;
       if (!m.isFriendly) {
         recordGoalStat(scorerName, state.userShortRw, 1, 0);
         if (p2 && p2 !== p1) recordGoalStat(p2, state.userShortRw, 0, 1);
       }
-      const assisterName = p2 && p2 !== scorerName ? p2 : (outfielders.find((p) => p.name !== scorerName)?.name || "Rekan Setim");
+      const assisterName = p2 && p2 !== scorerName ? p2 : (outfielders.find((p) =>p.name !== scorerName)?.name || "Rekan Setim");
       updateBallVisual(m, {
         tx: 0.98,
         ty: 0.5,
@@ -3338,16 +3336,16 @@
         team: "USER",
         arrowColor: "#fde047",
         caption: `Goal!! ${scorerName} (${state.userShortRw})`,
-        flash: `⚽ Goal!! ${scorerName} (${state.userShortRw})`
+        flash: `Goal!! ${scorerName} (${state.userShortRw})`
       });
       const goalLines = [
-        `${m.minute}' ⚽ GOALLL!! ${scorerName} nendang pake dengkul apa meriam tuh?! Jala ${m.opp.name} sampai mau copot!`,
-        `${m.minute}' ⚽ GOL GOKIL! Umpan ${assisterName} disontek manja sama ${scorerName}, kiper ${m.opp.shortName} cuma melongo liatin es teh plastik!`,
-        `${m.minute}' ⚽ JLEB!! ${scorerName} ngolongin bek lawan lalu nyemes bola ke gawang ${m.opp.name}. Warga langsung joget di pinggir lapangan!`,
-        `${m.minute}' ⚽ GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`
+        `${m.minute}'GOALLL!! ${scorerName} nendang pake dengkul apa meriam tuh?! Jala ${m.opp.name} sampai mau copot!`,
+        `${m.minute}'GOL GOKIL! Umpan ${assisterName} disontek manja sama ${scorerName}, kiper ${m.opp.shortName} cuma melongo liatin es teh plastik!`,
+        `${m.minute}'JLEB!! ${scorerName} ngolongin bek lawan lalu nyemes bola ke gawang ${m.opp.name}. Warga langsung joget di pinggir lapangan!`,
+        `${m.minute}'GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`
       ];
       m.logs.unshift(`<span class="log-goal">${goalLines[Math.floor(Math.random() * goalLines.length)]}</span>`);
-    } else if (roll > 1 - defChance) {
+    } else if (roll >1 - defChance) {
       SFX.concede();
       m.oppScore++;
       if (!m.isFriendly) {
@@ -3363,14 +3361,14 @@
         team: "OPP",
         arrowColor: "#ef4444",
         caption: `Goal!! ${oppPlayer} (${m.opp.shortName})`,
-        flash: `❌ Goal!! ${oppPlayer} (${m.opp.shortName})`
+        flash: `Goal!! ${oppPlayer} (${m.opp.shortName})`
       });
-      const reasonText = !cond.ok ? ` (${cond.warningText})` : "";
+      const reasonText = !cond.ok ? `(${cond.warningText})` : "";
       const concedeLines = [
-        `${m.minute}' ❌ WADUH KEBOBOLAN! Bek kita malah ngobrolin cicilan motor, ${oppPlayer} (${m.opp.name}) nyelonong bikin gol${reasonText}!`,
-        `${m.minute}' ❌ ADUHH! ${oppPlayer} dari ${m.opp.name} nyolong bola pas lini belakang lagi lengah, gawang ${state.userShortRw} jebol!`,
-        `${m.minute}' ❌ YAH MASUK! Bola mantul batu kerikil lapangan, ${gk.name} kalah langkah sama tembakan ${oppPlayer} (${m.opp.shortName}).`,
-        `${m.minute}' ❌ KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`
+        `${m.minute}'WADUH KEBOBOLAN! Bek kita malah ngobrolin cicilan motor, ${oppPlayer} (${m.opp.name}) nyelonong bikin gol${reasonText}!`,
+        `${m.minute}'ADUHH! ${oppPlayer} dari ${m.opp.name} nyolong bola pas lini belakang lagi lengah, gawang ${state.userShortRw} jebol!`,
+        `${m.minute}'YAH MASUK! Bola mantul batu kerikil lapangan, ${gk.name} kalah langkah sama tembakan ${oppPlayer} (${m.opp.shortName}).`,
+        `${m.minute}'KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`
       ];
       m.logs.unshift(`<span class="log-danger">${concedeLines[Math.floor(Math.random() * concedeLines.length)]}</span>`);
     } else {
@@ -3389,8 +3387,8 @@
           caption: `${cardLabel} ${cardActor}`
         });
         const cardLine = isRed
-          ? `${m.minute}' 🟥 KARTU MERAH WOY! ${cardActor} tekelnya udah kayak mau motong rumput liar! Wasit langsung ngeluarin kartu merah!`
-          : `${m.minute}' 🟨 KARTU KUNING! ${cardActor} nyeruduk lawan tanpa permisi, wasit langsung nge-spuit kenceng banget!`;
+          ? `${m.minute}'[KARTU MERAH] ${cardActor} tekelnya udah kayak mau motong rumput liar! Wasit langsung ngeluarin kartu merah!`
+          : `${m.minute}'[KARTU KUNING] ${cardActor} nyeruduk lawan tanpa permisi, wasit langsung nge-spuit kenceng banget!`;
         SFX.card(isRed);
         m.logs.unshift(`<span class="${isRed ? "log-danger" : "log-warn"}">${cardLine}</span>`);
         return;
@@ -3406,7 +3404,7 @@
           caption: `Umpan datar (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Umpan lambung ${p2} melambung tinggi banget, hampir nyapa layangan anak-anak gang sebelah!`,
+          text: `${m.minute}'Umpan lambung ${p2} melambung tinggi banget, hampir nyapa layangan anak-anak gang sebelah!`,
           tx: 0.84,
           ty: 0.34,
           arc: 24,
@@ -3414,7 +3412,7 @@
           caption: `Umpan lambung (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Umpan pendek santuy dari ${p1} (${state.userShortRw}) kayak lagi oper gorengan di poskamling.`,
+          text: `${m.minute}'Umpan pendek santuy dari ${p1} (${state.userShortRw}) kayak lagi oper gorengan di poskamling.`,
           tx: 0.62,
           ty: 0.54,
           arc: 5,
@@ -3422,7 +3420,7 @@
           caption: `Umpan pendek (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Umpan jauh ${p2} terbang jauh melintasi lapangan, penonton sampai mendongak bareng-bareng!`,
+          text: `${m.minute}'Umpan jauh ${p2} terbang jauh melintasi lapangan, penonton sampai mendongak bareng-bareng!`,
           tx: 0.88,
           ty: 0.62,
           arc: 26,
@@ -3430,7 +3428,7 @@
           caption: `Umpan jauh (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Umpan terobosan tajam ${p1} nembus celah sempit, bek ${m.opp.shortName} sampai muter badan!`,
+          text: `${m.minute}'Umpan terobosan tajam ${p1} nembus celah sempit, bek ${m.opp.shortName} sampai muter badan!`,
           tx: 0.86,
           ty: 0.45,
           arc: 8,
@@ -3438,7 +3436,7 @@
           caption: `Umpan terobosan (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Serangan berbahaya dari ${state.userShortRw}! Jantung warga di pinggir lapangan langsung deg-degan!`,
+          text: `${m.minute}'Serangan berbahaya dari ${state.userShortRw}! Jantung warga di pinggir lapangan langsung deg-degan!`,
           tx: 0.92,
           ty: 0.5,
           arc: 14,
@@ -3446,7 +3444,7 @@
           caption: `Serangan berbahaya dari ${state.userShortRw}`
         },
         {
-          text: `${m.minute}' Serangan berbahaya dari ${m.opp.shortName}! Awas lini belakang jangan bengong!`,
+          text: `${m.minute}'Serangan berbahaya dari ${m.opp.shortName}! Awas lini belakang jangan bengong!`,
           tx: 0.08,
           ty: 0.5,
           arc: 14,
@@ -3454,7 +3452,7 @@
           caption: `Serangan berbahaya dari ${m.opp.shortName}`
         },
         {
-          text: `${m.minute}' Bola mati buat ${state.userShortRw}! Semua pada pasang kuda-kuda kayak mau adu panco!`,
+          text: `${m.minute}'Bola mati buat ${state.userShortRw}! Semua pada pasang kuda-kuda kayak mau adu panco!`,
           tx: 0.78,
           ty: 0.28,
           arc: 16,
@@ -3462,7 +3460,7 @@
           caption: `Bola mati (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Sepak pojok buat ${state.userShortRw}! Tukang cilok di pojokan sampai ikut ngecek bola!`,
+          text: `${m.minute}'Sepak pojok buat ${state.userShortRw}! Tukang cilok di pojokan sampai ikut ngecek bola!`,
           tx: 0.96,
           ty: 0.12,
           arc: 22,
@@ -3470,7 +3468,7 @@
           caption: `Sepak pojok (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Throw in buat ${m.opp.shortName}! Lemparan ke dalam sambil ancang-ancang tiga langkah!`,
+          text: `${m.minute}'Throw in buat ${m.opp.shortName}! Lemparan ke dalam sambil ancang-ancang tiga langkah!`,
           tx: 0.35,
           ty: 0.04,
           arc: 15,
@@ -3478,7 +3476,7 @@
           caption: `Throw in (${m.opp.shortName})`
         },
         {
-          text: `${m.minute}' Bola di kaki ${p1} (${state.userShortRw}), digoyang dikit biar lawan pusing tujuh keliling!`,
+          text: `${m.minute}'Bola di kaki ${p1} (${state.userShortRw}), digoyang dikit biar lawan pusing tujuh keliling!`,
           tx: 0.66,
           ty: 0.46,
           arc: 6,
@@ -3486,7 +3484,7 @@
           caption: `Bola di kaki ${p1} (${state.userShortRw})`
         },
         {
-          text: `${m.minute}' Bola di kaki ${oppPlayer} (${m.opp.shortName}), buruan tutup ruang geraknya sebelum bikin ulah!`,
+          text: `${m.minute}'Bola di kaki ${oppPlayer} (${m.opp.shortName}), buruan tutup ruang geraknya sebelum bikin ulah!`,
           tx: 0.34,
           ty: 0.54,
           arc: 6,
@@ -3495,7 +3493,7 @@
         }
       ];
 
-      const krisnaActive = xi.find((p) => p.id === 101);
+      const krisnaActive = xi.find((p) =>p.id === 101);
       if (krisnaActive && Math.random() < 0.04) {
         if (Math.random() < 0.30) {
           SFX.goal();
@@ -3512,9 +3510,9 @@
             team: "USER",
             arrowColor: "#fde047",
             caption: `Goal!! ${krisnaActive.name} (${state.userShortRw})`,
-            flash: `⚽ Goal!! ${krisnaActive.name} (${state.userShortRw})`
+            flash: `Goal!! ${krisnaActive.name} (${state.userShortRw})`
           });
-          m.logs.unshift(`<span class="log-goal">${m.minute}' ⚽ GOALLL!! Tembakan terukur ${krisnaActive.name} merobek jala gawang ${m.opp.name}!</span>`);
+          m.logs.unshift(`<span class="log-goal">${m.minute}'GOALLL!! Tembakan terukur ${krisnaActive.name} merobek jala gawang ${m.opp.name}!</span>`);
           return;
         } else {
           updateBallVisual(m, {
@@ -3525,7 +3523,7 @@
             team: "USER",
             caption: `Peluang ${krisnaActive.name} melenceng tipis!`
           });
-          m.logs.unshift(`${m.minute}' 😱 NYARIS!! Tendangan ${krisnaActive.name} cuma nyerempet mistar gawang ${m.opp.shortName}!`);
+          m.logs.unshift(`${m.minute}'NYARIS!! Tendangan ${krisnaActive.name} cuma nyerempet mistar gawang ${m.opp.shortName}!`);
           return;
         }
       }
@@ -3545,28 +3543,28 @@
   function finishMatch(m) {
     if (m.isFriendly) {
       let prize = 75000;
-      if (m.userScore > m.oppScore) {
+      if (m.userScore >m.oppScore) {
         prize = 135000;
         state.morale = Math.min(100, state.morale + 8);
-        m.logs.unshift(`<span class="log-goal">90' 🤝 UJI COBA MENANG ${m.userScore}-${m.oppScore}! Penonton puas kasih saweran +${formatRp(prize)} & Moral +8%!</span>`);
+        m.logs.unshift(`<span class="log-goal">90'UJI COBA MENANG ${m.userScore}-${m.oppScore}! Penonton puas kasih saweran +${formatRp(prize)} & Moral +8%!</span>`);
       } else if (m.userScore === m.oppScore) {
         prize = 95000;
         state.morale = Math.min(100, state.morale + 4);
-        m.logs.unshift(`<span class="log-half">90' 🤝 UJI COBA IMBANG ${m.userScore}-${m.oppScore}! Dapat saweran tiket +${formatRp(prize)} & Moral +4%.</span>`);
+        m.logs.unshift(`<span class="log-half">90'UJI COBA IMBANG ${m.userScore}-${m.oppScore}! Dapat saweran tiket +${formatRp(prize)} & Moral +4%.</span>`);
       } else {
         prize = 65000;
         state.morale = Math.max(20, state.morale - 3);
-        m.logs.unshift(`<span class="log-warn">90' 🤝 UJI COBA KALAH ${m.userScore}-${m.oppScore}. Evaluasi taktik! Saweran hiburan +${formatRp(prize)}.</span>`);
+        m.logs.unshift(`<span class="log-warn">90'UJI COBA KALAH ${m.userScore}-${m.oppScore}. Evaluasi taktik! Saweran hiburan +${formatRp(prize)}.</span>`);
       }
       state.cash += prize;
 
       const trainChance = 0.35 + state.facilities.pitch * 0.12;
-      const localXI = getStartingEleven().filter((p) => p.wage === 0);
+      const localXI = getStartingEleven().filter((p) =>p.wage === 0);
       if (localXI.length && Math.random() < trainChance) {
         const lucky = localXI[Math.floor(Math.random() * localXI.length)];
         const microUp = Number((0.05 + Math.random() * 0.05).toFixed(2));
         lucky.skill = Number(Math.min(85.0, (lucky.skill || 66) + microUp).toFixed(2));
-        m.logs.unshift(`<span class="log-goal">📈 Jam terbang uji coba bikin skill ${lucky.name} naik +${microUp.toFixed(2)} (OVR ${lucky.skill.toFixed(1)})!</span>`);
+        m.logs.unshift(`<span class="log-goal">Jam terbang uji coba bikin skill ${lucky.name} naik +${microUp.toFixed(2)} (OVR ${lucky.skill.toFixed(1)})!</span>`);
       }
 
       state.players.forEach((p) => {
@@ -3584,11 +3582,11 @@
     let penNote = "";
     let prize = 0;
 
-    if (m.userScore > m.oppScore) {
+    if (m.userScore >m.oppScore) {
       userWon = true;
       prize = state.stage === "FINAL" ? 650000 : 180000;
       state.morale = Math.min(100, state.morale + 10);
-      m.logs.unshift(`<span class="log-goal">90' 🏁 PELUIT PANJANG! Menang ${m.userScore}-${m.oppScore}! Lolos ke babak berikutnya & saweran +${formatRp(prize)}.</span>`);
+      m.logs.unshift(`<span class="log-goal">90'PELUIT PANJANG! Menang ${m.userScore}-${m.oppScore}! Lolos ke babak berikutnya & saweran +${formatRp(prize)}.</span>`);
     } else if (m.userScore === m.oppScore) {
       const penWin = Math.random() < 0.56;
       userWon = penWin;
@@ -3596,17 +3594,17 @@
       if (userWon) {
         prize = state.stage === "FINAL" ? 650000 : 150000;
         state.morale = Math.min(100, state.morale + 8);
-        m.logs.unshift(`<span class="log-goal">90' 🥅 ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, ${state.userShortRw} menang penalti 4-3! Saweran +${formatRp(prize)}.</span>`);
+        m.logs.unshift(`<span class="log-goal">90'ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, ${state.userShortRw} menang penalti 4-3! Saweran +${formatRp(prize)}.</span>`);
       } else {
         prize = 45000;
         state.morale = Math.max(15, state.morale - 12);
-        m.logs.unshift(`<span class="log-danger">90' 🥅 ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, kalah adu penalti 3-4. Langkah terhenti!</span>`);
+        m.logs.unshift(`<span class="log-danger">90'ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, kalah adu penalti 3-4. Langkah terhenti!</span>`);
       }
     } else {
       userWon = false;
       prize = 40000;
       state.morale = Math.max(15, state.morale - 12);
-      m.logs.unshift(`<span class="log-danger">90' 🏁 Kalah ${m.userScore}-${m.oppScore}. ${state.userShortRw} gugur dari turnamen RW Cup!</span>`);
+      m.logs.unshift(`<span class="log-danger">90'Kalah ${m.userScore}-${m.oppScore}. ${state.userShortRw} gugur dari turnamen RW Cup!</span>`);
     }
 
     state.cash += prize;
@@ -3617,16 +3615,16 @@
         p.stamina = Math.max(15, p.stamina - (10 + Math.floor(Math.random() * 8)));
         if (!p.injured && Math.random() < injuryRisk) {
           p.injured = true;
-          m.logs.unshift(`<span class="log-danger">🚑 ${p.name} keseleo engkel seusai laga! Butuh tukang urut.</span>`);
+          m.logs.unshift(`<span class="log-danger"> ${p.name} keseleo engkel seusai laga! Butuh tukang urut.</span>`);
         }
       }
     });
 
-    state.players = state.players.filter((p) => p.wage === 0);
+    state.players = state.players.filter((p) =>p.wage === 0);
     Object.keys(state.bonBids || {}).forEach((k) => {
       if (state.bonBids[k]) state.bonBids[k].userHired = false;
     });
-    while (state.players.filter((p) => p.isStarter).length < 11) {
+    while (state.players.filter((p) =>p.isStarter).length < 11) {
       const nextSub = state.players.find((p) => !p.isStarter);
       if (!nextSub) break;
       nextSub.isStarter = true;
@@ -3634,7 +3632,7 @@
 
     const otherLogs = advanceKnockoutBracketAfterUserMatch(m.bracketSlot, userWon, m.userScore, m.oppScore, penNote);
     otherLogs.forEach((txt) => {
-      m.logs.unshift(`<span class="log-half">📢 ${txt}</span>`);
+      m.logs.unshift(`<span class="log-half"> ${txt}</span>`);
     });
 
     if (state.weekInMonth < 4) state.weekInMonth += 1;
@@ -3645,7 +3643,7 @@
       state.showChampCelebration = true;
       state.lastChampQuote = gokilQuote;
       SFX.victory();
-      m.logs.unshift(`<span class="log-goal">🏆 SELAMAT!! ${state.userTeamName} RESMI JUARA PIALA RW CUP ${state.year}!</span>`);
+      m.logs.unshift(`<span class="log-goal">SELAMAT!! ${state.userTeamName} RESMI JUARA PIALA RW CUP ${state.year}!</span>`);
     }
 
     saveGame();
@@ -3658,7 +3656,7 @@
     const curSpeed = getTickMs();
 
     let phaseBadge = `${m.stageLabel} • ${m.minute}'`;
-    if (m.paused) phaseBadge = `⏸️ PAUSE • ${m.minute}'`;
+    if (m.paused) phaseBadge = `PAUSE • ${m.minute}'`;
     else if (m.phase === "HALF_TIME") phaseBadge = `HALF TIME (45')`;
     else if (m.phase === "SECOND_HALF") phaseBadge = `${m.stageLabel} • ${m.minute}'`;
     else if (m.phase === "FULL_TIME") phaseBadge = `FULL TIME (90')`;
@@ -3668,24 +3666,24 @@
       actionArea = `
         <div class="ht-panel">
           <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:4px;">
-            ⏸️ Turun Minum — Ubah Taktik Babak Kedua
+            Turun Minum — Ubah Taktik Babak Kedua
           </div>
-          <select id="selHtTactic" style="margin-bottom:6px;padding:6px 8px;font-size:11px;">
+          <select id="selHtTactic"style="margin-bottom:6px;padding:6px 8px;font-size:11px;">
             ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
           </select>
-          <div class="live-controls" style="grid-template-columns: 1fr 1fr;">
-            <button class="btn btn-sec" id="btnHtSub">Ganti Pemain (${m.subsUsed}/${m.maxSubs})</button>
-            <button class="btn btn-amber" id="btnKickOff2">Babak 2</button>
+          <div class="live-controls"style="grid-template-columns: 1fr 1fr;">
+            <button class="btn btn-sec"id="btnHtSub">Ganti Pemain (${m.subsUsed}/${m.maxSubs})</button>
+            <button class="btn btn-amber"id="btnKickOff2">Babak 2</button>
           </div>
         </div>
       `;
     } else if (m.phase === "FULL_TIME") {
-      actionArea = `<button class="btn" id="btnBackMarkas">Kembali ke Markas RW</button>`;
+      actionArea = `<button class="btn"id="btnBackMarkas">Kembali ke Markas RW</button>`;
     } else {
       actionArea = `
         <div class="live-controls">
-          <button class="btn btn-amber" id="btnPauseTactic">Pause</button>
-          <button class="btn btn-sec" disabled>${m.paused ? "Laga Dijeda..." : `Berjalan (${m.minute}' / ${m.half === 1 ? "45'" : "90'"})`}</button>
+          <button class="btn btn-amber"id="btnPauseTactic">Pause</button>
+          <button class="btn btn-sec"disabled>${m.paused ? "Laga Dijeda..." : `Berjalan (${m.minute}' / ${m.half === 1 ? "45'" : "90'"})`}</button>
         </div>
       `;
     }
@@ -3693,7 +3691,7 @@
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>🔴 LIVE RW CUP • ${TACTICS[state.tactic].short}</span>
+          <span>LIVE RW CUP • ${TACTICS[state.tactic].short}</span>
           <span class="badge">${phaseBadge}</span>
         </div>
         <div class="scoreboard">
@@ -3704,11 +3702,11 @@
         <canvas id="pitchCanvas"></canvas>
 
         <div class="speed-bar">
-          <span class="speed-label">⏱️ Tempo Teks:</span>
+          <span class="speed-label">Tempo Teks:</span>
           <div class="speed-group">
-            <button type="button" class="speed-btn ${curSpeed === 3000 ? "active" : ""}" data-speed="3000">3 detik</button>
-            <button type="button" class="speed-btn ${curSpeed === 2000 ? "active" : ""}" data-speed="2000">2 detik</button>
-            <button type="button" class="speed-btn ${curSpeed === 1000 ? "active" : ""}" data-speed="1000">1 detik</button>
+            <button type="button"class="speed-btn ${curSpeed === 3000 ? "active" : ""}"data-speed="3000">3 detik</button>
+            <button type="button"class="speed-btn ${curSpeed === 2000 ? "active" : ""}"data-speed="2000">2 detik</button>
+            <button type="button"class="speed-btn ${curSpeed === 1000 ? "active" : ""}"data-speed="1000">1 detik</button>
           </div>
         </div>
 
@@ -3722,7 +3720,7 @@
     startPitchAnimation();
 
     document.querySelectorAll("[data-speed]").forEach((btn) => {
-      btn.onclick = () => setMatchSpeed(Number(btn.getAttribute("data-speed")));
+      btn.onclick = () =>setMatchSpeed(Number(btn.getAttribute("data-speed")));
     });
 
     if (m.phase === "HALF_TIME") {
@@ -3750,19 +3748,19 @@
   }
 
   function openEditPlayerNameModal(playerId) {
-    const player = state.players.find((p) => p.id === playerId);
-    if (!player || player.wage > 0) return;
+    const player = state.players.find((p) =>p.id === playerId);
+    if (!player || player.wage >0) return;
 
     const safeVal = player.name.replace(/"/g, "&quot;");
     showModal(`
-      <h3 style="margin-bottom:6px;font-size:15px;">✏️ Edit Nama Pemain</h3>
+      <h3 style="margin-bottom:6px;font-size:15px;">Edit Nama Pemain</h3>
       <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
-        Ubah nama <strong>${player.role}</strong> (${player.tag}) sesuai warga atau julukan di kampungmu.
+        Ubah nama <strong>${player.role}</strong>(${player.tag}) sesuai warga atau julukan di kampungmu.
       </p>
-      <input type="text" id="inpEditPlayerName" maxlength="26" value="${safeVal}" placeholder="Masukkan nama pemain..." />
-      <div class="grid-2" style="margin-top:6px;">
-        <button class="btn btn-sec" id="btnCancelEditName">Batal</button>
-        <button class="btn" id="btnSaveEditName">Simpan Nama</button>
+      <input type="text"id="inpEditPlayerName"maxlength="26"value="${safeVal}"placeholder="Masukkan nama pemain..." />
+      <div class="grid-2"style="margin-top:6px;">
+        <button class="btn btn-sec"id="btnCancelEditName">Batal</button>
+        <button class="btn"id="btnSaveEditName">Simpan Nama</button>
       </div>
     `);
 
@@ -3779,7 +3777,7 @@
     document.getElementById("btnSaveEditName").onclick = () => {
       const trimmed = (inp.value || "").trim();
       if (!trimmed) {
-        showToast("⚠️ Nama pemain tidak boleh kosong!");
+        showToast("Nama pemain tidak boleh kosong!");
         return;
       }
       SFX.upgrade();
@@ -3787,13 +3785,13 @@
       saveGame();
       closeModal();
       renderSquad();
-      showToast(`✅ Nama diubah menjadi ${trimmed}`);
+      showToast(`Nama diubah menjadi ${trimmed}`);
     };
   }
 
   function renderSquad() {
     const main = document.getElementById("mainContent");
-    const xiIds = new Set(getStartingEleven().map((p) => p.id));
+    const xiIds = new Set(getStartingEleven().map((p) =>p.id));
     const listHtml = state.players
       .map(
         (p) => `
@@ -3801,18 +3799,18 @@
           <div class="player-info">
             <h4>
               ${p.name}
-              ${p.wage === 0 ? `<button type="button" class="btn-edit-name" data-edit-player="${p.id}" title="Edit Nama Pemain">Edit</button>` : ""}
+              ${p.wage === 0 ? `<button type="button"class="btn-edit-name"data-edit-player="${p.id}"title="Edit Nama Pemain">Edit</button>` : ""}
               <span class="badge">${p.role}</span>
-              ${xiIds.has(p.id) ? '<span class="badge" style="color:#6ee7b7;">INTI</span>' : '<span class="badge" style="color:#94a3b8;">CAD</span>'}
-              ${p.wage > 0 ? '<span class="badge" style="color:#f59e0b;">BON</span>' : ""}
+              ${xiIds.has(p.id) ? '<span class="badge"style="color:#6ee7b7;">INTI</span>' : '<span class="badge"style="color:#94a3b8;">CAD</span>'}
+              ${p.wage >0 ? '<span class="badge"style="color:#f59e0b;">BON</span>' : ""}
             </h4>
             <p>${p.tag} • Skill: <strong>${Number(p.skill).toFixed(1)}</strong> • Stamina: <strong style="color:${p.stamina < 45 ? "#ef4444" : "#10b981"}">${p.stamina}%</strong></p>
           </div>
           <div>
             ${
               p.injured
-                ? `<span class="badge" style="background:#7f1d1d;color:#fca5a5;">KESELEO</span>`
-                : `<span class="badge" style="background:#064e3b;color:#6ee7b7;">SIAP</span>`
+                ? `<span class="badge"style="background:#7f1d1d;color:#fca5a5;">KESELEO</span>`
+                : `<span class="badge"style="background:#064e3b;color:#6ee7b7;">SIAP</span>`
             }
           </div>
         </div>
@@ -3823,10 +3821,10 @@
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>👕 Daftar Pemain RW</span>
+          <span>Daftar Pemain RW</span>
           <span class="badge">OVR ${getBaseSquadOverall().toFixed(1)} • 11 Inti</span>
         </div>
-        <div class="squad-list" style="overflow-y:auto;">
+        <div class="squad-list"style="overflow-y:auto;">
           ${listHtml}
         </div>
       </div>
@@ -3842,7 +3840,7 @@
   }
 
   function openBonLobbyModal(bonId) {
-    const target = BON_MARKET.find((b) => b.id === bonId);
+    const target = BON_MARKET.find((b) =>b.id === bonId);
     if (!target) return;
     if (!state.bonBids) state.bonBids = generateBonMarketBids(state.userShortRw);
     const bidInfo = state.bonBids[bonId] || { rivalName: "RW 01", rivalOffer: target.wage + 20000, lockedByRival: false, userHired: false };
@@ -3851,9 +3849,9 @@
     const sweetTalkPrice = Math.max(target.wage, bidInfo.rivalOffer - 10000);
 
     showModal(`
-      <h3 style="margin-bottom:4px;font-size:15px;">🤝 Lobi & Rebutan Pemain Bon</h3>
+      <h3 style="margin-bottom:4px;font-size:15px;">Lobi & Rebutan Pemain Bon</h3>
       <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-        <strong>${target.name}</strong> (${target.role} • Skill ${target.skill}) lagi diincar oleh <strong>${bidInfo.rivalName}</strong>!
+        <strong>${target.name}</strong>(${target.role} • Skill ${target.skill}) lagi diincar oleh <strong>${bidInfo.rivalName}</strong>!
       </p>
 
       <div class="lobby-bid-box">
@@ -3871,24 +3869,24 @@
         </div>
       </div>
 
-      <button class="btn" style="margin-bottom:6px;font-size:11px;" id="btnBidOutprice">
-        💰 Salip Tawaran (${formatRp(outbidPrice)}) — Pasti Deal!
+      <button class="btn"style="margin-bottom:6px;font-size:11px;"id="btnBidOutprice">
+         Salip Tawaran (${formatRp(outbidPrice)}) — Pasti Deal!
       </button>
-      <button class="btn btn-amber" style="margin-bottom:6px;font-size:11px;" id="btnBidSweetTalk">
-        🍛 Lobi Nasi Padang + ${formatRp(sweetTalkPrice)} (Peluang 65%)
+      <button class="btn btn-amber"style="margin-bottom:6px;font-size:11px;"id="btnBidSweetTalk">
+         Lobi Nasi Padang + ${formatRp(sweetTalkPrice)} (Peluang 65%)
       </button>
-      <button class="btn btn-sec" style="font-size:11px;" id="btnCloseLobby">Batal Lobi</button>
+      <button class="btn btn-sec"style="font-size:11px;"id="btnCloseLobby">Batal Lobi</button>
     `);
 
     const completeBonSigning = (finalWage) => {
-      if (bidInfo.userHired || state.players.some((p) => p.id === target.id)) {
-        showToast(`⚠️ ${target.name} sudah masuk skuad!`);
+      if (bidInfo.userHired || state.players.some((p) =>p.id === target.id)) {
+        showToast(` ${target.name} sudah masuk skuad!`);
         return;
       }
 
       SFX.upgrade();
       const starters = getStartingEleven();
-      const weakestStarter = [...starters].sort((a, b) => a.skill - b.skill)[0];
+      const weakestStarter = [...starters].sort((a, b) =>a.skill - b.skill)[0];
       if (weakestStarter) weakestStarter.isStarter = false;
 
       state.cash -= finalWage;
@@ -3901,7 +3899,7 @@
       updateHeader();
       closeModal();
       renderBonMarket();
-      showToast(`🤝 Deal! ${target.name} sukses direbut dari ${bidInfo.rivalName} (-${formatRp(finalWage)})!`);
+      showToast(`Deal! ${target.name} sukses direbut dari ${bidInfo.rivalName} (-${formatRp(finalWage)})!`);
     };
 
     document.getElementById("btnBidOutprice").onclick = () => {
@@ -3917,7 +3915,7 @@
         SFX.card(false);
         bidInfo.rivalOffer += 20000;
         saveGame();
-        showToast(`😤 ${bidInfo.rivalName} langsung naikin tawaran jadi ${formatRp(bidInfo.rivalOffer)}!`);
+        showToast(` ${bidInfo.rivalName} langsung naikin tawaran jadi ${formatRp(bidInfo.rivalOffer)}!`);
         openBonLobbyModal(bonId);
       }
     };
@@ -3931,25 +3929,25 @@
   function renderBonMarket() {
     const main = document.getElementById("mainContent");
     if (!state.bonBids) state.bonBids = generateBonMarketBids(state.userShortRw);
-    const hiredCount = state.players.filter((p) => p.wage > 0).length;
+    const hiredCount = state.players.filter((p) =>p.wage >0).length;
 
     const listHtml = BON_MARKET.map((b) => {
-      const hiredPlayer = state.players.find((p) => p.id === b.id);
+      const hiredPlayer = state.players.find((p) =>p.id === b.id);
       const bidInfo = state.bonBids[b.id] || { rivalName: "RW 01", rivalOffer: b.wage + 15000, lockedByRival: false };
       const displayName = hiredPlayer ? hiredPlayer.name : b.name;
 
-      let statusHtml = `<span class="bon-rival-alert">🔥 Diincar ${bidInfo.rivalName} (${formatRp(bidInfo.rivalOffer)})</span>`;
+      let statusHtml = `<span class="bon-rival-alert">Diincar ${bidInfo.rivalName} (${formatRp(bidInfo.rivalOffer)})</span>`;
       let btnLabel = "Lobi & Rebut";
       let btnDisabled = false;
       let btnClass = "btn btn-sm";
 
       if (hiredPlayer) {
-        statusHtml = `<span style="color:#34d399;font-size:9.5px;font-weight:700;">✅ Deal ${formatRp(hiredPlayer.wage)}</span>`;
+        statusHtml = `<span style="color:#34d399;font-size:9.5px;font-weight:700;">Deal ${formatRp(hiredPlayer.wage)}</span>`;
         btnLabel = "Terkontrak";
         btnDisabled = true;
         btnClass = "btn btn-sm btn-sec";
       } else if (bidInfo.lockedByRival) {
-        statusHtml = `<span style="color:#94a3b8;font-size:9.5px;font-weight:700;">🔒 Direbut ${bidInfo.rivalName} bulan ini</span>`;
+        statusHtml = `<span style="color:#94a3b8;font-size:9.5px;font-weight:700;">Direbut ${bidInfo.rivalName} bulan ini</span>`;
         btnLabel = "Dibajak";
         btnDisabled = true;
         btnClass = "btn btn-sm btn-sec";
@@ -3957,7 +3955,7 @@
 
       return `
         <div class="bon-card-item">
-          <div class="player-info" style="min-width:0;flex:1;">
+          <div class="player-info"style="min-width:0;flex:1;">
             <h4 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${displayName} <span class="badge">${b.role}</span>
             </h4>
@@ -3967,7 +3965,7 @@
             <div>${statusHtml}</div>
           </div>
           <div style="flex-shrink:0;">
-            <button class="${btnClass}" data-hire="${b.id}" ${btnDisabled ? "disabled" : ""}>
+            <button class="${btnClass}"data-hire="${b.id}" ${btnDisabled ? "disabled" : ""}>
               ${btnLabel}
             </button>
           </div>
@@ -3978,7 +3976,7 @@
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>🤝 Bursa & Lobi Pemain Bon</span>
+          <span>Bursa & Lobi Pemain Bon</span>
           <span class="badge">${hiredCount} Deal • Siap RW Cup</span>
         </div>
         <p style="font-size:10.5px;color:var(--muted);margin-bottom:6px;line-height:1.3;">
@@ -4012,7 +4010,7 @@
       <div class="bracket-match-card ${hasUser ? "user-match" : ""} ${extraClass || ""}">
         <div class="b-tag">
           <span>${slot.label}</span>
-          <span>${slot.played ? (slot.penNote || "FT") : "⏳"}</span>
+          <span>${slot.played ? (slot.penNote || "FT") : "VS"}</span>
         </div>
         <div class="b-team-row ${hWon ? "winner" : ""} ${hIsUser ? "is-user" : ""}">
           <span>${hName}</span>
@@ -4030,8 +4028,8 @@
     const main = document.getElementById("mainContent");
     const b = state.bracket;
 
-    const topScorers = [...(state.topScorers || [])].sort((a, b) => b.count - a.count).slice(0, 3);
-    const topAssists = [...(state.topAssists || [])].sort((a, b) => b.count - a.count).slice(0, 3);
+    const topScorers = [...(state.topScorers || [])].sort((a, b) =>b.count - a.count).slice(0, 3);
+    const topAssists = [...(state.topAssists || [])].sort((a, b) =>b.count - a.count).slice(0, 3);
 
     const scorerListHtml = topScorers.length
       ? topScorers
@@ -4061,13 +4059,13 @@
 
     const allTeamsOvr = [
       { shortName: state.userShortRw, name: state.userTeamName, ovr: getBaseSquadOverall(), isUser: true },
-      ...RIVALS.map((r) => ({ shortName: r.shortName, name: r.name, ovr: getRivalRating(r.id), isUser: false }))
-    ].sort((a, b) => b.ovr - a.ovr);
+      ...RIVALS.map((r) =>({ shortName: r.shortName, name: r.name, ovr: getRivalRating(r.id), isUser: false }))
+    ].sort((a, b) =>b.ovr - a.ovr);
 
     const ovrListHtml = allTeamsOvr
       .map(
         (t, idx) => `
-        <div class="stat-leader-row" style="${t.isUser ? "background:rgba(16,185,129,0.14);border-radius:4px;padding:3px 5px;" : ""}">
+        <div class="stat-leader-row"style="${t.isUser ? "background:rgba(16,185,129,0.14);border-radius:4px;padding:3px 5px;" : ""}">
           <span style="color:${t.isUser ? "#fde047" : "#e2e8f0"};font-weight:${t.isUser ? "800" : "600"};">
             <strong>${idx + 1}.</strong> ${t.name}
           </span>
@@ -4080,10 +4078,10 @@
     const champText = b.champion ? `Juara: ${b.champion.shortName}` : "9 Tim Gugur";
 
     main.innerHTML = `
-      <div class="card card-grow" style="overflow-y:auto;gap:8px;">
+      <div class="card card-grow"style="overflow-y:auto;gap:8px;">
         <div>
           <div class="card-title">
-            <span>🏆 Bagan & Kekuatan Tim RW</span>
+            <span>Bagan & Kekuatan Tim RW</span>
             <span class="badge">${getStageShortLabel(state.stage)}</span>
           </div>
 
@@ -4121,15 +4119,15 @@
 
         <div style="display:flex;flex-direction:column;gap:6px;">
           <div class="leader-box">
-            <div class="leader-title">📊 Nilai Overall 9 Tim RW (Update Bulanan)</div>
+            <div class="leader-title">Nilai Overall 9 Tim RW (Update Bulanan)</div>
             ${ovrListHtml}
           </div>
           <div class="leader-box">
-            <div class="leader-title">⚽ Top Skorer (Turnamen RW Cup)</div>
+            <div class="leader-title">Top Skorer (Turnamen RW Cup)</div>
             ${scorerListHtml}
           </div>
           <div class="leader-box">
-            <div class="leader-title">👟 Top Assist (Turnamen RW Cup)</div>
+            <div class="leader-title">Top Assist (Turnamen RW Cup)</div>
             ${assistListHtml}
           </div>
         </div>
@@ -4173,29 +4171,13 @@
     };
   });
 
-  document.getElementById("btnSave").onclick = () => {
-    SFX.click();
-    manualSaveGame();
-  };
-  document.getElementById("btnLoad").onclick = () => {
-    SFX.click();
-    manualLoadGame();
-  };
-
-  document.getElementById("btnReset").onclick = () => {
-    SFX.click();
-    if (confirm("Kembali ke Layar Utama dan reset progres aktif?")) {
-      if (matchTimer) clearInterval(matchTimer);
-      if (animFrameId) cancelAnimationFrame(animFrameId);
-      closeModal();
-      localStorage.removeItem(SAVE_KEY);
-      state = null;
-      liveMatch = null;
-      currentTab = "home";
-      currentScene = "TITLE";
-      render();
-    }
-  };
+  const btnHeaderSettings = document.getElementById("btnHeaderSettings");
+  if (btnHeaderSettings) {
+    btnHeaderSettings.onclick = () => {
+      SFX.click();
+      openInGameSettingsModal();
+    };
+  }
 
   state = loadGame();
   currentScene = "TITLE";

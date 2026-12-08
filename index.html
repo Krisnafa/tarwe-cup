@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport"content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tarwe Football Manager — Gamer ID 62</title>
   <style>
     :root {
@@ -97,7 +97,7 @@
       font-weight: 600;
       line-height: 1.15;
       margin-top: 2px;
-      padding-left: 20px;
+      padding-left: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -112,31 +112,20 @@
     }
 
     .btn-hdr {
-      padding: 4px 7px;
-      font-size: 10px;
-      font-weight: 700;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--card-alt);
-      color: #f8fafc;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 7px;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.18);
+      color: #ecfdf5;
       cursor: pointer;
       line-height: 1.2;
+      letter-spacing: 0.2px;
     }
 
     .btn-hdr:active {
       transform: scale(0.96);
-    }
-
-    .btn-hdr-save {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #6ee7b7;
-    }
-
-    .btn-hdr-load {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #fcd34d;
     }
 
     .top-stats {
@@ -939,14 +928,13 @@
       background: none;
       border: none;
       color: var(--muted);
-      padding: 7px 4px;
-      font-size: 10px;
+      padding: 10px 4px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
     }
 
     .nav-btn.active {
@@ -1383,35 +1371,46 @@
     }
 
 
-    /* Mini Diorama Vektor 2D Markas Kampung */
-    .kampung-diorama-card {
+    /* Box Spanduk Iklan (Firebase Realtime Database) */
+    .spanduk-iklan-card {
       background: linear-gradient(180deg, #0b192c 0%, #091220 100%);
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 9px;
-      padding: 6px 8px;
+      padding: 0;
       margin-bottom: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      height: 116px;
+      min-height: 116px;
+      overflow: hidden;
+      position: relative;
+      display: none;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .diorama-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #6ee7b7;
+    .spanduk-iklan-card.active {
+      display: block;
     }
 
-    .diorama-caption {
-      font-size: 9px;
-      color: #cbd5e1;
-      text-align: center;
+    .spanduk-iklan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spanduk-iklan-badge {
+      position: absolute;
+      top: 5px;
+      right: 6px;
       background: rgba(15, 23, 42, 0.78);
-      border-radius: 5px;
-      padding: 2px 6px;
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
     }
 
   </style>
@@ -1420,51 +1419,84 @@
   <div id="app">
     <header>
       <div class="brand-block">
-        <div class="brand-title">⚽ TARWE FOOTBALL MANAGER</div>
-        <div class="brand-sub" id="headerSub">Piala Agustusan Antar-RW • By Gamer ID 62</div>
+        <div class="brand-title">TARWE FOOTBALL MANAGER</div>
+        <div class="brand-sub"id="headerSub">Piala Agustusan Antar-RW • By Gamer ID 62</div>
       </div>
       <div class="header-actions">
-        <button class="btn-hdr btn-hdr-save" id="btnSave" title="Simpan Game">Save</button>
-        <button class="btn-hdr btn-hdr-load" id="btnLoad" title="Muat Simpanan">Load</button>
-        <button class="btn-hdr" id="btnReset" title="Reset Game">Reset</button>
+        <button type="button" class="btn-hdr" id="btnHeaderSettings" title="Pengaturan">Pengaturan</button>
       </div>
     </header>
 
-    <div class="top-stats hidden" id="topStats">
+    <div class="top-stats hidden"id="topStats">
       <div class="stat-box">
         <div class="stat-label">Kas RW</div>
-        <div class="stat-val text-green" id="statCash">Rp 0</div>
+        <div class="stat-val text-green"id="statCash">Rp 0</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Kompak / Moral</div>
-        <div class="stat-val text-amber" id="statMorale">0%</div>
+        <div class="stat-val text-amber"id="statMorale">0%</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Pekan</div>
-        <div class="stat-val" id="statWeek">Jan 2027 • W1</div>
+        <div class="stat-val"id="statWeek">Jan 2027 • W1</div>
       </div>
     </div>
 
     <main id="mainContent"></main>
 
-    <nav class="hidden" id="bottomNav">
-      <button class="nav-btn active" data-tab="home"><span>🏟️</span>Markas</button>
-      <button class="nav-btn" data-tab="squad"><span>👕</span>Skuad</button>
-      <button class="nav-btn" data-tab="bon"><span>🤝</span>Pemain Bon</button>
-      <button class="nav-btn" data-tab="table"><span>🏆</span>Bagan Cup</button>
+    <nav class="hidden"id="bottomNav">
+      <button class="nav-btn active"data-tab="home">Markas</button>
+      <button class="nav-btn"data-tab="squad">Skuad</button>
+      <button class="nav-btn"data-tab="bon">Pemain Bon</button>
+      <button class="nav-btn"data-tab="table">Bagan Cup</button>
     </nav>
   </div>
 
   <!-- Animasi Loading Screen Aktivitas & Logistik -->
-  <div class="activity-loading-overlay hidden" id="activityLoadingOverlay"></div>
+  <div class="activity-loading-overlay hidden"id="activityLoadingOverlay"></div>
 
   <!-- Toast Notifikasi -->
-  <div class="toast-banner hidden" id="toastBanner"></div>
+  <div class="toast-banner hidden"id="toastBanner"></div>
 
   <!-- Modal Event / Pause / Pergantian -->
-  <div class="modal-overlay hidden" id="modalOverlay">
-    <div class="modal-box" id="modalBox"></div>
+  <div class="modal-overlay hidden"id="modalOverlay">
+    <div class="modal-box"id="modalBox"></div>
   </div>
+
+  <!-- Firebase Realtime Database untuk Spanduk Iklan -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    // Konfigurasi Firebase proyek tarwe-footballmanager:
+    const firebaseConfig = {
+      apiKey: "AIzaSyDI0-G71x8h_3lQeqodfAbC9wby2B2RKzc",
+      authDomain: "tarwe-footballmanager.firebaseapp.com",
+      databaseURL: "https://tarwe-footballmanager-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "tarwe-footballmanager",
+      storageBucket: "tarwe-footballmanager.firebasestorage.app",
+      messagingSenderId: "1087623012437",
+      appId: "1:1087623012437:web:8386fee6a6ae2a5fa034dc",
+      measurementId: "G-1QCSFL6PMW"
+    };
+
+    try {
+      if (firebaseConfig.databaseURL && !firebaseConfig.databaseURL.includes("PROJECT_ID_KAMU")) {
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        onValue(ref(db, "spanduk_iklan"), (snapshot) => {
+          const data = snapshot.val() || null;
+          window.__SPANDUK_IKLAN_DATA__ = data;
+          if (typeof window.syncSpandukIklan === "function") {
+            window.syncSpandukIklan(data);
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("Firebase Spanduk Iklan belum aktif:", err);
+    }
+  </script>
 
   <script src="game.js"></script>
 </body>
