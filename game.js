@@ -20,7 +20,6 @@
     { ms: 1000, label: "1 detik (Cepat)" }
   ];
 
-  // Taktik Realistis yang Dipadukan dengan Moral & Stamina Tim
   const TACTICS = {
     POSSESSION: {
       id: "POSSESSION",
@@ -64,7 +63,6 @@
     }
   };
 
-  // Skuad awal dengan rentang skill 65–68 poin (seimbang dengan tim RW lain)
   const INITIAL_PLAYERS = [
     { id: 1, name: "Bang Udin", role: "KIPER", age: 38, skill: 66.0, stamina: 88, wage: 0, tag: "Poskamling", injured: false, isStarter: true },
     { id: 2, name: "Pak RT Hendra", role: "BEK", age: 42, skill: 65.2, stamina: 78, wage: 0, tag: "Sesepuh", injured: false, isStarter: true },
@@ -93,8 +91,7 @@
     { id: 108, name: "Dimas Penalti", role: "STRIKER", skill: 78, stamina: 90, wage: 95000, tag: "Eksekutor Bola Mati" }
   ];
 
-  // Semua tim RW lawan memiliki nilai overall awal 65 - 68 poin dan bersifat dinamis tiap bulan
-  const RIVALS = [
+  const BASE_RIVALS = [
     {
       id: "rw1",
       shortName: "RW 01",
@@ -177,7 +174,29 @@
     }
   ];
 
-  // Event acak situasi kampung yang banyak, variatif, dan gokil!
+  const RW04_FALLBACK = {
+    id: "rw4",
+    shortName: "RW 04",
+    name: "RW 04 (Kampung Tengah)",
+    rating: 66.8,
+    tactic: "POSSESSION",
+    style: "Umpan Pendek Rapi",
+    kit: { primary: "#dc2626", secondary: "#ffffff", collar: "#fde047", stripe: "vertical" },
+    roster: ["Dedi Tengah", "Aris Pos", "Bambang Kios", "Rudi Bakmi", "Ilham Gardu"]
+  };
+
+  let RIVALS = JSON.parse(JSON.stringify(BASE_RIVALS));
+
+  function syncRivalsWithUserRw(cleanRw) {
+    RIVALS = JSON.parse(JSON.stringify(BASE_RIVALS));
+    if (!cleanRw) return;
+    const targetShort = `RW ${cleanRw}`;
+    const dupIdx = RIVALS.findIndex((r) => r.shortName === targetShort);
+    if (dupIdx !== -1) {
+      RIVALS[dupIdx] = JSON.parse(JSON.stringify(RW04_FALLBACK));
+    }
+  }
+
   const RANDOM_EVENTS = [
     {
       title: "Patungan Jimpitan Warga",
@@ -204,7 +223,7 @@
       ]
     },
     {
-      title: "Tawaran 'Sabun'Oknum Bandar",
+      title: "Tawaran 'Sabun' Oknum Bandar",
       desc: "Orang tak dikenal pakai kacamata hitam di warung kopi nawarin duit supaya tim kamu sengaja ngalah di laga berikutnya.",
       options: [
         { text: "Tolak Mentah-Mentah! Harga Diri RW! (Moral +12%)", cash: 0, morale: 12 },
@@ -307,10 +326,12 @@
   let currentTab = "home";
   let liveMatch = null;
   let matchTimer = null;
+  let kickoffResumeTimer = null;
   let animFrameId = null;
   let toastTimeout = null;
   let loadingTimeout = null;
   let selectedSubOutId = null;
+  let wasMatchRunningBeforeSettings = false;
 
   // =========================================================================
   // MESIN AUDIO KERAS (SFX + BGM) VIA WEB AUDIO API — TARWE FOOTBALL MANAGER
@@ -349,7 +370,6 @@
     if (!audioCtx) {
       audioCtx = new AudioContextClass();
 
-      // Compressor/limiter agar suara sangat keras tetap padat dan tidak pecah
       compressor = audioCtx.createDynamicsCompressor();
       compressor.threshold.setValueAtTime(-11, audioCtx.currentTime);
       compressor.knee.setValueAtTime(12, audioCtx.currentTime);
@@ -482,7 +502,6 @@
     }
   };
 
-  // BGM ritmis semangat pertandingan & markas RW
   const BGM_BASS_PATTERN = [130.81, 0, 130.81, 155.56, 174.61, 0, 196.0, 174.61];
   const BGM_LEAD_PATTERN = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
 
@@ -496,10 +515,10 @@
       const inMatch = Boolean(liveMatch && !liveMatch.paused);
       const volScale = inMatch ? 1.2 : 0.8;
 
-      if (bassNote >0) {
+      if (bassNote > 0) {
         playTone(bassNote, bassNote * 0.98, 0.24, "triangle", 0.6 * volScale, "bgm", 0);
       }
-      if (step % 2 === 0 && leadNote >0) {
+      if (step % 2 === 0 && leadNote > 0) {
         playTone(leadNote, leadNote, 0.18, "sine", 0.32 * volScale, "bgm", 0.04);
       }
       if (step % 2 === 1) {
@@ -521,11 +540,6 @@
       if (sfxBus && audioCtx) sfxBus.gain.setValueAtTime(0, audioCtx.currentTime);
       showToast("Suara dimatikan");
     }
-    updateAudioQuickButton();
-  }
-
-  function updateAudioQuickButton() {
-    // Tombol audio dipindahkan ke popup Pengaturan pojok kanan atas
   }
 
   function injectAudioStylesAndControls() {
@@ -561,14 +575,13 @@
   function getAvgStarterStamina() {
     const xi = getStartingEleven();
     if (!xi.length) return 75;
-    return Math.round(xi.reduce((sum, p) =>sum + p.stamina, 0) / xi.length);
+    return Math.round(xi.reduce((sum, p) => sum + p.stamina, 0) / xi.length);
   }
 
-  // Menghitung Overall Murni Skuad (65 - 68+ poin dengan ketelitian desimal)
   function getBaseSquadOverall() {
     if (!state || !state.players || !state.players.length) return 66.5;
     const xi = getStartingEleven();
-    const avg = xi.reduce((sum, p) =>sum + Number(p.skill || 66), 0) / xi.length;
+    const avg = xi.reduce((sum, p) => sum + Number(p.skill || 66), 0) / xi.length;
     return Number(avg.toFixed(1));
   }
 
@@ -577,7 +590,7 @@
     if (state && state.rivalRatings && typeof state.rivalRatings[rivalId] === "number") {
       return Number(state.rivalRatings[rivalId].toFixed(1));
     }
-    const r = RIVALS.find((x) =>x.id === rivalId);
+    const r = RIVALS.find((x) => x.id === rivalId);
     return r ? Number(r.rating.toFixed(1)) : 66.0;
   }
 
@@ -589,12 +602,10 @@
     return map;
   }
 
-  // Perubahan overall bulanan (naik/turun beberapa persen dari 1 poin) untuk semua tim RW
   function applyMonthlyOverallFluctuation() {
     if (!state) return [];
     const changesSummary = [];
 
-    // 1. Fluktuasi tim user (pengaruh fasilitas lapangan & moral bulanan)
     const userPitchBonus = (state.facilities ? state.facilities.pitch : 1) * 0.05;
     const userMoraleFactor = state.morale >= 70 ? 0.08 : state.morale < 45 ? -0.14 : -0.02;
     const userRandom = (Math.random() - 0.42) * 0.24;
@@ -612,7 +623,6 @@
       delta: userDelta
     });
 
-    // 2. Fluktuasi untuk semua 8 tim RW lawan (berkisar 64.0 - 72.0, perubahan +-0.08 s/d +-0.32 poin)
     if (!state.rivalRatings) state.rivalRatings = initRivalRatings();
     RIVALS.forEach((r) => {
       const cur = getRivalRating(r.id);
@@ -687,7 +697,7 @@
     }
 
     return {
-      status: cond.penalty < 0 ? "STRAINED" : totalBonus >0 ? "COUNTER_WIN" : totalBonus < 0 ? "COUNTER_LOSE" : "NEUTRAL",
+      status: cond.penalty < 0 ? "STRAINED" : totalBonus > 0 ? "COUNTER_WIN" : totalBonus < 0 ? "COUNTER_LOSE" : "NEUTRAL",
       bonus: totalBonus,
       cond,
       label: summary
@@ -707,15 +717,15 @@
         badge: "LOGISTIK STAMINA",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
-              <rect x="20"y="42"width="44"height="36"rx="4"fill="#38bdf8"stroke="#0f172a"stroke-width="3"/>
-              <rect x="20"y="42"width="44"height="10"rx="2"fill="#0284c7"stroke="#0f172a"stroke-width="3"/>
-              <line x1="42"y1="42"x2="42"y2="78"stroke="#0f172a"stroke-width="2.5"/>
-              <polygon points="74,40 100,40 96,78 78,78"fill="#ffffff"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
-              <polygon class="vec-water-wave"points="76,54 98,54 95,76 79,76"fill="#0ea5e9"/>
-              <line x1="72"y1="40"x2="102"y2="40"stroke="#0f172a"stroke-width="3.5"stroke-linecap="round"/>
-              <path class="vec-drop-1"d="M84 12 C84 12 78 21 78 25 A6 6 0 0 0 90 25 C90 21 84 12 84 12 Z"fill="#0284c7"stroke="#0f172a"stroke-width="2.5"/>
-              <path class="vec-drop-2"d="M97 18 C97 18 93 24 93 27 A4 4 0 0 0 101 27 C101 24 97 18 97 18 Z"fill="#38bdf8"stroke="#0f172a"stroke-width="2"/>
+            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="42" width="44" height="36" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+              <rect x="20" y="42" width="44" height="10" rx="2" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+              <line x1="42" y1="42" x2="42" y2="78" stroke="#0f172a" stroke-width="2.5"/>
+              <polygon points="74,40 100,40 96,78 78,78" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <polygon class="vec-water-wave" points="76,54 98,54 95,76 79,76" fill="#0ea5e9"/>
+              <line x1="72" y1="40" x2="102" y2="40" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="vec-drop-1" d="M84 12 C84 12 78 21 78 25 A6 6 0 0 0 90 25 C90 21 84 12 84 12 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+              <path class="vec-drop-2" d="M97 18 C97 18 93 24 93 27 A4 4 0 0 0 101 27 C101 24 97 18 97 18 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -727,12 +737,12 @@
         badge: "LATIHAN TAKTIK & FISIK",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
-              <polygon points="34,68 46,34 58,68"fill="#f97316"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
-              <rect x="30"y="68"width="32"height="6"rx="2"fill="#ea580c"stroke="#0f172a"stroke-width="2.5"/>
-              <circle class="vec-cup-rock"cx="82"cy="54"r="15"fill="#ffffff"stroke="#0f172a"stroke-width="3"/>
-              <polygon points="82,45 89,50 86,59 78,59 75,50"fill="#0f172a"/>
-              <polygon class="vec-star-pulse"points="62,22 65,28 72,28 66,32 68,39 62,35 56,39 58,32 52,28 59,28"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
+            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="34,68 46,34 58,68" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="30" y="68" width="32" height="6" rx="2" fill="#ea580c" stroke="#0f172a" stroke-width="2.5"/>
+              <circle class="vec-cup-rock" cx="82" cy="54" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+              <polygon points="82,45 89,50 86,59 78,59 75,50" fill="#0f172a"/>
+              <polygon class="vec-star-pulse" points="62,22 65,28 72,28 66,32 68,39 62,35 56,39 58,32 52,28 59,28" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -744,16 +754,16 @@
         badge: "TERAPI TUKANG URUT",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 58 L64 58 L78 44 L94 52 L76 74 L24 74 Z"fill="#fdba74"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
-              <rect x="56"y="54"width="14"height="20"rx="3"fill="#ffffff"stroke="#0f172a"stroke-width="2.5"/>
+            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 58 L64 58 L78 44 L94 52 L76 74 L24 74 Z" fill="#fdba74" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="56" y="54" width="14" height="20" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
               <g class="vec-hand-press">
-                <rect x="44"y="20"width="32"height="18"rx="9"fill="#fbbf24"stroke="#0f172a"stroke-width="3"/>
-                <line x1="52"y1="30"x2="52"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
-                <line x1="60"y1="30"x2="60"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
-                <line x1="68"y1="30"x2="68"y2="38"stroke="#0f172a"stroke-width="2.5"stroke-linecap="round"/>
+                <rect x="44" y="20" width="32" height="18" rx="9" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+                <line x1="52" y1="30" x2="52" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="60" y1="30" x2="60" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="68" y1="30" x2="68" y2="38" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
               </g>
-              <polygon class="vec-pain-spark"points="88,22 91,29 98,32 91,35 88,42 85,35 78,32 85,29"fill="#10b981"stroke="#0f172a"stroke-width="2"/>
+              <polygon class="vec-pain-spark" points="88,22 91,29 98,32 91,35 88,42 85,35 78,32 85,29" fill="#10b981" stroke="#0f172a" stroke-width="2"/>
             </svg>
           </div>
         `,
@@ -765,15 +775,15 @@
         badge: "KEKOMPAKAN WARGA",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
-              <path class="vec-steam-1"d="M48 34 Q43 26 48 18"fill="none"stroke="#9a3412"stroke-width="3.5"stroke-linecap="round"/>
-              <path class="vec-steam-2"d="M66 34 Q71 26 66 18"fill="none"stroke="#9a3412"stroke-width="3.5"stroke-linecap="round"/>
+            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+              <path class="vec-steam-1" d="M48 34 Q43 26 48 18" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="vec-steam-2" d="M66 34 Q71 26 66 18" fill="none" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
               <g class="vec-cup-rock">
-                <path d="M80 46 H90 A8 8 0 0 1 90 62 H80"fill="none"stroke="#0f172a"stroke-width="3.5"/>
-                <path d="M36 42 H80 V64 A16 16 0 0 1 64 80 H52 A16 16 0 0 1 36 64 Z"fill="#ffffff"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
-                <rect x="38"y="48"width="40"height="8"fill="#78350f"/>
+                <path d="M80 46 H90 A8 8 0 0 1 90 62 H80" fill="none" stroke="#0f172a" stroke-width="3.5"/>
+                <path d="M36 42 H80 V64 A16 16 0 0 1 64 80 H52 A16 16 0 0 1 36 64 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="38" y="48" width="40" height="8" fill="#78350f"/>
               </g>
-              <rect x="28"y="80"width="60"height="6"rx="3"fill="#f97316"stroke="#0f172a"stroke-width="2.5"/>
+              <rect x="28" y="80" width="60" height="6" rx="3" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
             </svg>
           </div>
         `,
@@ -785,16 +795,16 @@
         badge: "KABAR KAMPUNG",
         stageHtml: `
           <div class="vector-stage">
-            <svg class="vector-svg"viewBox="0 0 120 92"xmlns="http://www.w3.org/2000/svg">
-              <circle class="vec-star-pulse"cx="26"cy="28"r="5"fill="#facc15"stroke="#0f172a"stroke-width="2"/>
-              <circle class="vec-star-pulse"cx="94"cy="64"r="5"fill="#38bdf8"stroke="#0f172a"stroke-width="2"/>
+            <svg class="vector-svg" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg">
+              <circle class="vec-star-pulse" cx="26" cy="28" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+              <circle class="vec-star-pulse" cx="94" cy="64" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
               <g class="vec-dice-spin">
-                <rect x="38"y="24"width="44"height="44"rx="10"fill="#a855f7"stroke="#0f172a"stroke-width="3.5"/>
-                <circle cx="50"cy="36"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
-                <circle cx="70"cy="36"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
-                <circle cx="60"cy="46"r="4.5"fill="#fde047"stroke="#0f172a"stroke-width="1.5"/>
-                <circle cx="50"cy="56"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
-                <circle cx="70"cy="56"r="4"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
+                <rect x="38" y="24" width="44" height="44" rx="10" fill="#a855f7" stroke="#0f172a" stroke-width="3.5"/>
+                <circle cx="50" cy="36" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="70" cy="36" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="60" cy="46" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="50" cy="56" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="70" cy="56" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
               </g>
             </svg>
           </div>
@@ -856,58 +866,58 @@
     let pattern = "";
     if (kit.stripe === "vertical") {
       pattern = `
-        <rect x="34"y="20"width="9"height="68"fill="${s}"opacity="0.92"/>
-        <rect x="57"y="20"width="9"height="68"fill="${s}"opacity="0.92"/>
+        <rect x="34" y="20" width="9" height="68" fill="${s}" opacity="0.92"/>
+        <rect x="57" y="20" width="9" height="68" fill="${s}" opacity="0.92"/>
       `;
     } else if (kit.stripe === "hoops") {
       pattern = `
-        <rect x="24"y="36"width="52"height="9"fill="${s}"opacity="0.92"/>
-        <rect x="24"y="56"width="52"height="9"fill="${s}"opacity="0.92"/>
+        <rect x="24" y="36" width="52" height="9" fill="${s}" opacity="0.92"/>
+        <rect x="24" y="56" width="52" height="9" fill="${s}" opacity="0.92"/>
       `;
     } else if (kit.stripe === "chest") {
       pattern = `
-        <rect x="24"y="32"width="52"height="22"fill="${s}"opacity="0.92"/>
+        <rect x="24" y="32" width="52" height="22" fill="${s}" opacity="0.92"/>
       `;
     } else if (kit.stripe === "solid") {
       pattern = `
-        <rect x="25"y="18"width="6"height="70"fill="${s}"opacity="0.85"/>
-        <rect x="69"y="18"width="6"height="70"fill="${s}"opacity="0.85"/>
+        <rect x="25" y="18" width="6" height="70" fill="${s}" opacity="0.85"/>
+        <rect x="69" y="18" width="6" height="70" fill="${s}" opacity="0.85"/>
       `;
     } else {
       pattern = `
-        <polygon points="24,24 38,20 76,76 62,88"fill="${s}"opacity="0.92"/>
+        <polygon points="24,24 38,20 76,76 62,88" fill="${s}" opacity="0.92"/>
       `;
     }
 
     return `
-      <svg class="jersey-svg"viewBox="0 0 100 96"xmlns="http://www.w3.org/2000/svg">
+      <svg class="jersey-svg" viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="${clipId}">
             <path d="M28 16 L40 12 Q50 20 60 12 L72 16 L92 32 L81 47 L72 40 L72 88 L28 88 L28 40 L19 47 L8 32 Z"/>
           </clipPath>
         </defs>
         <path d="M28 16 L40 12 Q50 20 60 12 L72 16 L92 32 L81 47 L72 40 L72 88 L28 88 L28 40 L19 47 L8 32 Z"
-              fill="${p}"stroke="#0f172a"stroke-width="2.5"stroke-linejoin="round"/>
+              fill="${p}" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
         <g clip-path="url(#${clipId})">
           ${pattern}
         </g>
-        <path d="M40 12 Q50 22 60 12"fill="none"stroke="${c}"stroke-width="4.5"stroke-linecap="round"/>
+        <path d="M40 12 Q50 22 60 12" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
     `;
   }
 
   function renderRwCupTrophySvg() {
     return `
-      <svg width="54"height="58"viewBox="0 0 90 96"xmlns="http://www.w3.org/2000/svg"style="display:block;margin:0 auto;">
-        <path d="M25 22 H14 C10 22 10 38 18 42 L28 46"fill="none"stroke="#f59e0b"stroke-width="4.5"stroke-linecap="round"/>
-        <path d="M65 22 H76 C80 22 80 38 72 42 L62 46"fill="none"stroke="#f59e0b"stroke-width="4.5"stroke-linecap="round"/>
-        <path d="M24 14 H66 L61 46 C59 56 52 61 45 61 C38 61 31 56 29 46 Z"fill="#fbbf24"stroke="#0f172a"stroke-width="3"stroke-linejoin="round"/>
-        <path d="M31 19 H37 L34 45 H29 Z"fill="#fef08a"opacity="0.85"/>
-        <polygon points="45,25 48,32 55,32 49,37 51,44 45,40 39,44 41,37 35,32 42,32"fill="#ffffff"stroke="#0f172a"stroke-width="1.5"/>
-        <rect x="40"y="61"width="10"height="14"fill="#d97706"stroke="#0f172a"stroke-width="2.5"/>
-        <path d="M31 75 H59 L63 83 H27 Z"fill="#f59e0b"stroke="#0f172a"stroke-width="2.5"stroke-linejoin="round"/>
-        <rect x="23"y="83"width="44"height="9"rx="2"fill="#1e293b"stroke="#fde047"stroke-width="2"/>
-        <text x="45"y="89.5"text-anchor="middle"fill="#fde047"font-size="6.5"font-weight="900"font-family="sans-serif">RW CUP</text>
+      <svg width="54" height="58" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
+        <path d="M25 22 H14 C10 22 10 38 18 42 L28 46" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M65 22 H76 C80 22 80 38 72 42 L62 46" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M24 14 H66 L61 46 C59 56 52 61 45 61 C38 61 31 56 29 46 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M31 19 H37 L34 45 H29 Z" fill="#fef08a" opacity="0.85"/>
+        <polygon points="45,25 48,32 55,32 49,37 51,44 45,40 39,44 41,37 35,32 42,32" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="40" y="61" width="10" height="14" fill="#d97706" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M31 75 H59 L63 83 H27 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="23" y="83" width="44" height="9" rx="2" fill="#1e293b" stroke="#fde047" stroke-width="2"/>
+        <text x="45" y="89.5" text-anchor="middle" fill="#fde047" font-size="6.5" font-weight="900" font-family="sans-serif">RW CUP</text>
       </svg>
     `;
   }
@@ -935,7 +945,7 @@
     const rawAuto = localStorage.getItem(SAVE_KEY);
     if (!rawManual && !rawAuto) {
       showToast("Belum ada data simpanan!");
-      return;
+      return false;
     }
     try {
       let loadedState = null;
@@ -943,27 +953,32 @@
       if (rawManual) {
         const parsed = JSON.parse(rawManual);
         loadedState = parsed.data || parsed;
-        timeLabel = parsed.savedAt ? `(${parsed.savedAt})` : "";
+        timeLabel = parsed.savedAt ? ` (${parsed.savedAt})` : "";
       } else {
         loadedState = JSON.parse(rawAuto);
       }
       if (!loadedState || !loadedState.userTeamName || !loadedState.bracket) {
         showToast("File simpanan tidak valid!");
-        return;
+        return false;
       }
+      syncRivalsWithUserRw(loadedState.rwNumber || "");
       if (!loadedState.rivalRatings) loadedState.rivalRatings = initRivalRatings();
       if (typeof loadedState.weeklyTrainedCount !== "number") loadedState.weeklyTrainedCount = 0;
       if (matchTimer) clearInterval(matchTimer);
+      if (kickoffResumeTimer) clearTimeout(kickoffResumeTimer);
       if (animFrameId) cancelAnimationFrame(animFrameId);
       closeModal();
       liveMatch = null;
       currentTab = "home";
       state = loadedState;
+      currentScene = "GAME";
       saveGame();
       render();
       showToast(`Save dimuat: ${state.userShortRw}${timeLabel}`);
+      return true;
     } catch (e) {
       showToast("Gagal memuat data simpanan!");
+      return false;
     }
   }
 
@@ -989,6 +1004,7 @@
     try {
       const parsed = JSON.parse(raw);
       if (!parsed || !parsed.bracket) return null;
+      syncRivalsWithUserRw(parsed.rwNumber || "");
       if (!parsed.textSpeedMs || parsed.textSpeedMs < 1000) parsed.textSpeedMs = 2000;
       if (!TACTICS[parsed.tactic]) parsed.tactic = "POSSESSION";
       if (!parsed.userKit) {
@@ -1002,10 +1018,12 @@
       if (!parsed.rivalRatings) parsed.rivalRatings = initRivalRatings();
       if (typeof parsed.weeklyTrainedCount !== "number") parsed.weeklyTrainedCount = 0;
       if (!parsed.bonBids) parsed.bonBids = generateBonMarketBids(parsed.userShortRw);
-      if (!parsed.friendlyOppId) parsed.friendlyOppId = RIVALS[1].id;
+      if (!parsed.friendlyOppId || !RIVALS.some((r) => r.id === parsed.friendlyOppId)) {
+        parsed.friendlyOppId = RIVALS[1].id;
+      }
       if (!Array.isArray(parsed.topScorers)) parsed.topScorers = [];
       if (!Array.isArray(parsed.topAssists)) parsed.topAssists = [];
-      if (parsed.players && !parsed.players.some((p) =>typeof p.isStarter === "boolean")) {
+      if (parsed.players && !parsed.players.some((p) => typeof p.isStarter === "boolean")) {
         parsed.players.forEach((p, i) => {
           p.isStarter = i < 11;
         });
@@ -1033,8 +1051,8 @@
   }
 
   function buildTournamentBracket(userTeamObj) {
-    const getRivalRef = (id) => {
-      const r = RIVALS.find((x) =>x.id === id);
+    const getRivalRef = (idx) => {
+      const r = RIVALS[idx] || RIVALS[0];
       return { id: r.id, shortName: r.shortName, name: r.name, isUser: false };
     };
 
@@ -1043,7 +1061,7 @@
         id: "PO",
         label: "Play-Off",
         home: userTeamObj,
-        away: getRivalRef("rw9"),
+        away: getRivalRef(7),
         played: false,
         homeScore: 0,
         awayScore: 0,
@@ -1055,7 +1073,7 @@
           id: "QF1",
           label: "1/4 Final 1",
           side: "LEFT",
-          home: getRivalRef("rw1"),
+          home: getRivalRef(0),
           away: null,
           played: false,
           homeScore: 0,
@@ -1067,8 +1085,8 @@
           id: "QF2",
           label: "1/4 Final 2",
           side: "LEFT",
-          home: getRivalRef("rw5"),
-          away: getRivalRef("rw6"),
+          home: getRivalRef(3),
+          away: getRivalRef(4),
           played: false,
           homeScore: 0,
           awayScore: 0,
@@ -1079,8 +1097,8 @@
           id: "QF3",
           label: "1/4 Final 3",
           side: "RIGHT",
-          home: getRivalRef("rw7"),
-          away: getRivalRef("rw8"),
+          home: getRivalRef(5),
+          away: getRivalRef(6),
           played: false,
           homeScore: 0,
           awayScore: 0,
@@ -1091,8 +1109,8 @@
           id: "QF4",
           label: "1/4 Final 4",
           side: "RIGHT",
-          home: getRivalRef("rw2"),
-          away: getRivalRef("rw3"),
+          home: getRivalRef(1),
+          away: getRivalRef(2),
           played: false,
           homeScore: 0,
           awayScore: 0,
@@ -1145,6 +1163,8 @@
     const hasRw = Boolean(rwNumber && String(rwNumber).trim() !== "");
     const parsedNum = hasRw ? Math.max(1, Math.min(9, Number(rwNumber))) : null;
     const cleanRw = parsedNum ? String(parsedNum).padStart(2, "0") : "";
+    syncRivalsWithUserRw(cleanRw);
+
     const userShortRw = cleanRw ? `RW ${cleanRw}` : villageName;
     const userTeamName = cleanRw ? `${userShortRw} (${villageName})` : villageName;
     const userTeamObj = { id: "user", shortName: userShortRw, name: userTeamName, isUser: true };
@@ -1160,7 +1180,7 @@
       cash: 500000,
       morale: 78,
       year: 2027,
-      monthIdx: 0,
+      monthIdx: 6,
       weekInMonth: 1,
       facilities: { pitch: 1, sponsor: 1, poskamling: 1 },
       trophies: [],
@@ -1184,16 +1204,16 @@
 
   function recordGoalStat(playerName, teamShort, goalsDelta, assistsDelta) {
     if (!state || !playerName) return;
-    if (goalsDelta >0) {
-      let row = state.topScorers.find((x) =>x.name === playerName && x.team === teamShort);
+    if (goalsDelta > 0) {
+      let row = state.topScorers.find((x) => x.name === playerName && x.team === teamShort);
       if (!row) {
         row = { name: playerName, team: teamShort, count: 0 };
         state.topScorers.push(row);
       }
       row.count += goalsDelta;
     }
-    if (assistsDelta >0) {
-      let rowA = state.topAssists.find((x) =>x.name === playerName && x.team === teamShort);
+    if (assistsDelta > 0) {
+      let rowA = state.topAssists.find((x) => x.name === playerName && x.team === teamShort);
       if (!rowA) {
         rowA = { name: playerName, team: teamShort, count: 0 };
         state.topAssists.push(rowA);
@@ -1204,8 +1224,8 @@
 
   function simulateAiKnockoutMatch(matchSlot) {
     if (!matchSlot || matchSlot.played || !matchSlot.home || !matchSlot.away) return null;
-    const homeRival = RIVALS.find((r) =>r.id === matchSlot.home.id);
-    const awayRival = RIVALS.find((r) =>r.id === matchSlot.away.id);
+    const homeRival = RIVALS.find((r) => r.id === matchSlot.home.id);
+    const awayRival = RIVALS.find((r) => r.id === matchSlot.away.id);
     const hRtg = homeRival ? getRivalRating(homeRival.id) : 66.5;
     const aRtg = awayRival ? getRivalRating(awayRival.id) : 66.5;
 
@@ -1215,9 +1235,9 @@
 
     let penNote = "";
     let winner = null;
-    if (homeGoals >awayGoals) {
+    if (homeGoals > awayGoals) {
       winner = matchSlot.home;
-    } else if (awayGoals >homeGoals) {
+    } else if (awayGoals > homeGoals) {
       winner = matchSlot.away;
     } else {
       const homePen = Math.random() < 0.5;
@@ -1276,7 +1296,7 @@
     if (!slot) return null;
     const oppRef = slot.home && slot.home.isUser ? slot.away : slot.home;
     if (!oppRef) return null;
-    return RIVALS.find((r) =>r.id === oppRef.id) || RIVALS[0];
+    return RIVALS.find((r) => r.id === oppRef.id) || RIVALS[0];
   }
 
   function advanceKnockoutBracketAfterUserMatch(slot, userWon, userGoals, oppGoals, penNote) {
@@ -1355,7 +1375,7 @@
         const finRes = simulateAiKnockoutMatch(b.final);
         if (finRes) {
           b.champion = finRes.winner;
-          logsOut.push(`Final RW Cup: ${finRes.home.shortName} ${finRes.homeScore}-${finRes.awayScore} ${finRes.penNote} ${finRes.away.shortName}`);
+          logsOut.push(`Final RW Cup: ${finRes.home.shortName} ${finRes.homeScore}-${res.awayScore} ${finRes.penNote} ${finRes.away.shortName}`);
         }
         state.stage = "DONE";
         state.finished = true;
@@ -1401,27 +1421,34 @@
   }
 
   function getStartingEleven() {
-    const starters = state.players.filter((p) =>p.isStarter);
+    const starters = state.players.filter((p) => p.isStarter);
     if (starters.length === 11) return starters;
-    const sorted = [...state.players].sort((a, b) =>(b.isStarter ? 1 : 0) - (a.isStarter ? 1 : 0) || b.skill - a.skill);
+    const sorted = [...state.players].sort((a, b) => (b.isStarter ? 1 : 0) - (a.isStarter ? 1 : 0) || b.skill - a.skill);
     return sorted.slice(0, 11);
   }
 
   function getBenchPlayers() {
-    const xiIds = new Set(getStartingEleven().map((p) =>p.id));
+    const xiIds = new Set(getStartingEleven().map((p) => p.id));
     return state.players.filter((p) => !xiIds.has(p.id));
   }
 
   function getTeamRating(oppTactic) {
     const xi = getStartingEleven();
-    const active = xi.filter((p) => !p.injured);
+    const redIds = (typeof liveMatch !== "undefined" && liveMatch && Array.isArray(liveMatch.redCardPlayerIds))
+      ? liveMatch.redCardPlayerIds
+      : [];
+    const redCount = (typeof liveMatch !== "undefined" && liveMatch && typeof liveMatch.redCardCount === "number")
+      ? liveMatch.redCardCount
+      : 0;
+    const active = xi.filter((p) => !p.injured && !redIds.includes(p.id));
     if (active.length === 0) return 45;
-    const avgSkill = active.reduce((acc, p) =>acc + p.skill, 0) / xi.length;
+    const avgSkill = active.reduce((acc, p) => acc + p.skill, 0) / xi.length;
     const avgStam = getAvgStarterStamina();
     const moraleBonus = (state.morale - 70) * 0.14;
-    const stamFactor = avgStam < 45 ? -7 : avgStam >80 ? 2 : 0;
+    const stamFactor = avgStam < 45 ? -7 : avgStam < 65 ? -2.5 : avgStam > 80 ? 1 : 0;
+    const redPenalty = redCount * 3.5;
     const tacticBonus = oppTactic ? evaluateTacticMatchup(state.tactic, oppTactic).bonus : evaluateTacticCondition(state.tactic).penalty;
-    return Number((avgSkill + moraleBonus + stamFactor + tacticBonus).toFixed(1));
+    return Number((avgSkill + moraleBonus + stamFactor + tacticBonus - redPenalty).toFixed(1));
   }
 
   function isAugustTournamentActive() {
@@ -1435,17 +1462,17 @@
   }
 
   function showWeeklyRecapModal(recap) {
-    const moraleColor = recap.moraleDelta < 0 ? "#f87171" : recap.moraleDelta >0 ? "#34d399" : "#94a3b8";
-    const moraleSign = recap.moraleDelta >0 ? "+" : "";
-    const ovrSign = recap.userOvrDelta >0 ? "+" : "";
-    const ovrColor = recap.userOvrDelta >0 ? "#34d399" : recap.userOvrDelta < 0 ? "#f87171" : "#94a3b8";
+    const moraleColor = recap.moraleDelta < 0 ? "#f87171" : recap.moraleDelta > 0 ? "#34d399" : "#94a3b8";
+    const moraleSign = recap.moraleDelta > 0 ? "+" : "";
+    const ovrSign = recap.userOvrDelta > 0 ? "+" : "";
+    const ovrColor = recap.userOvrDelta > 0 ? "#34d399" : recap.userOvrDelta < 0 ? "#f87171" : "#94a3b8";
 
     let monthlyHtml = "";
     if (recap.isNewMonth && recap.monthlyOvrList && recap.monthlyOvrList.length) {
       const rows = recap.monthlyOvrList
         .map((item) => {
-          const dSign = item.delta >0 ? "+" : "";
-          const dCol = item.delta >0 ? "#34d399" : item.delta < 0 ? "#f87171" : "#94a3b8";
+          const dSign = item.delta > 0 ? "+" : "";
+          const dCol = item.delta > 0 ? "#34d399" : item.delta < 0 ? "#f87171" : "#94a3b8";
           return `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 6px;border-radius:5px;background:${item.isUser ? "rgba(16,185,129,0.14)" : "rgba(15,23,42,0.55)"};font-size:10.5px;">
               <span style="font-weight:${item.isUser ? "800" : "600"};color:${item.isUser ? "#fde047" : "#e2e8f0"};">
@@ -1463,7 +1490,7 @@
       monthlyHtml = `
         <div style="margin-top:8px;padding:7px;border-radius:8px;background:rgba(30,41,59,0.85);border:1px solid #475569;">
           <div style="font-size:10.5px;font-weight:800;color:#fde047;margin-bottom:5px;">
-             Update Overall Bulanan Semua RW (${recap.newMonthName} ${recap.newYear})
+            Update Overall Bulanan Semua RW (${recap.newMonthName} ${recap.newYear})
           </div>
           <div style="display:flex;flex-direction:column;gap:3px;max-height:138px;overflow-y:auto;">
             ${rows}
@@ -1478,11 +1505,13 @@
          </div>`
       : "";
 
+    const badgeLabel = recap.allActivitiesDone ? "SEMUA AKTIVITAS TUNTAS" : "LAPORAN PEKANAN";
+
     showModal(`
       <div style="text-align:center;margin-bottom:8px;">
-        <div class="badge"style="margin-bottom:4px;font-size:10px;padding:2px 8px;">LAPORAN PEKANAN</div>
+        <div class="badge" style="margin-bottom:4px;font-size:10px;padding:2px 8px;">${badgeLabel}</div>
         <h3 style="font-size:15px;color:#fff;">Rekap Pekanan • ${recap.newMonthName} ${recap.newYear} (W${recap.newWeek})</h3>
-        <p style="font-size:10.5px;color:var(--muted);">Laporan perkembangan kampung & skuad minggu ini</p>
+        <p style="font-size:10.5px;color:var(--muted);">Keterangan & efek aktivitas minggu lalu</p>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:5px;background:var(--bg);padding:9px;border-radius:9px;border:1px solid var(--border);font-size:11.5px;">
@@ -1502,7 +1531,7 @@
           <span style="color:var(--muted);">Perubahan Moral:</span>
           <strong style="color:${moraleColor};">${state.morale}% (${moraleSign}${recap.moraleDelta}%)</strong>
         </div>
-        <div style="font-size:10px;color:${recap.isIdleSkip ? "#fca5a5" : "#6ee7b7"};margin-top:2px;line-height:1.35;border-top:1px dashed #334155;padding-top:4px;">
+        <div style="font-size:10px;color:${recap.allActivitiesDone ? "#6ee7b7" : recap.isIdleSkip ? "#fca5a5" : "#fde047"};margin-top:2px;line-height:1.35;border-top:1px dashed #334155;padding-top:4px;">
           ${recap.moraleReason}
         </div>
       </div>
@@ -1510,17 +1539,53 @@
       ${monthlyHtml}
       ${augustAlert}
 
-      <button class="btn"style="margin-top:10px;"id="btnCloseWeeklyRecap">Siap Lanjutkan!</button>
+      <button class="btn" style="margin-top:10px;" id="btnCloseWeeklyRecap">Siap Lanjutkan!</button>
     `);
 
     const btnClose = document.getElementById("btnCloseWeeklyRecap");
     if (btnClose) btnClose.onclick = closeModal;
   }
 
+  function getCurrentWeekKey() {
+    if (!state) return "2027-6-1";
+    return `${state.year}-${state.monthIdx}-${state.weekInMonth}`;
+  }
+
+  function ensureWeeklyActivityTracker() {
+    if (!state) return { weekKey: getCurrentWeekKey(), usedIds: [] };
+    const wk = getCurrentWeekKey();
+    if (!state.weeklyActivityLog || state.weeklyActivityLog.weekKey !== wk) {
+      state.weeklyActivityLog = {
+        weekKey: wk,
+        usedIds: []
+      };
+    }
+    return state.weeklyActivityLog;
+  }
+
+  function markWeeklyActivityUsed(actId) {
+    const tracker = ensureWeeklyActivityTracker();
+    if (!tracker.usedIds.includes(actId)) {
+      tracker.usedIds.push(actId);
+    }
+  }
+
+  function hasUsedWeeklyActivity(actId) {
+    const tracker = ensureWeeklyActivityTracker();
+    return tracker.usedIds.includes(actId);
+  }
+
+  function areAllSixActivitiesUsedThisWeek() {
+    const required = ["train", "fundraise", "kopi", "drink", "massage", "event"];
+    const tracker = ensureWeeklyActivityTracker();
+    return required.every((id) => tracker.usedIds.includes(id));
+  }
+
   function advanceCalendarWeek(options = {}) {
     if (!state) return;
     const isIdleSkip = Boolean(options.isIdleSkip);
     const showRecap = Boolean(options.showRecap);
+    const allActivitiesDone = Boolean(options.allActivitiesDone);
 
     const prevOvr = getBaseSquadOverall();
     const sponsorIncome = state.facilities.sponsor * 35000;
@@ -1541,14 +1606,29 @@
 
     let moraleDelta = 0;
     let moraleReason = "";
-    if (isIdleSkip) {
-      const drop = 5 + Math.floor(Math.random() * 4);
+    if (allActivitiesDone) {
+      const bonus = 6;
+      moraleDelta = bonus;
+      state.morale = Math.min(100, state.morale + bonus);
+      state.players.forEach((p) => {
+        if (p.wage === 0) {
+          p.skill = Number(Math.min(85.0, (p.skill || 66) + 0.05).toFixed(2));
+        }
+        p.stamina = Math.min(100, p.stamina + 4);
+      });
+      moraleReason = `Semua 6 aktivitas & cari dana minggu ini sudah dipencet semua! Efek: Moral +${bonus}%, Stamina ekstra +4%, dan Skill lokal +0.05.`;
+    } else if (isIdleSkip) {
+      const drop = 6;
       moraleDelta = -drop;
       state.morale = Math.max(15, state.morale - drop);
-      moraleReason = `Pemain bosan & jenuh karena minggu ini tidak ada latihan, uji coba, maupun acara kumpul warga (-${drop}% Moral).`;
+      state.players.forEach((p) => {
+        p.stamina = Math.max(20, p.stamina - 3);
+      });
+      moraleReason = `Tidak ada aktivitas yang dipencet minggu ini! Efek: Moral turun -${drop}% karena skuad kurang gerak & Stamina -3%.`;
     } else {
-      moraleDelta = 0;
-      moraleReason = "Aktivitas tim minggu ini menjaga kekompakan skuad tetap stabil.";
+      moraleDelta = 2;
+      state.morale = Math.min(100, state.morale + 2);
+      moraleReason = `Sebagian aktivitas minggu ini sudah dijalankan. Efek: Moral +2% & persiapan tim terjaga.`;
     }
 
     state.weeklyTrainedCount = 0;
@@ -1569,11 +1649,11 @@
     let monthlyOvrList = [];
 
     state.weekInMonth += 1;
-    if (state.weekInMonth >4) {
+    if (state.weekInMonth > 4) {
       state.weekInMonth = 1;
       state.monthIdx += 1;
       isNewMonth = true;
-      if (state.monthIdx >11) {
+      if (state.monthIdx > 11) {
         state.monthIdx = 0;
         state.year += 1;
       }
@@ -1615,6 +1695,7 @@
         moraleDelta,
         moraleReason,
         isIdleSkip,
+        allActivitiesDone,
         newUserOvr,
         userOvrDelta,
         isNewMonth,
@@ -1624,7 +1705,7 @@
     } else if (isAugustStart) {
       showToast(`AGUSTUS ${state.year} TIBA! Turnamen Resmi RW Cup Dimulai!`);
     } else {
-      showToast(` ${MONTHS_ID[state.monthIdx]} ${state.year} W${state.weekInMonth} (+${formatRp(sponsorIncome)})`);
+      showToast(`${MONTHS_ID[state.monthIdx]} ${state.year} W${state.weekInMonth} (+${formatRp(sponsorIncome)})`);
     }
   }
 
@@ -1673,26 +1754,26 @@
 
   function renderVectorGameLogoSvg() {
     return `
-      <svg width="290"height="175"viewBox="0 0 320 190"xmlns="http://www.w3.org/2000/svg"style="display:block;max-width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.45));">
+      <svg width="290" height="175" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.45));">
         <path d="M160 12 L252 34 L240 116 C234 150 198 172 160 182 C122 172 86 150 80 116 L68 34 Z"
-              fill="#064e3b"stroke="#0f172a"stroke-width="5"stroke-linejoin="round"/>
+              fill="#064e3b" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
         <path d="M160 20 L242 40 L231 113 C226 142 194 162 160 171 C126 162 94 142 89 113 L78 40 Z"
-              fill="#10b981"stroke="#fde047"stroke-width="3"stroke-linejoin="round"/>
-        <circle cx="160"cy="54"r="22"fill="#ffffff"stroke="#0f172a"stroke-width="3.5"/>
-        <polygon points="160,41 171,49 167,62 153,62 149,49"fill="#0f172a"/>
-        <line x1="160"y1="32"x2="160"y2="41"stroke="#0f172a"stroke-width="2.5"/>
-        <line x1="181"y1="47"x2="171"y2="49"stroke="#0f172a"stroke-width="2.5"/>
-        <line x1="174"y1="71"x2="167"y2="62"stroke="#0f172a"stroke-width="2.5"/>
-        <line x1="146"y1="71"x2="153"y2="62"stroke="#0f172a"stroke-width="2.5"/>
-        <line x1="139"y1="47"x2="149"y2="49"stroke="#0f172a"stroke-width="2.5"/>
-        <polygon points="114,50 117,56 124,56 118,60 120,67 114,63 108,67 110,60 104,56 111,56"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
-        <polygon points="206,50 209,56 216,56 210,60 212,67 206,63 200,67 202,60 196,56 203,56"fill="#fde047"stroke="#0f172a"stroke-width="2"/>
-        <rect x="24"y="80"width="272"height="42"rx="10"fill="#0f172a"stroke="#fde047"stroke-width="3.5"/>
-        <text x="160"y="108"text-anchor="middle"fill="#ffffff"font-size="25"font-weight="900"font-family="sans-serif"letter-spacing="1.5">TARWE FOOTBALL</text>
-        <rect x="74"y="118"width="172"height="26"rx="7"fill="#f59e0b"stroke="#0f172a"stroke-width="3"/>
-        <text x="160"y="136"text-anchor="middle"fill="#0f172a"font-size="14"font-weight="900"font-family="sans-serif"letter-spacing="4">MANAGER</text>
-        <rect x="114"y="149"width="92"height="18"rx="9"fill="#dc2626"stroke="#ffffff"stroke-width="2"/>
-        <text x="160"y="161"text-anchor="middle"fill="#fde047"font-size="9.5"font-weight="900"font-family="sans-serif"letter-spacing="1">RW CUP 2D</text>
+              fill="#10b981" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="160" cy="54" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+        <polygon points="160,41 171,49 167,62 153,62 149,49" fill="#0f172a"/>
+        <line x1="160" y1="32" x2="160" y2="41" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="181" y1="47" x2="171" y2="49" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="174" y1="71" x2="167" y2="62" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="146" y1="71" x2="153" y2="62" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="139" y1="47" x2="149" y2="49" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="114,50 117,56 124,56 118,60 120,67 114,63 108,67 110,60 104,56 111,56" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="206,50 209,56 216,56 210,60 212,67 206,63 200,67 202,60 196,56 203,56" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <rect x="24" y="80" width="272" height="42" rx="10" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/>
+        <text x="160" y="108" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="900" font-family="sans-serif" letter-spacing="1.5">TARWE FOOTBALL</text>
+        <rect x="74" y="118" width="172" height="26" rx="7" fill="#f59e0b" stroke="#0f172a" stroke-width="3"/>
+        <text x="160" y="136" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900" font-family="sans-serif" letter-spacing="4">MANAGER</text>
+        <rect x="114" y="149" width="92" height="18" rx="9" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+        <text x="160" y="161" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="900" font-family="sans-serif" letter-spacing="1">RW CUP 2D</text>
       </svg>
     `;
   }
@@ -1708,27 +1789,27 @@
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="font-size:11.5px;color:#fde047;">Audio Keras (SFX + BGM)</strong>
-          <button type="button"class="btn btn-sm ${audioPrefs.muted ? "btn-danger" : ""}"id="btnModalToggleAudio">
+          <button type="button" class="btn btn-sm ${audioPrefs.muted ? "btn-danger" : ""}" id="btnModalToggleAudio">
             ${audioPrefs.muted ? "MATI" : "NYALA"}
           </button>
         </div>
         <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
           Kekuatan SFX: <strong id="lblSfxBoost">${Math.round(audioPrefs.sfxBoost * 100)}%</strong>
         </label>
-        <input type="range"id="rngSfxBoost"min="100"max="300"step="10"value="${Math.round(audioPrefs.sfxBoost * 100)}"style="width:100%;margin-bottom:6px;" />
+        <input type="range" id="rngSfxBoost" min="100" max="300" step="10" value="${Math.round(audioPrefs.sfxBoost * 100)}" style="width:100%;margin-bottom:6px;" />
         <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
           Volume BGM: <strong id="lblBgmGain">${Math.round(audioPrefs.bgmGain * 100)}%</strong>
         </label>
-        <input type="range"id="rngBgmGain"min="20"max="200"step="10"value="${Math.round(audioPrefs.bgmGain * 100)}"style="width:100%;" />
+        <input type="range" id="rngBgmGain" min="20" max="200" step="10" value="${Math.round(audioPrefs.bgmGain * 100)}" style="width:100%;" />
       </div>
 
       <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px;">Kecepatan Teks Pertandingan</label>
-      <select id="selTitleSpeed"style="margin-bottom:10px;">
-        ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}> ${opt.label}</option>`).join("")}
+      <select id="selTitleSpeed" style="margin-bottom:10px;">
+        ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}>${opt.label}</option>`).join("")}
       </select>
 
-      <button class="btn btn-danger"style="margin-bottom:8px;font-size:11px;"id="btnTitleClearSave">Hapus Semua Data Save</button>
-      <button class="btn"id="btnCloseTitleSettings">Simpan & Tutup</button>
+      <button class="btn btn-danger" style="margin-bottom:8px;font-size:11px;" id="btnTitleClearSave">Hapus Semua Data Save</button>
+      <button class="btn" id="btnCloseTitleSettings">Simpan & Tutup</button>
     `);
 
     const btnModAudio = document.getElementById("btnModalToggleAudio");
@@ -1749,7 +1830,7 @@
         const lbl = document.getElementById("lblSfxBoost");
         if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
       };
-      rngSfx.onchange = () =>SFX.goal();
+      rngSfx.onchange = () => SFX.goal();
     }
 
     const rngBgm = document.getElementById("rngBgmGain");
@@ -1790,7 +1871,6 @@
     };
   }
 
-
   function getLastManualSaveInfo() {
     try {
       const rawManual = localStorage.getItem(MANUAL_SAVE_KEY);
@@ -1802,7 +1882,36 @@
     }
   }
 
-  function openInGameSettingsModal() {
+  function closeInGameSettingsAndResumeIfNeeded() {
+    closeModal();
+    if (wasMatchRunningBeforeSettings && liveMatch) {
+      wasMatchRunningBeforeSettings = false;
+      liveMatch.paused = false;
+      renderLiveMatch();
+      if (!liveMatch.kickoffPaused) {
+        if (liveMatch.phase === "FIRST_HALF") runFirstHalf();
+        else if (liveMatch.phase === "SECOND_HALF") runSecondHalfLoop();
+      }
+    }
+  }
+
+  function openInGameSettingsModal(preservePauseFlag = false) {
+    if (!preservePauseFlag) {
+      wasMatchRunningBeforeSettings = Boolean(
+        liveMatch &&
+        !liveMatch.paused &&
+        (liveMatch.phase === "FIRST_HALF" || liveMatch.phase === "SECOND_HALF")
+      );
+      if (wasMatchRunningBeforeSettings) {
+        liveMatch.paused = true;
+        if (matchTimer) clearInterval(matchTimer);
+        if (kickoffResumeTimer) clearTimeout(kickoffResumeTimer);
+        renderLiveMatch();
+      }
+    }
+
+    const curSpeed = state ? getTickMs() : defaultTextSpeedMs;
+
     showModal(`
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h3 style="font-size:15px;margin:0;">Pengaturan</h3>
@@ -1823,12 +1932,19 @@
         <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">
           Volume BGM: <strong id="lblInGameBgmGain">${Math.round(audioPrefs.bgmGain * 100)}%</strong>
         </label>
-        <input type="range" id="rngInGameBgmGain" min="20" max="200" step="10" value="${Math.round(audioPrefs.bgmGain * 100)}" style="width:100%;" />
+        <input type="range" id="rngInGameBgmGain" min="20" max="200" step="10" value="${Math.round(audioPrefs.bgmGain * 100)}" style="width:100%;margin-bottom:6px;" />
+
+        <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">Kecepatan Teks Pertandingan</label>
+        <select id="selInGameSpeed" style="margin-bottom:0;">
+          ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}>${opt.label}</option>`).join("")}
+        </select>
       </div>
 
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px;margin-bottom:9px;display:flex;flex-direction:column;gap:7px;">
         <div>
-          <button type="button" class="btn" id="btnPopupSave">Save Game</button>
+          <button type="button" class="btn" id="btnPopupSave" ${liveMatch ? "disabled" : ""}>
+            ${liveMatch ? "Save Game (Terkunci Saat Laga)" : "Save Game"}
+          </button>
           <div id="lblPopupSaveStatus" style="font-size:10px;color:#6ee7b7;text-align:center;margin-top:3px;">
             ${getLastManualSaveInfo()}
           </div>
@@ -1843,7 +1959,7 @@
     if (btnToggle) {
       btnToggle.onclick = () => {
         toggleMuteAudio();
-        openInGameSettingsModal();
+        openInGameSettingsModal(true);
       };
     }
 
@@ -1872,8 +1988,21 @@
       };
     }
 
+    const selInGameSpeed = document.getElementById("selInGameSpeed");
+    if (selInGameSpeed) {
+      selInGameSpeed.onchange = (e) => {
+        SFX.click();
+        const newMs = Number(e.target.value);
+        defaultTextSpeedMs = newMs;
+        if (state) {
+          state.textSpeedMs = newMs;
+          saveGame();
+        }
+      };
+    }
+
     const btnSavePopup = document.getElementById("btnPopupSave");
-    if (btnSavePopup) {
+    if (btnSavePopup && !liveMatch) {
       btnSavePopup.onclick = () => {
         SFX.upgrade();
         manualSaveGame();
@@ -1888,7 +2017,9 @@
         SFX.click();
         if (confirm("Kembali ke Menu Utama? Pastikan progres sudah di-Save.")) {
           if (matchTimer) clearInterval(matchTimer);
+          if (kickoffResumeTimer) clearTimeout(kickoffResumeTimer);
           if (animFrameId) cancelAnimationFrame(animFrameId);
+          wasMatchRunningBeforeSettings = false;
           closeModal();
           liveMatch = null;
           currentTab = "home";
@@ -1902,7 +2033,7 @@
     if (btnClose) {
       btnClose.onclick = () => {
         SFX.click();
-        closeModal();
+        closeInGameSettingsAndResumeIfNeeded();
       };
     }
   }
@@ -1919,13 +2050,13 @@
         </div>
 
         <div class="title-menu-stack">
-          <button type="button"class="btn-title-main btn-title-new"id="btnTitleNewGame">
+          <button type="button" class="btn-title-main btn-title-new" id="btnTitleNewGame">
             NEW GAME
           </button>
-          <button type="button"class="btn-title-main btn-title-load"id="btnTitleLoadGame">
+          <button type="button" class="btn-title-main btn-title-load" id="btnTitleLoadGame">
             LOAD ${hasSave ? "" : "(Kosong)"}
           </button>
-          <button type="button"class="btn-title-main btn-title-settings"id="btnTitleSettings">
+          <button type="button" class="btn-title-main btn-title-settings" id="btnTitleSettings">
             PENGATURAN
           </button>
         </div>
@@ -1942,17 +2073,7 @@
 
     document.getElementById("btnTitleLoadGame").onclick = () => {
       SFX.click();
-      const rawManual = localStorage.getItem(MANUAL_SAVE_KEY);
-      const rawAuto = localStorage.getItem(SAVE_KEY);
-      if (!rawManual && !rawAuto) {
-        showToast("Belum ada data save! Klik NEW GAME dulu.");
-        return;
-      }
       manualLoadGame();
-      if (state) {
-        currentScene = "GAME";
-        render();
-      }
     };
 
     document.getElementById("btnTitleSettings").onclick = () => {
@@ -1974,36 +2095,36 @@
     let customCollarPicked = false;
 
     main.innerHTML = `
-      <div class="setup-logo-card"style="padding:9px 10px;">
+      <div class="setup-logo-card" style="padding:9px 10px;">
         <div style="display:flex;align-items:center;gap:9px;">
-          <div class="logo-emblem"style="width:36px;height:36px;font-size:11px;font-weight:900;margin-bottom:0;">TFM</div>
+          <div class="logo-emblem" style="width:36px;height:36px;font-size:11px;font-weight:900;margin-bottom:0;">TFM</div>
           <div style="text-align:left;">
-            <div class="logo-main-text"style="font-size:17px;">TARWE FOOTBALL</div>
+            <div class="logo-main-text" style="font-size:17px;">TARWE FOOTBALL</div>
             <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-              <span class="logo-sub-text"style="margin-top:0;font-size:9.5px;letter-spacing:3px;padding-left:0;">MANAGER</span>
+              <span class="logo-sub-text" style="margin-top:0;font-size:9.5px;letter-spacing:3px;padding-left:0;">MANAGER</span>
               <span style="background:#0f172a;color:#fde047;border:1px solid rgba(255,255,255,0.3);font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:999px;">9 TIM RW CUP</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card card-grow"style="justify-content:space-between;overflow-y:auto;">
+      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
         <div>
-          <div class="card-title"style="margin-bottom:5px;">Pendaftaran Tim RW & Kustom Jersey</div>
+          <div class="card-title" style="margin-bottom:5px;">Pendaftaran Tim RW & Kustom Jersey</div>
 
-          <div class="grid-2"style="gap:6px;">
+          <div class="grid-2" style="gap:6px;">
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Nama Manajer</label>
-              <input type="text"id="inpManager"placeholder="Contoh: Bang Krisna"value="Krisna"style="margin-bottom:5px;padding:5px 7px;" />
+              <input type="text" id="inpManager" placeholder="Contoh: Bang Krisna" value="Krisna" style="margin-bottom:5px;padding:5px 7px;" />
             </div>
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Nomor RW (Opsional 1–9)</label>
-              <select id="selRwOptional"style="margin-bottom:5px;padding:5px 7px;font-size:11px;">
+              <select id="selRwOptional" style="margin-bottom:5px;padding:5px 7px;font-size:11px;">
                 <option value="">Tanpa Angka RW</option>
                 <option value="1">RW 01</option>
                 <option value="2">RW 02</option>
                 <option value="3">RW 03</option>
-                <option value="4"selected>RW 04</option>
+                <option value="4" selected>RW 04</option>
                 <option value="5">RW 05</option>
                 <option value="6">RW 06</option>
                 <option value="7">RW 07</option>
@@ -2014,7 +2135,7 @@
           </div>
 
           <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:1px;">Julukan Kampung</label>
-          <input type="text"id="inpVillage"placeholder="Contoh: Kampung Pojok"value="Tunas Muda"style="margin-bottom:7px;padding:5px 7px;" />
+          <input type="text" id="inpVillage" placeholder="Contoh: Kampung Pojok" value="Tunas Muda" style="margin-bottom:7px;padding:5px 7px;" />
 
           <div class="custom-preview-box">
             <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
@@ -2024,36 +2145,36 @@
           </div>
 
           <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Model Motif Jersey</label>
-          <select id="selJerseyModel"style="margin-bottom:6px;padding:5px 7px;font-size:11px;">
+          <select id="selJerseyModel" style="margin-bottom:6px;padding:5px 7px;font-size:11px;">
             ${JERSEY_MODELS.map((m) => `<option value="${m.id}" ${m.id === draftKit.stripe ? "selected" : ""}>${m.label}</option>`).join("")}
           </select>
 
-          <div class="grid-2"style="gap:6px;margin-bottom:6px;">
+          <div class="grid-2" style="gap:6px;margin-bottom:6px;">
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Warna Utama</label>
-              <div class="swatch-row"id="swatchPrimary">
-                ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.primary ? "active" : ""}"data-prim="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
+              <div class="swatch-row" id="swatchPrimary">
+                ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.primary ? "active" : ""}" data-prim="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
               </div>
             </div>
             <div>
               <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Warna Motif / Lis</label>
-              <div class="swatch-row"id="swatchSecondary">
-                ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.secondary ? "active" : ""}"data-sec="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
+              <div class="swatch-row" id="swatchSecondary">
+                ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.secondary ? "active" : ""}" data-sec="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
               </div>
             </div>
           </div>
 
           <div>
             <label style="font-size:9.5px;color:var(--muted);display:block;margin-bottom:2px;">Kustom Warna Kerah</label>
-            <div class="swatch-row"id="swatchCollar">
-              ${JERSEY_COLORS.map((c) => `<button type="button"class="color-swatch ${c.hex === draftKit.collar ? "active" : ""}"data-collar="${c.hex}"title="${c.name}"style="background:${c.hex};"></button>`).join("")}
+            <div class="swatch-row" id="swatchCollar">
+              ${JERSEY_COLORS.map((c) => `<button type="button" class="color-swatch ${c.hex === draftKit.collar ? "active" : ""}" data-collar="${c.hex}" title="${c.name}" style="background:${c.hex};"></button>`).join("")}
             </div>
           </div>
         </div>
 
-        <div class="grid-2"style="margin-top:8px;">
-          <button type="button"class="btn btn-sec"id="btnBackToTitle">Layar Utama</button>
-          <button type="button"class="btn"id="btnStartGame">Mulai Musim 2027</button>
+        <div class="grid-2" style="margin-top:8px;">
+          <button type="button" class="btn btn-sec" id="btnBackToTitle">Layar Utama</button>
+          <button type="button" class="btn" id="btnStartGame">Mulai Musim 2027</button>
         </div>
       </div>
     `;
@@ -2079,7 +2200,7 @@
       btn.onclick = () => {
         SFX.click();
         draftKit.primary = btn.getAttribute("data-prim");
-        document.querySelectorAll("[data-prim]").forEach((b) =>b.classList.remove("active"));
+        document.querySelectorAll("[data-prim]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2095,7 +2216,7 @@
             cb.classList.toggle("active", cb.getAttribute("data-collar") === draftKit.collar);
           });
         }
-        document.querySelectorAll("[data-sec]").forEach((b) =>b.classList.remove("active"));
+        document.querySelectorAll("[data-sec]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2106,7 +2227,7 @@
         SFX.click();
         draftKit.collar = btn.getAttribute("data-collar");
         customCollarPicked = true;
-        document.querySelectorAll("[data-collar]").forEach((b) =>b.classList.remove("active"));
+        document.querySelectorAll("[data-collar]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         refreshPreview();
       };
@@ -2139,13 +2260,33 @@
       const delay = ((i * 0.23) % 2.4).toFixed(2);
       const dur = (2.1 + (i % 5) * 0.35).toFixed(2);
       const col = colors[i % colors.length];
-      html += `<div class="confetti-piece"style="left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
+      html += `<div class="confetti-piece" style="left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
     }
     html += "</div>";
     return html;
   }
 
-  let spandukIklanCache = window.__SPANDUK_IKLAN_DATA__ || null;
+  const SPANDUK_STORAGE_KEY = "tarwe_spanduk_iklan_v1";
+
+  function readSpandukStorage() {
+    if (window.__SPANDUK_IKLAN_DATA__) return window.__SPANDUK_IKLAN_DATA__;
+    try {
+      const raw = localStorage.getItem(SPANDUK_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSpandukStorage(data) {
+    try {
+      if (data && data.gambar) {
+        localStorage.setItem(SPANDUK_STORAGE_KEY, JSON.stringify(data));
+      }
+    } catch (e) {}
+  }
+
+  let spandukIklanCache = readSpandukStorage();
 
   function renderSpandukIklanBox() {
     return `<div class="spanduk-iklan-card" id="spandukIklanBox"></div>`;
@@ -2155,13 +2296,19 @@
     const box = document.getElementById("spandukIklanBox");
     if (!box) return;
 
-    const data = spandukIklanCache || window.__SPANDUK_IKLAN_DATA__ || null;
-    if (!data || !data.aktif || !data.gambar) {
+    const live = window.__SPANDUK_IKLAN_DATA__ || null;
+    const data = (live && live.gambar) ? live : (spandukIklanCache || readSpandukStorage());
+    const active = Boolean(data && data.gambar && (data.aktif === undefined || data.aktif === true || data.aktif === 1 || data.aktif === "true"));
+
+    if (!active) {
       box.classList.remove("active");
       box.innerHTML = "";
       box.onclick = null;
       return;
     }
+
+    spandukIklanCache = data;
+    writeSpandukStorage(data);
 
     box.classList.add("active");
     box.innerHTML = `
@@ -2178,7 +2325,12 @@
   }
 
   window.syncSpandukIklan = function (data) {
-    spandukIklanCache = data || null;
+    if (data && data.gambar) {
+      spandukIklanCache = data;
+      writeSpandukStorage(data);
+    } else if (!spandukIklanCache) {
+      spandukIklanCache = data || null;
+    }
     applySpandukIklanToDom();
   };
 
@@ -2195,43 +2347,43 @@
           <div class="champ-celebration-wrap">
             ${renderConfettiHtml()}
             <div style="z-index:2;width:100%;">
-              <div class="badge"style="background:#f59e0b;color:#0f172a;font-size:10px;padding:3px 10px;">KONVOI JUARA RW CUP ${state.year}</div>
+              <div class="badge" style="background:#f59e0b;color:#0f172a;font-size:10px;padding:3px 10px;">KONVOI JUARA RW CUP ${state.year}</div>
               <h2 style="font-size:18px;font-weight:900;color:#fde047;margin-top:6px;text-shadow:0 2px 8px rgba(0,0,0,0.6);">
                 ${state.userTeamName.toUpperCase()} JUARA!
               </h2>
             </div>
 
-            <div class="trophy-bounce-hero"style="z-index:2;">
+            <div class="trophy-bounce-hero" style="z-index:2;">
               ${renderRwCupTrophySvg()}
             </div>
 
             <div class="gokil-quote-box">
               ${gokilText}
               <div style="margin-top:5px;color:#6ee7b7;font-weight:800;font-size:10px;">
-                 Koleksi Trofi Kampung: ${state.trophies.length} Piala • Kas RW: ${formatRp(state.cash)}
+                Koleksi Trofi Kampung: ${state.trophies.length} Piala • Kas RW: ${formatRp(state.cash)}
               </div>
             </div>
 
-            <div class="grid-2"style="width:100%;z-index:2;">
-              <button class="btn btn-sec"id="btnViewBracketEnd">Lihat Bagan</button>
-              <button class="btn btn-amber"id="btnContinueNextMonth">Lanjut September ${state.year}</button>
+            <div class="grid-2" style="width:100%;z-index:2;">
+              <button class="btn btn-sec" id="btnViewBracketEnd">Lihat Bagan</button>
+              <button class="btn btn-amber" id="btnContinueNextMonth">Lanjut September ${state.year}</button>
             </div>
           </div>
         `;
       } else {
         main.innerHTML = `
-          <div class="card card-grow"style="text-align:center;justify-content:center;">
-            <div class="badge"style="background:#7f1d1d;color:#fca5a5;font-size:11px;padding:4px 12px;margin-bottom:8px;">GUGUR DARI TURNAMEN</div>
+          <div class="card card-grow" style="text-align:center;justify-content:center;">
+            <div class="badge" style="background:#7f1d1d;color:#fca5a5;font-size:11px;padding:4px 12px;margin-bottom:8px;">GUGUR DARI TURNAMEN</div>
             <h3 style="margin-bottom:6px;font-size:16px;">Langkah Terhenti di RW Cup ${state.year}</h3>
             <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
-              <strong>${state.userTeamName}</strong>tersingkir di babak gugur. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
+              <strong>${state.userTeamName}</strong> tersingkir di babak gugur. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
             </p>
             <p style="font-size:11px;color:#6ee7b7;margin-bottom:14px;">
               Tenang Bos! Lanjut ke bulan September ${state.year} buat bangun skuad, kumpulin dana, dan balas dendam di RW Cup ${state.year + 1}!
             </p>
             <div class="grid-2">
-              <button class="btn btn-sec"id="btnViewBracketEnd">Lihat Bagan</button>
-              <button class="btn"id="btnContinueNextMonth">Lanjut September ${state.year}</button>
+              <button class="btn btn-sec" id="btnViewBracketEnd">Lihat Bagan</button>
+              <button class="btn" id="btnContinueNextMonth">Lanjut September ${state.year}</button>
             </div>
           </div>
         `;
@@ -2259,157 +2411,56 @@
       return;
     }
 
-    if (isAugustTournamentActive()) {
-      const currentSlot = getUserCurrentMatchSlot();
-      const opp = getOpponentFromSlot(currentSlot);
-      const stageShort = getStageShortLabel(state.stage);
-      const nextStageHint =
-        state.stage === "PLAYOFF"
-          ? "Pemenang lolos ke 1/4 Final melawan RW 01"
-          : state.stage === "QF"
-          ? "Sistem Gugur • Pemenang melaju ke Semi Final"
-          : state.stage === "SF"
-          ? "Sistem Gugur • Pemenang melaju ke Final RW Cup"
-          : "Partai Puncak • Pemenang angkat Piala RW Cup";
-
-      const userOvr = getBaseSquadOverall();
-      const oppOvr = getRivalRating(opp.id);
-      const bonWageTotal = state.players.reduce((s, p) =>s + p.wage, 0);
-      const curSpeed = getTickMs();
-      const oppTacObj = TACTICS[opp.tactic] || TACTICS.POSSESSION;
-      const matchup = evaluateTacticMatchup(state.tactic, opp.tactic);
-      const avgStam = getAvgStarterStamina();
-      const oppNum = opp.shortName.replace(/\D/g, "") || "01";
-
-      main.innerHTML = `
-        <div class="card card-grow"style="justify-content:space-between;">
-          <div>
-            <div class="card-title">
-              <span>RW Cup ${state.year} • ${stageShort}</span>
-              <span class="badge">OVR ${userOvr.toFixed(1)} • Stm ${avgStam}%</span>
-            </div>
-
-            <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">Instruksi Taktik (Moral & Stamina)</label>
-            <select id="selTactic">
-              ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
-            </select>
-
-            <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}"id="tacticHintBox">
-              <strong>${matchup.label}</strong><br>
-              <span style="color:#cbd5e1;">Lawan: <strong>${oppTacObj.short}</strong> • ${TACTICS[state.tactic].desc}</span>
-            </div>
-
-            <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:2px;">Kecepatan Teks & Pergerakan Bola</label>
-            <select id="selSpeedHome">
-              ${SPEED_OPTIONS.map((opt) => `<option value="${opt.ms}" ${curSpeed === opt.ms ? "selected" : ""}> ${opt.label}</option>`).join("")}
-            </select>
-          </div>
-
-          <div class="jersey-matchup-box">
-            <div class="jersey-row">
-              <div class="jersey-side">
-                ${renderJerseySvg(state.userKit, "user_match")}
-                <div class="jersey-team-name">${state.userShortRw}</div>
-                <div class="jersey-team-sub">OVR ${userOvr.toFixed(1)}</div>
-              </div>
-              <div class="vs-center-col">
-                <div class="vs-badge">VS</div>
-                <div class="vs-week-pill">${stageShort}</div>
-              </div>
-              <div class="jersey-side">
-                ${renderJerseySvg(opp.kit, `opp_${oppNum}`)}
-                <div class="jersey-team-name">${opp.shortName}</div>
-                <div class="jersey-team-sub">OVR ${oppOvr.toFixed(1)}</div>
-              </div>
-            </div>
-            <div class="next-match-sub">${nextStageHint}</div>
-          </div>
-
-          <div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-align:center;">
-              Biaya Operasional Laga (Air + Upah Bon): <strong style="color:#fff;">${formatRp(50000 + bonWageTotal)}</strong>
-            </div>
-            <button class="btn"id="btnKickOff">TANDING ${stageShort.toUpperCase()} (11 vs 11)!</button>
-          </div>
-        </div>
-
-        ${renderSpandukIklanBox()}
-        <div class="card"style="flex-shrink:0;">
-          <div class="card-title">Logistik Cepat Turnamen</div>
-          <div class="grid-2">
-            <button class="btn btn-sec"style="padding:6px 8px;"id="btnDrink">Beli Air Dus<br><span style="font-size:9.5px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span></button>
-            <button class="btn btn-sec"style="padding:6px 8px;"id="btnMassage">Panggil Tukang Urut<br><span style="font-size:9.5px;color:var(--muted);">-Rp 75rb (Sembuh Cedera)</span></button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("selTactic").onchange = (e) => {
-        SFX.click();
-        state.tactic = e.target.value;
-        saveGame();
-        renderHome();
-      };
-      document.getElementById("selSpeedHome").onchange = (e) => {
-        SFX.click();
-        state.textSpeedMs = Number(e.target.value);
-        saveGame();
-      };
-      document.getElementById("btnDrink").onclick = () => {
-        if (state.cash < 40000) return alert("Kas RW kurang buat beli air mineral!");
-        SFX.upgrade();
-        playActivityLoading("drink", () => {
-          state.cash -= 40000;
-          state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 15)));
-          saveGame();
-          render();
-          showToast("Stamina seluruh skuad bertambah +15!");
-        });
-      };
-      document.getElementById("btnMassage").onclick = () => {
-        const injuredCount = state.players.filter((p) =>p.injured).length;
-        if (injuredCount === 0) return alert("Nggak ada pemain yang keseleo saat ini.");
-        if (state.cash < 75000) return alert("Kas RW nggak cukup bayar tukang urut!");
-        SFX.upgrade();
-        playActivityLoading("massage", () => {
-          state.cash -= 75000;
-          state.players.forEach((p) =>(p.injured = false));
-          saveGame();
-          render();
-          showToast("Pemain keseleo sudah pulih & siap tanding!");
-        });
-      };
-      document.getElementById("btnKickOff").onclick = () =>startMatch(opp, currentSlot, false);
-      applySpandukIklanToDom();
-      return;
-    }
+    const isTourneyMonth = isAugustTournamentActive();
+    const tourneySlot = isTourneyMonth ? getUserCurrentMatchSlot() : null;
+    const tourneyOpp = isTourneyMonth ? getOpponentFromSlot(tourneySlot) : null;
+    const stageShort = isTourneyMonth ? getStageShortLabel(state.stage) : "";
 
     const monthName = MONTHS_ID[state.monthIdx];
     const monthsToAug = state.monthIdx < 7 ? 7 - state.monthIdx : 12 - state.monthIdx + 7;
-    const friendlyOpp = RIVALS.find((r) =>r.id === state.friendlyOppId) || RIVALS[1];
+    const activeMatchOpp = isTourneyMonth && tourneyOpp
+      ? tourneyOpp
+      : (RIVALS.find((r) => r.id === state.friendlyOppId) || RIVALS[1]);
+    const friendlyOpp = activeMatchOpp;
     const userOvr = getBaseSquadOverall();
-    const oppOvr = getRivalRating(friendlyOpp.id);
+    const oppOvr = getRivalRating(activeMatchOpp.id);
     const avgStam = getAvgStarterStamina();
-    const oppNum = friendlyOpp.shortName.replace(/\D/g, "") || "02";
+    const oppNum = activeMatchOpp.shortName.replace(/\D/g, "") || "02";
 
     const pitchCost = state.facilities.pitch * 180000;
     const sponsorCost = state.facilities.sponsor * 200000;
     const posCost = state.facilities.poskamling * 160000;
-    const trainedDone = (state.weeklyTrainedCount || 0) >= 1;
+    const currentWeekKey = `${state.year}-${state.monthIdx}-${state.weekInMonth}`;
+    const friendlyDoneThisWeek = state.friendlyPlayedWeekKey === currentWeekKey;
+    ensureWeeklyActivityTracker();
+    const actTrainDone = hasUsedWeeklyActivity("train");
+    const actFundDone = hasUsedWeeklyActivity("fundraise");
+    const actKopiDone = hasUsedWeeklyActivity("kopi");
+    const actDrinkDone = hasUsedWeeklyActivity("drink");
+    const actMassageDone = hasUsedWeeklyActivity("massage");
+    const actEventDone = hasUsedWeeklyActivity("event");
+    const allSixDone = areAllSixActivitiesUsedThisWeek();
+    const anyActivityDone = (state.weeklyActivityLog && state.weeklyActivityLog.usedIds.length > 0) || friendlyDoneThisWeek;
+
+    const getActBtnStyle = (done) =>
+      done
+        ? "padding:5px 7px;font-size:10px;opacity:0.38;filter:brightness(0.68);cursor:not-allowed;"
+        : "padding:5px 7px;font-size:10px;";
 
     main.innerHTML = `
-      <div class="card card-grow"style="justify-content:space-between;overflow-y:auto;">
+      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
         <div>
           <div class="cal-strip">
-            <span> <strong>${monthName} ${state.year}</strong> • Minggu ke-${state.weekInMonth}/4</span>
-            <span class="cal-pill"> ${monthsToAug} Bln ke RW Cup</span>
+            <span><strong>${monthName} ${state.year}</strong> • ${isTourneyMonth ? "Babak " + stageShort : "Minggu ke-" + state.weekInMonth + "/4"}</span>
+            <span class="cal-pill">${isTourneyMonth ? "RW CUP BERLANGSUNG" : monthsToAug + " Bln ke RW Cup"}</span>
           </div>
 
-          <div class="card-title"style="margin-bottom:4px;">
+          <div class="card-title" style="margin-bottom:4px;">
             <span>Laga Persahabatan & Pemanasan</span>
             <span class="badge">OVR ${userOvr.toFixed(1)} • Stm ${avgStam}%</span>
           </div>
 
-          <div class="jersey-matchup-box"style="padding:6px 8px;margin-bottom:5px;">
+          <div class="jersey-matchup-box" style="padding:6px 8px;margin-bottom:5px;">
             <div class="jersey-row">
               <div class="jersey-side">
                 ${renderJerseySvg(state.userKit, "user_home")}
@@ -2426,92 +2477,115 @@
                 <div class="jersey-team-sub">OVR ${oppOvr.toFixed(1)}</div>
               </div>
             </div>
-            <div class="next-match-sub">Lawan : ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})</div>
+            <div class="next-match-sub">Lawan: ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})</div>
           </div>
 
-          <div class="grid-2"style="margin-bottom:6px;">
-            <button class="btn"style="padding:7px 8px;font-size:11px;"id="btnFriendlyMatch">Main Uji Coba (-Rp 25rb)</button>
-            <button class="btn btn-amber"style="padding:7px 8px;font-size:11px;"id="btnNextWeek">Lanjut Minggu Depan</button>
-          </div>
+          ${isTourneyMonth && tourneyOpp ? `
+            <div style="margin-bottom:6px;">
+              <button type="button" class="btn" style="padding:7px 8px;font-size:11px;" id="btnKickOff">
+                Tanding ${stageShort} vs ${tourneyOpp.shortName}
+              </button>
+            </div>
+          ` : `
+            <div class="grid-2" style="margin-bottom:6px;">
+              <button type="button" class="btn ${friendlyDoneThisWeek ? "btn-sec" : ""}" style="padding:7px 8px;font-size:11px;${friendlyDoneThisWeek ? "opacity:0.42;filter:brightness(0.75);" : ""}" id="btnFriendlyMatch" ${friendlyDoneThisWeek ? "disabled" : ""}>${friendlyDoneThisWeek ? "Uji Coba Selesai" : "Main Uji Coba (-Rp 25rb)"}</button>
+              <button type="button" class="btn btn-amber" style="padding:7px 8px;font-size:11px;" id="btnNextWeek">Lanjut Minggu Depan</button>
+            </div>
+          `}
 
-          <div class="card-title"style="margin-bottom:4px;">
+          <div class="card-title" style="margin-bottom:4px;">
             <span>Upgrade Fasilitas Kampung</span>
-            <span class="badge"> ${state.trophies.length} Trofi</span>
+            <span class="badge">${state.trophies.length} Trofi</span>
           </div>
           <div class="facility-grid">
             <div class="fac-card">
               <div class="fac-title">Lapangan</div>
               <div class="fac-lvl">Lv.${state.facilities.pitch} (+Skill)</div>
-              <button class="fac-btn"id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
+              <button class="fac-btn" id="btnUpPitch">Up ${formatRp(pitchCost)}</button>
             </div>
             <div class="fac-card">
               <div class="fac-title">Sponsor</div>
               <div class="fac-lvl">Lv.${state.facilities.sponsor} (+Kas/W)</div>
-              <button class="fac-btn"id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
+              <button class="fac-btn" id="btnUpSponsor">Up ${formatRp(sponsorCost)}</button>
             </div>
             <div class="fac-card">
               <div class="fac-title">Poskamling</div>
               <div class="fac-lvl">Lv.${state.facilities.poskamling} (+Stm)</div>
-              <button class="fac-btn"id="btnUpPos">Up ${formatRp(posCost)}</button>
+              <button class="fac-btn" id="btnUpPos">Up ${formatRp(posCost)}</button>
             </div>
           </div>
         </div>
 
         <div>
           ${renderSpandukIklanBox()}
-          <div class="card-title"style="margin-bottom:4px;">Aktivitas & Cari Dana (6 Opsi)</div>
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>Aktivitas & Cari Dana (6 Opsi)</span>
+            <span class="badge">${state.weeklyActivityLog.usedIds.length}/6</span>
+          </div>
           <div class="grid-2">
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnTrainSquad" ${trainedDone ? "disabled" : ""}>
-               Latihan Sore Tim<br>
-              <span style="font-size:8.5px;color:${trainedDone ? "#94a3b8" : "#38bdf8"};">${trainedDone ? "Sudah Latihan Minggu Ini" : "-Rp 20rb (+0.08% OVR)"}</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actTrainDone)}" id="btnTrainSquad" ${actTrainDone ? "disabled" : ""}>
+              Latihan Sore Tim<br>
+              <span style="font-size:8.5px;color:${actTrainDone ? "#94a3b8" : "#38bdf8"};">${actTrainDone ? "Sudah Dipakai Minggu Ini" : "-Rp 20rb (+0.08% OVR)"}</span>
             </button>
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnFundraise">
-               Bazar & Jimpitan<br>
-              <span style="font-size:8.5px;color:#6ee7b7;">+Kas Warga (1 Minggu)</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actFundDone)}" id="btnFundraise" ${actFundDone ? "disabled" : ""}>
+              Bazar & Jimpitan<br>
+              <span style="font-size:8.5px;color:${actFundDone ? "#94a3b8" : "#6ee7b7"};">${actFundDone ? "Sudah Dipakai Minggu Ini" : "+Kas Warga"}</span>
             </button>
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnKopi">
-               Ngopi Bareng Warga<br>
-              <span style="font-size:8.5px;color:var(--muted);">-Rp 50rb (+12% Moral)</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actKopiDone)}" id="btnKopi" ${actKopiDone ? "disabled" : ""}>
+              Ngopi Bareng Warga<br>
+              <span style="font-size:8.5px;color:${actKopiDone ? "#94a3b8" : "var(--muted)"};">${actKopiDone ? "Sudah Dipakai Minggu Ini" : "-Rp 50rb (+12% Moral)"}</span>
             </button>
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnDrink">
-               Beli Air Dus<br>
-              <span style="font-size:8.5px;color:var(--muted);">-Rp 40rb (+15 Stamina)</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actDrinkDone)}" id="btnDrink" ${actDrinkDone ? "disabled" : ""}>
+              Beli Air Dus<br>
+              <span style="font-size:8.5px;color:${actDrinkDone ? "#94a3b8" : "var(--muted)"};">${actDrinkDone ? "Sudah Dipakai Minggu Ini" : "-Rp 40rb (+15 Stamina)"}</span>
             </button>
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnMassagePre">
-               Panggil Tukang Urut<br>
-              <span style="font-size:8.5px;color:var(--muted);">-Rp 75rb (Sembuh Cedera)</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actMassageDone)}" id="btnMassagePre" ${actMassageDone ? "disabled" : ""}>
+              Panggil Tukang Urut<br>
+              <span style="font-size:8.5px;color:${actMassageDone ? "#94a3b8" : "var(--muted)"};">${actMassageDone ? "Sudah Dipakai Minggu Ini" : "-Rp 75rb (Sembuh Cedera)"}</span>
             </button>
-            <button class="btn btn-sec"style="padding:5px 7px;font-size:10px;"id="btnEvent">
-               Cek Situasi Kampung<br>
-              <span style="font-size:8.5px;color:#fde047;">Event Acak Gokil</span>
+            <button type="button" class="btn btn-sec" style="${getActBtnStyle(actEventDone)}" id="btnEvent" ${actEventDone ? "disabled" : ""}>
+              Cek Situasi Kampung<br>
+              <span style="font-size:8.5px;color:${actEventDone ? "#94a3b8" : "#fde047"};">${actEventDone ? "Sudah Dipakai Minggu Ini" : "Event Acak Gokil"}</span>
             </button>
           </div>
         </div>
       </div>
     `;
 
-    document.getElementById("btnFriendlyMatch").onclick = () => {
-      if (state.cash < 25000) return alert("Kas RW kurang buat sewa bola & air uji coba (Rp 25.000)!");
-      startMatch(friendlyOpp, null, true);
-    };
+    const btnFriendlyEl = document.getElementById("btnFriendlyMatch");
+    if (btnFriendlyEl) {
+      btnFriendlyEl.onclick = () => {
+        if (friendlyDoneThisWeek) return;
+        if (state.cash < 25000) return alert("Kas RW kurang buat sewa bola & air uji coba (Rp 25.000)!");
+        startMatch(friendlyOpp, null, true);
+      };
+    }
 
-    document.getElementById("btnNextWeek").onclick = () => {
-      SFX.click();
-      playActivityLoading("event", () => {
-        advanceCalendarWeek({ isIdleSkip: true, showRecap: true });
-        saveGame();
-        render();
-      });
-    };
+    const btnNextWeekEl = document.getElementById("btnNextWeek");
+    if (btnNextWeekEl) {
+      btnNextWeekEl.onclick = () => {
+        SFX.click();
+        playActivityLoading("event", () => {
+          advanceCalendarWeek({
+            isIdleSkip: !anyActivityDone,
+            showRecap: true,
+            allActivitiesDone: allSixDone
+          });
+          saveGame();
+          render();
+        });
+      };
+    }
 
     document.getElementById("btnTrainSquad").onclick = () => {
-      if (trainedDone) return;
+      if (actTrainDone) return;
       if (state.cash < 20000) return alert("Kas RW kurang buat beli air & rompi latihan (Rp 20.000)!");
       if (avgStam < 35) return alert("Stamina pemain terlalu lelah untuk latihan fisik!");
       SFX.upgrade();
       playActivityLoading("train", () => {
         state.cash -= 20000;
         state.weeklyTrainedCount = 1;
+        markWeeklyActivityUsed("train");
         const microGain = Number((0.06 + state.facilities.pitch * 0.015 + Math.random() * 0.025).toFixed(2));
         state.players.forEach((p) => {
           if (p.wage === 0) {
@@ -2527,12 +2601,13 @@
     };
 
     document.getElementById("btnFundraise").onclick = () => {
+      if (actFundDone) return;
       SFX.upgrade();
       playActivityLoading("event", () => {
         const gain = 95000 + state.facilities.sponsor * 30000 + Math.floor(Math.random() * 45000);
         state.cash += gain;
         state.morale = Math.min(100, state.morale + 5);
-        advanceCalendarWeek({ isIdleSkip: false, showRecap: true });
+        markWeeklyActivityUsed("fundraise");
         saveGame();
         render();
         showToast(`Bazar & Jimpitan Warga sukses! Kas +${formatRp(gain)} & Moral +5%`);
@@ -2566,7 +2641,7 @@
       if (state.cash < posCost) return alert("Kas RW belum cukup untuk upgrade poskamling!");
       state.cash -= posCost;
       state.facilities.poskamling += 1;
-      state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 10)));
+      state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 10)));
       SFX.upgrade();
       saveGame();
       render();
@@ -2574,11 +2649,13 @@
     };
 
     document.getElementById("btnDrink").onclick = () => {
+      if (actDrinkDone) return;
       if (state.cash < 40000) return alert("Kas RW kurang buat beli air mineral!");
       SFX.upgrade();
       playActivityLoading("drink", () => {
         state.cash -= 40000;
-        state.players.forEach((p) =>(p.stamina = Math.min(100, p.stamina + 15)));
+        markWeeklyActivityUsed("drink");
+        state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 15)));
         saveGame();
         render();
         showToast("Stamina seluruh skuad bertambah +15!");
@@ -2586,10 +2663,12 @@
     };
 
     document.getElementById("btnKopi").onclick = () => {
+      if (actKopiDone) return;
       if (state.cash < 50000) return alert("Kas RW kurang buat traktir kopi & gorengan!");
       SFX.upgrade();
       playActivityLoading("kopi", () => {
         state.cash -= 50000;
+        markWeeklyActivityUsed("kopi");
         state.morale = Math.min(100, state.morale + 12);
         saveGame();
         render();
@@ -2598,13 +2677,15 @@
     };
 
     document.getElementById("btnMassagePre").onclick = () => {
-      const injuredCount = state.players.filter((p) =>p.injured).length;
+      if (actMassageDone) return;
+      const injuredCount = state.players.filter((p) => p.injured).length;
       if (injuredCount === 0) return alert("Nggak ada pemain yang keseleo saat ini.");
       if (state.cash < 75000) return alert("Kas RW nggak cukup bayar tukang urut!");
       SFX.upgrade();
       playActivityLoading("massage", () => {
         state.cash -= 75000;
-        state.players.forEach((p) =>(p.injured = false));
+        markWeeklyActivityUsed("massage");
+        state.players.forEach((p) => (p.injured = false));
         saveGame();
         render();
         showToast("Pemain keseleo sudah pulih & siap tanding!");
@@ -2612,11 +2693,32 @@
     };
 
     document.getElementById("btnEvent").onclick = () => {
+      if (actEventDone) return;
       SFX.click();
       playActivityLoading("event", () => {
+        markWeeklyActivityUsed("event");
+        saveGame();
         triggerRandomEvent();
       });
     };
+
+    const btnKickOffEl = document.getElementById("btnKickOff");
+    if (btnKickOffEl) {
+      btnKickOffEl.disabled = false;
+      btnKickOffEl.onclick = () => {
+        if (liveMatch || btnKickOffEl.dataset.starting === "1") return;
+        const slot = tourneySlot || getUserCurrentMatchSlot() || (state.bracket && !state.bracket.playoff.played ? state.bracket.playoff : null);
+        let opp = tourneyOpp || getOpponentFromSlot(slot);
+        if (!opp && slot) {
+          const oppRef = (slot.home && slot.home.isUser) ? slot.away : slot.home;
+          if (oppRef) opp = RIVALS.find((r) => r.id === oppRef.id) || RIVALS[0];
+        }
+        if (!opp) return;
+        btnKickOffEl.dataset.starting = "1";
+        btnKickOffEl.disabled = true;
+        startMatch(opp, slot, false);
+      };
+    }
 
     applySpandukIklanToDom();
   }
@@ -2626,7 +2728,7 @@
     const optsHtml = ev.options
       .map(
         (o, idx) =>
-          `<button class="btn ${idx === 0 ? "" : "btn-sec"}"style="margin-top:8px;"data-ev-idx="${idx}">${o.text}</button>`
+          `<button class="btn ${idx === 0 ? "" : "btn-sec"}" style="margin-top:8px;" data-ev-idx="${idx}">${o.text}</button>`
       )
       .join("");
 
@@ -2644,7 +2746,7 @@
         state.morale = Math.max(10, Math.min(100, state.morale + (chosen.morale || 0)));
         if (chosen.staminaDelta) {
           state.players.forEach((p) => {
-            p.stamina = Math.max(20, Math.min(100, p.stamina + chosen.staminaDelta));
+            p.stamina = Math.max(20, p.stamina + chosen.staminaDelta);
           });
         }
         if (chosen.skillDelta) {
@@ -2663,7 +2765,7 @@
 
   function createVisualState() {
     const xi = getStartingEleven();
-    const starter = xi.find((p) =>p.role === "STRIKER") || xi[0] || { name: "Agus Knalpot" };
+    const starter = xi.find((p) => p.role === "STRIKER") || xi[0] || { name: "Agus Knalpot" };
     return {
       ball: {
         x: 0.5,
@@ -2684,7 +2786,7 @@
         y2: 0.5,
         color: "#34d399"
       },
-      holderText: `Bola di kaki ${starter.name} (${state.userShortRw})`,
+      holderText: `Kick-Off! Bola di kaki ${starter.name} (${state.userShortRw})`,
       holderTeam: "USER",
       flashText: "",
       flashTimer: 0
@@ -2715,6 +2817,65 @@
       v.flashText = opts.flash;
       v.flashTimer = 55;
     }
+  }
+
+  function triggerGoalKickOff(m, concedingTeam) {
+    if (!m) return;
+    m.kickoffPaused = true;
+    m.kickoffTeam = concedingTeam;
+    if (matchTimer) {
+      clearInterval(matchTimer);
+      matchTimer = null;
+    }
+    if (kickoffResumeTimer) {
+      clearTimeout(kickoffResumeTimer);
+      kickoffResumeTimer = null;
+    }
+
+    const isUserKickoff = concedingTeam === "USER";
+    const teamLabel = isUserKickoff ? state.userShortRw : m.opp.shortName;
+
+    if (m.visual) {
+      m.visual.ball.x = 0.5;
+      m.visual.ball.y = 0.5;
+      m.visual.ball.fromX = 0.5;
+      m.visual.ball.fromY = 0.5;
+      m.visual.ball.targetX = 0.5;
+      m.visual.ball.targetY = 0.5;
+      m.visual.ball.arcHeight = 6;
+      m.visual.ball.progress = 1;
+      m.visual.arrow.active = false;
+      m.visual.holderText = "Kick-Off";
+      m.visual.holderTeam = isUserKickoff ? "USER" : "OPP";
+      m.visual.flashText = "Kick-Off";
+      m.visual.flashTimer = 60;
+    }
+
+    m.logs.unshift(`<span class="log-half">${m.minute}' KICK-OFF (${teamLabel})!</span>`);
+    SFX.whistle(false);
+    renderLiveMatch();
+
+    const waitMs = Math.max(1200, Math.round(getTickMs() * 0.9));
+    kickoffResumeTimer = setTimeout(() => {
+      kickoffResumeTimer = null;
+      if (!liveMatch || liveMatch !== m || liveMatch.paused) return;
+      if (liveMatch.phase !== "FIRST_HALF" && liveMatch.phase !== "SECOND_HALF") return;
+
+      m.kickoffPaused = false;
+      updateBallVisual(m, {
+        tx: isUserKickoff ? 0.62 : 0.38,
+        ty: 0.5,
+        arc: 6,
+        showArrow: true,
+        team: isUserKickoff ? "USER" : "OPP",
+        arrowColor: isUserKickoff ? "#34d399" : "#f87171",
+        caption: "Kick-Off"
+      });
+      renderLiveMatch();
+
+      if (m.phase === "FIRST_HALF") runFirstHalf();
+      else if (m.phase === "SECOND_HALF") runSecondHalfLoop();
+    }, waitMs);
   }
 
   function projectPitch25D(nx, ny, w, h) {
@@ -2773,7 +2934,7 @@
 
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width >0 && rect.height >0) {
+      if (rect.width > 0 && rect.height > 0) {
         const targetW = Math.round(rect.width * dpr);
         const targetH = Math.round(rect.height * dpr);
         if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -2969,7 +3130,7 @@
       ctx.textAlign = "right";
       ctx.fillText(`Gawang ${liveMatch.opp.shortName} ▶`, tr.sx - dpr * 4, tr.sy - dpr * 15);
 
-      if (v.flashTimer >0 && v.flashText) {
+      if (v.flashTimer > 0 && v.flashText) {
         if (!liveMatch.paused) v.flashTimer--;
         ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
         const boxW2 = Math.min(w * 0.65, dpr * 185);
@@ -2994,8 +3155,10 @@
       ctx.font = `bold ${Math.round(dpr * 11)}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const statusPrefix = liveMatch.paused ? "[PAUSE] " : "";
-      ctx.fillText(`${statusPrefix}${v.holderText}`, w / 2, barY + barH / 2);
+      const rawCaption = String(v.holderText || "");
+      const isKickOffCaption = rawCaption.trim().toLowerCase() === "kick-off";
+      const statusPrefix = !isKickOffCaption && liveMatch.paused ? "[PAUSE] " : "";
+      ctx.fillText(`${statusPrefix}${rawCaption}`, w / 2, barY + barH / 2);
 
       animFrameId = requestAnimationFrame(step);
     };
@@ -3008,7 +3171,7 @@
     state.textSpeedMs = Math.max(1000, Math.min(3000, Number(newMs)));
     saveGame();
     if (!liveMatch) return;
-    if (!liveMatch.paused) {
+    if (!liveMatch.paused && !liveMatch.kickoffPaused) {
       if (liveMatch.phase === "FIRST_HALF") runFirstHalf();
       else if (liveMatch.phase === "SECOND_HALF") runSecondHalfLoop();
     }
@@ -3016,10 +3179,14 @@
   }
 
   function openPauseModal() {
-    if (!liveMatch || (liveMatch.phase !== "FIRST_HALF" && liveMatch.phase !== "SECOND_HALF")) return;
+    if (!liveMatch || liveMatch.phase === "FULL_TIME") return;
     SFX.click();
     liveMatch.paused = true;
     if (matchTimer) clearInterval(matchTimer);
+    if (kickoffResumeTimer) {
+      clearTimeout(kickoffResumeTimer);
+      kickoffResumeTimer = null;
+    }
     selectedSubOutId = null;
     renderPauseModalContent();
   }
@@ -3029,6 +3196,10 @@
     SFX.click();
     liveMatch.paused = false;
     closeModal();
+    if (liveMatch.kickoffPaused) {
+      triggerGoalKickOff(liveMatch, liveMatch.kickoffTeam || "OPP");
+      return;
+    }
     renderLiveMatch();
     if (liveMatch.phase === "FIRST_HALF") runFirstHalf();
     else if (liveMatch.phase === "SECOND_HALF") runSecondHalfLoop();
@@ -3049,43 +3220,67 @@
         <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;">Tarik keluar pemain di lapangan (Sisa ganti: ${liveMatch.maxSubs - liveMatch.subsUsed}):</div>
         <div class="pause-sub-list">
           ${starters
-            .map(
-              (p) => `
+            .map((p) => {
+              const yCount = (liveMatch && liveMatch.yellowCards && liveMatch.yellowCards[p.id]) || 0;
+              const isRed = Boolean(liveMatch && Array.isArray(liveMatch.redCardPlayerIds) && liveMatch.redCardPlayerIds.includes(p.id));
+              const nameColor = isRed ? "#f87171" : yCount > 0 ? "#facc15" : "#f8fafc";
+              const cardBadge = isRed
+                ? `<span class="badge" style="background:#7f1d1d;color:#fca5a5;">KARTU MERAH</span>`
+                : yCount > 0
+                ? `<span class="badge" style="background:#451a03;color:#facc15;">KARTU KUNING</span>`
+                : "";
+              return `
             <div class="sub-slot">
               <div>
-                <strong>${p.name}</strong> <span class="badge">${p.role}</span>
+                <strong style="color:${nameColor};">${p.name}</strong> <span class="badge">${p.role}</span> ${cardBadge}
                 <div style="font-size:9.5px;color:var(--muted);">OVR ${Number(p.skill).toFixed(1)} • Stamina <strong style="color:${p.stamina < 45 ? "#ef4444" : "#10b981"}">${p.stamina}%</strong></div>
               </div>
-              <button class="btn btn-sm btn-danger"data-sub-out="${p.id}">Tarik Keluar</button>
+              ${
+                isRed
+                  ? `<button class="btn btn-sm btn-sec" disabled>Keluar</button>`
+                  : `<button class="btn btn-sm btn-danger" data-sub-out="${p.id}">Tarik Keluar</button>`
+              }
             </div>
-          `
-            )
+          `;
+            })
             .join("")}
         </div>
       `;
     } else {
-      const outPlayer = starters.find((p) =>p.id === selectedSubOutId);
+      const outPlayer = starters.find((p) => p.id === selectedSubOutId);
       subSectionHtml = `
         <div style="font-size:10.5px;color:#fca5a5;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
           <span>Keluar: <strong>${outPlayer ? outPlayer.name : "-"}</strong></span>
-          <button class="btn btn-sm btn-sec"id="btnCancelSubSelect">Batal Pilih</button>
+          <button class="btn btn-sm btn-sec" id="btnCancelSubSelect">Batal Pilih</button>
         </div>
         <div class="pause-sub-list">
           ${
             bench.length === 0
               ? `<p style="font-size:11px;color:var(--muted);">Tidak ada pemain cadangan tersisa.</p>`
               : bench
-                  .map(
-                    (b) => `
+                  .map((b) => {
+                    const yCount = (liveMatch && liveMatch.yellowCards && liveMatch.yellowCards[b.id]) || 0;
+                    const isRed = Boolean(liveMatch && Array.isArray(liveMatch.redCardPlayerIds) && liveMatch.redCardPlayerIds.includes(b.id));
+                    const nameColor = isRed ? "#f87171" : yCount > 0 ? "#facc15" : "#f8fafc";
+                    const cardBadge = isRed
+                      ? `<span class="badge" style="background:#7f1d1d;color:#fca5a5;">KARTU MERAH</span>`
+                      : yCount > 0
+                      ? `<span class="badge" style="background:#451a03;color:#facc15;">KARTU KUNING</span>`
+                      : "";
+                    const cantEnter = Boolean(b.injured || isRed);
+                    return `
                 <div class="sub-slot">
                   <div>
-                    <strong>${b.name}</strong> <span class="badge">${b.role}</span>
-                    <div style="font-size:9.5px;color:#6ee7b7;">OVR ${Number(b.skill).toFixed(1)} • Stamina ${b.stamina}%</div>
+                    <strong style="color:${nameColor};">${b.name}</strong> <span class="badge">${b.role}</span> ${cardBadge}
+                    ${b.injured ? '<span class="badge" style="background:#7f1d1d;color:#fca5a5;">KESELEO</span>' : ""}
+                    <div style="font-size:9.5px;color:${cantEnter ? "#fca5a5" : "#6ee7b7"};">OVR ${Number(b.skill).toFixed(1)} • Stamina ${b.stamina}%</div>
                   </div>
-                  <button class="btn btn-sm"data-sub-in="${b.id}">Masukkan</button>
+                  <button class="btn btn-sm ${cantEnter ? "btn-sec" : ""}" data-sub-in="${b.id}" ${cantEnter ? "disabled" : ""}>
+                    ${isRed ? "Kartu Merah" : b.injured ? "Keseleo" : "Masukkan"}
+                  </button>
                 </div>
-              `
-                  )
+              `;
+                  })
                   .join("")
           }
         </div>
@@ -3102,14 +3297,14 @@
       <select id="selPauseTactic">
         ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
       </select>
-      <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}"style="margin-bottom:8px;">
+      <div class="tactic-hint ${matchup.cond.ok ? "" : "warn-state"}" style="margin-bottom:8px;">
         <strong>${matchup.label}</strong>
       </div>
 
       <div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">Pergantian Pemain</div>
       ${subSectionHtml}
 
-      <button class="btn"id="btnResumeMatch">LANJUTKAN PERTANDINGAN</button>
+      <button class="btn" id="btnResumeMatch">LANJUTKAN PERTANDINGAN</button>
     `);
 
     document.getElementById("selPauseTactic").onchange = (e) => {
@@ -3120,7 +3315,7 @@
       const newMatchup = evaluateTacticMatchup(state.tactic, opp.tactic);
       saveGame();
       liveMatch.logs.unshift(
-        `<span class="log-half">${liveMatch.minute}'Taktik diubah dari ${oldTac} ke ${newTac}. (${newMatchup.label})</span>`
+        `<span class="log-half">${liveMatch.minute}' Taktik diubah dari ${oldTac} ke ${newTac}. (${newMatchup.label})</span>`
       );
       renderPauseModalContent();
     };
@@ -3146,15 +3341,18 @@
       btn.onclick = () => {
         SFX.click();
         const inId = Number(btn.getAttribute("data-sub-in"));
-        const pOut = state.players.find((p) =>p.id === selectedSubOutId);
-        const pIn = state.players.find((p) =>p.id === inId);
-        if (pOut && pIn && liveMatch.subsUsed < liveMatch.maxSubs) {
+        const pOut = state.players.find((p) => p.id === selectedSubOutId);
+        const pIn = state.players.find((p) => p.id === inId);
+        if (pOut && pIn && !pIn.injured && liveMatch.subsUsed < liveMatch.maxSubs) {
           pOut.isStarter = false;
           pIn.isStarter = true;
+          if (pIn.wage > 0 && liveMatch.usedBonIds) {
+            liveMatch.usedBonIds.add(pIn.id);
+          }
           liveMatch.subsUsed += 1;
           saveGame();
           liveMatch.logs.unshift(
-            `<span class="log-half">${liveMatch.minute}'PERGANTIAN PEMAIN! ${pIn.name} (${pIn.role}, Stm ${pIn.stamina}%) masuk menggantikan ${pOut.name}.</span>`
+            `<span class="log-half">${liveMatch.minute}' PERGANTIAN PEMAIN! ${pIn.name} (${pIn.role}, Stm ${pIn.stamina}%) masuk menggantikan ${pOut.name}.</span>`
           );
           selectedSubOutId = null;
           renderPauseModalContent();
@@ -3162,40 +3360,113 @@
       };
     });
 
+    const logistikHtml = `
+      <div style="margin-top:8px;padding:7px;border-radius:8px;background:rgba(15,23,42,0.7);border:1px solid var(--border);">
+        <div style="font-size:10px;font-weight:800;color:#38bdf8;margin-bottom:5px;display:flex;justify-content:space-between;">
+          <span>Logistik & Tambah Stamina Skuad</span>
+          <span style="color:#34d399;">Kas: ${formatRp(state.cash)}</span>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-sm btn-sec" id="btnMatchEsTeh">Es Teh & Gorengan<br><span style="font-size:9px;color:#38bdf8;">-Rp 25rb (+10 Stm)</span></button>
+          <button type="button" class="btn btn-sm btn-sec" id="btnMatchAirDus">Beli Air Dus<br><span style="font-size:9px;color:#6ee7b7;">-Rp 40rb (+15 Stm)</span></button>
+        </div>
+      </div>
+    `;
+
+    const resumeBtnEl = document.getElementById("btnResumeMatch");
+    if (resumeBtnEl && !document.getElementById("btnMatchAirDus")) {
+      resumeBtnEl.insertAdjacentHTML("beforebegin", logistikHtml);
+    }
+
+    const btnEsTeh = document.getElementById("btnMatchEsTeh");
+    if (btnEsTeh) {
+      btnEsTeh.onclick = () => {
+        if (state.cash < 25000) return alert("Kas RW kurang buat beli es teh & gorengan (Rp 25.000)!");
+        SFX.upgrade();
+        state.cash -= 25000;
+        state.players.forEach((p) => {
+          p.stamina = Math.min(100, p.stamina + 10);
+        });
+        liveMatch.logs.unshift(`<span class="log-half">${liveMatch.minute}' Logistik pinggir lapangan: Es teh & gorengan dibagikan (+10 Stamina skuad)!</span>`);
+        if (typeof updateHeader === "function") updateHeader();
+        saveGame();
+        renderPauseModalContent();
+        showToast("Stamina seluruh skuad bertambah +10!");
+      };
+    }
+
+    const btnAirDus = document.getElementById("btnMatchAirDus");
+    if (btnAirDus) {
+      btnAirDus.onclick = () => {
+        if (state.cash < 40000) return alert("Kas RW kurang buat beli air dus (Rp 40.000)!");
+        SFX.upgrade();
+        state.cash -= 40000;
+        state.players.forEach((p) => {
+          p.stamina = Math.min(100, p.stamina + 15);
+        });
+        liveMatch.logs.unshift(`<span class="log-half">${liveMatch.minute}' Logistik pinggir lapangan: Air mineral dus dibagikan (+15 Stamina skuad)!</span>`);
+        if (typeof updateHeader === "function") updateHeader();
+        saveGame();
+        renderPauseModalContent();
+        showToast("Stamina seluruh skuad bertambah +15!");
+      };
+    }
+
     document.getElementById("btnResumeMatch").onclick = resumeMatchFromPause;
   }
 
   function startMatch(opp, bracketSlot, isFriendly) {
+    if (!opp) return;
     SFX.whistle(false);
-    const bonWageTotal = isFriendly ? 0 : state.players.reduce((s, p) =>s + p.wage, 0);
-    const matchCost = (isFriendly ? 25000 : 50000) + bonWageTotal;
-    state.cash -= matchCost;
+    if (!Array.isArray(state.prepaidBonIds)) state.prepaidBonIds = [];
+    const prepaidSet = new Set(state.prepaidBonIds);
+    const bonWageTotal = isFriendly
+      ? 0
+      : state.players.reduce((s, p) => s + ((p.wage > 0 && !prepaidSet.has(p.id)) ? p.wage : 0), 0);
+    const matchCost = (isFriendly ? 25000 : 0) + bonWageTotal;
+    state.cash = Math.max(0, state.cash - matchCost);
+    if (!isFriendly) {
+      state.prepaidBonIds = [];
+    }
+    saveGame();
 
     const matchup = evaluateTacticMatchup(state.tactic, opp.tactic);
     const oppTacObj = TACTICS[opp.tactic] || TACTICS.POSSESSION;
     const titleLabel = isFriendly ? `Uji Coba (${MONTHS_ID[state.monthIdx]} W${state.weekInMonth})` : getStageShortLabel(state.stage);
     const fullBanner = isFriendly
       ? `LAGA PERSAHABATAN PRA-MUSIM • ${MONTHS_ID[state.monthIdx]} ${state.year} Week ${state.weekInMonth}`
-      : ` ${getStageFullLabel(state.stage)} (${state.year})`;
+      : `${getStageFullLabel(state.stage)} (${state.year})`;
+
+    const initialStarterIds = getStartingEleven().map((p) => p.id);
 
     liveMatch = {
       opp,
       bracketSlot,
       isFriendly: Boolean(isFriendly),
+      initialStarterIds,
+      usedBonIds: new Set(initialStarterIds.filter((id) => {
+        const pl = state.players.find((x) => x.id === id);
+        return pl && pl.wage > 0;
+      })),
       stageLabel: titleLabel,
       minute: 0,
       half: 1,
       phase: "FIRST_HALF",
       paused: false,
+      kickoffPaused: false,
+      kickoffTeam: null,
       subsUsed: 0,
       maxSubs: 3,
       userScore: 0,
       oppScore: 0,
+      yellowCards: {},
+      redCardPlayerIds: [],
+      redCardCount: 0,
       visual: createVisualState(),
       logs: [
         `<span class="log-half">0' ${fullBanner}</span>`,
-        `<span class="log-half">0'Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
-        `0'PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`
+        `<span class="log-half">0' Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
+        `0' PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`
       ]
     };
 
@@ -3206,16 +3477,26 @@
   function runFirstHalf() {
     if (matchTimer) clearInterval(matchTimer);
     matchTimer = setInterval(() => {
-      if (!liveMatch || liveMatch.phase !== "FIRST_HALF" || liveMatch.paused) {
+      if (!liveMatch || liveMatch.phase !== "FIRST_HALF" || liveMatch.paused || liveMatch.kickoffPaused) {
         if (!liveMatch || liveMatch.phase !== "FIRST_HALF") clearInterval(matchTimer);
         return;
       }
 
       liveMatch.minute += 1;
-      simulateMinute(liveMatch);
+      const scoredGoal = simulateMinute(liveMatch);
 
       if (liveMatch.minute >= 45) {
         liveMatch.phase = "HALF_TIME";
+        liveMatch.kickoffPaused = false;
+        if (kickoffResumeTimer) {
+          clearTimeout(kickoffResumeTimer);
+          kickoffResumeTimer = null;
+        }
+        getStartingEleven().forEach((p) => {
+          if (!p.injured) {
+            p.stamina = Math.min(100, p.stamina + 5);
+          }
+        });
         SFX.whistle(false);
         clearInterval(matchTimer);
         updateBallVisual(liveMatch, {
@@ -3228,29 +3509,58 @@
           flash: "HALF TIME"
         });
         liveMatch.logs.unshift(
-          `<span class="log-half">45'HALF TIME! Peluit turun minum berbunyi. Pemain melipir ke pinggir lapangan minum es teh plastik & makan pisang.</span>`
+          `<span class="log-half">45' HALF TIME! Turun minum — stamina inti pulih +5% sambil nenggak es teh plastik & makan pisang.</span>`
         );
+        renderLiveMatch();
+        return;
       }
 
-      renderLiveMatch();
+      if (!scoredGoal) {
+        renderLiveMatch();
+      }
     }, getTickMs());
   }
 
   function runSecondHalfLoop() {
-    if (matchTimer) clearInterval(matchTimer);
+    if (matchTimer) {
+      clearInterval(matchTimer);
+      matchTimer = null;
+    }
+    const tickDelay = Math.max(250, Number(getTickMs()) || 1500);
     matchTimer = setInterval(() => {
-      if (!liveMatch || liveMatch.phase !== "SECOND_HALF" || liveMatch.paused) {
-        if (!liveMatch || liveMatch.phase !== "SECOND_HALF") clearInterval(matchTimer);
+      if (!liveMatch || liveMatch.phase !== "SECOND_HALF") {
+        if (matchTimer) {
+          clearInterval(matchTimer);
+          matchTimer = null;
+        }
         return;
       }
+      if (liveMatch.paused) {
+        return;
+      }
+      if (liveMatch.kickoffPaused) {
+        if (!kickoffResumeTimer) {
+          liveMatch.kickoffPaused = false;
+        } else {
+          return;
+        }
+      }
 
-      liveMatch.minute += 1;
-      simulateMinute(liveMatch);
+      liveMatch.minute = Math.min(90, liveMatch.minute + 1);
+      const scoredGoal = simulateMinute(liveMatch);
 
       if (liveMatch.minute >= 90) {
         liveMatch.phase = "FULL_TIME";
+        liveMatch.kickoffPaused = false;
+        if (kickoffResumeTimer) {
+          clearTimeout(kickoffResumeTimer);
+          kickoffResumeTimer = null;
+        }
+        if (matchTimer) {
+          clearInterval(matchTimer);
+          matchTimer = null;
+        }
         SFX.whistle(true);
-        clearInterval(matchTimer);
         finishMatch(liveMatch);
         updateBallVisual(liveMatch, {
           tx: 0.5,
@@ -3261,10 +3571,14 @@
           caption: `Peluit Panjang (90') — Laga ${state.userShortRw} vs ${liveMatch.opp.shortName} Usai!`,
           flash: "FULL TIME"
         });
+        renderLiveMatch();
+        return;
       }
 
-      renderLiveMatch();
-    }, getTickMs());
+      if (!scoredGoal) {
+        renderLiveMatch();
+      }
+    }, tickDelay);
   }
 
   function startSecondHalf() {
@@ -3274,28 +3588,36 @@
     liveMatch.half = 2;
     liveMatch.phase = "SECOND_HALF";
     liveMatch.paused = false;
+    liveMatch.kickoffPaused = false;
     updateBallVisual(liveMatch, {
-      tx: 0.42,
-      ty: 0.48,
-      arc: 10,
-      showArrow: true,
+      tx: 0.5,
+      ty: 0.5,
+      arc: 6,
+      showArrow: false,
       team: "OPP",
       arrowColor: "#f87171",
-      caption: `Bola di kaki ${oppStarter} (${liveMatch.opp.shortName})`,
-      flash: "BABAK 2"
+      caption: "Kick-Off",
+      flash: "Kick-Off"
     });
     liveMatch.logs.unshift(
-      `<span class="log-half">46'BABAK KEDUA DIMULAI! Habis nenggak es teh plastik, tenaga pemain langsung ngecas lagi!</span>`
+      `<span class="log-half">46' KICK-OFF BABAK KEDUA DIMULAI! Habis nenggak es teh plastik, tenaga pemain langsung ngecas lagi!</span>`
     );
     renderLiveMatch();
     runSecondHalfLoop();
   }
 
   function simulateMinute(m) {
-    if (m.minute % 10 === 0) {
-      const drain = state.tactic === "HIGH_PRESS" ? 3 : state.tactic === "LOW_BLOCK" ? 1 : 2;
-      getStartingEleven().forEach((p) => {
-        p.stamina = Math.max(15, p.stamina - drain);
+    if (m.minute > 0 && m.minute % 5 === 0) {
+      const baseDrain =
+        state.tactic === "HIGH_PRESS" ? 3 :
+        state.tactic === "LOW_BLOCK" ? 1 : 2;
+      const activeXi = getStartingEleven().filter((p) => {
+        const isRed = m.redCardPlayerIds && m.redCardPlayerIds.includes(p.id);
+        return !p.injured && !isRed;
+      });
+      activeXi.forEach((p) => {
+        const extraDrain = p.id === 101 ? 0 : (Math.random() < 0.45 ? 1 : 0);
+        p.stamina = Math.max(25, p.stamina - (baseDrain + extraDrain));
       });
     }
 
@@ -3312,22 +3634,22 @@
     const roll = Math.random();
 
     const xi = getStartingEleven().filter((p) => !p.injured);
-    const outfielders = xi.filter((p) =>p.role !== "KIPER");
-    const gk = xi.find((p) =>p.role === "KIPER") || { name: "Kiper" };
+    const outfielders = xi.filter((p) => p.role !== "KIPER");
+    const gk = xi.find((p) => p.role === "KIPER") || { name: "Kiper" };
     const p1 = outfielders.length ? outfielders[Math.floor(Math.random() * outfielders.length)].name : "Pemain Warga";
     const p2 = outfielders.length ? outfielders[Math.floor(Math.random() * outfielders.length)].name : "Rekan Setim";
     const oppPlayer = m.opp.roster[Math.floor(Math.random() * m.opp.roster.length)];
 
     if (roll < atkChance) {
       SFX.goal();
-      const krisnaPlayer = xi.find((p) =>p.id === 101);
+      const krisnaPlayer = xi.find((p) => p.id === 101);
       const scorerName = krisnaPlayer && Math.random() < 0.30 ? krisnaPlayer.name : p1;
       m.userScore++;
       if (!m.isFriendly) {
         recordGoalStat(scorerName, state.userShortRw, 1, 0);
         if (p2 && p2 !== p1) recordGoalStat(p2, state.userShortRw, 0, 1);
       }
-      const assisterName = p2 && p2 !== scorerName ? p2 : (outfielders.find((p) =>p.name !== scorerName)?.name || "Rekan Setim");
+      const assisterName = p2 && p2 !== scorerName ? p2 : (outfielders.find((p) => p.name !== scorerName)?.name || "Rekan Setim");
       updateBallVisual(m, {
         tx: 0.98,
         ty: 0.5,
@@ -3339,13 +3661,18 @@
         flash: `Goal!! ${scorerName} (${state.userShortRw})`
       });
       const goalLines = [
-        `${m.minute}'GOALLL!! ${scorerName} nendang pake dengkul apa meriam tuh?! Jala ${m.opp.name} sampai mau copot!`,
-        `${m.minute}'GOL GOKIL! Umpan ${assisterName} disontek manja sama ${scorerName}, kiper ${m.opp.shortName} cuma melongo liatin es teh plastik!`,
-        `${m.minute}'JLEB!! ${scorerName} ngolongin bek lawan lalu nyemes bola ke gawang ${m.opp.name}. Warga langsung joget di pinggir lapangan!`,
-        `${m.minute}'GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`
+        `${m.minute}' GOALLL!! ${scorerName} nendang pake dengkul apa meriam tuh?! Jala ${m.opp.name} sampai mau copot!`,
+        `${m.minute}' GOL GOKIL! Umpan ${assisterName} disontek manja sama ${scorerName}, kiper ${m.opp.shortName} cuma melongo liatin es teh plastik!`,
+        `${m.minute}' JLEB!! ${scorerName} ngolongin bek lawan lalu nyemes bola ke gawang ${m.opp.name}. Warga langsung joget di pinggir lapangan!`,
+        `${m.minute}' GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`
       ];
       m.logs.unshift(`<span class="log-goal">${goalLines[Math.floor(Math.random() * goalLines.length)]}</span>`);
-    } else if (roll >1 - defChance) {
+      if ((m.phase === "FIRST_HALF" && m.minute < 45) || (m.phase === "SECOND_HALF" && m.minute < 90)) {
+        triggerGoalKickOff(m, "OPP");
+        return true;
+      }
+      return false;
+    } else if (roll > 1 - defChance) {
       SFX.concede();
       m.oppScore++;
       if (!m.isFriendly) {
@@ -3363,35 +3690,92 @@
         caption: `Goal!! ${oppPlayer} (${m.opp.shortName})`,
         flash: `Goal!! ${oppPlayer} (${m.opp.shortName})`
       });
-      const reasonText = !cond.ok ? `(${cond.warningText})` : "";
+      const reasonText = !cond.ok ? ` (${cond.warningText})` : "";
       const concedeLines = [
-        `${m.minute}'WADUH KEBOBOLAN! Bek kita malah ngobrolin cicilan motor, ${oppPlayer} (${m.opp.name}) nyelonong bikin gol${reasonText}!`,
-        `${m.minute}'ADUHH! ${oppPlayer} dari ${m.opp.name} nyolong bola pas lini belakang lagi lengah, gawang ${state.userShortRw} jebol!`,
-        `${m.minute}'YAH MASUK! Bola mantul batu kerikil lapangan, ${gk.name} kalah langkah sama tembakan ${oppPlayer} (${m.opp.shortName}).`,
-        `${m.minute}'KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`
+        `${m.minute}' WADUH KEBOBOLAN! Bek kita malah ngobrolin cicilan motor, ${oppPlayer} (${m.opp.name}) nyelonong bikin gol${reasonText}!`,
+        `${m.minute}' ADUHH! ${oppPlayer} dari ${m.opp.name} nyolong bola pas lini belakang lagi lengah, gawang ${state.userShortRw} jebol!`,
+        `${m.minute}' YAH MASUK! Bola mantul batu kerikil lapangan, ${gk.name} kalah langkah sama tembakan ${oppPlayer} (${m.opp.shortName}).`,
+        `${m.minute}' KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`
       ];
       m.logs.unshift(`<span class="log-danger">${concedeLines[Math.floor(Math.random() * concedeLines.length)]}</span>`);
+      if ((m.phase === "FIRST_HALF" && m.minute < 45) || (m.phase === "SECOND_HALF" && m.minute < 90)) {
+        triggerGoalKickOff(m, "USER");
+        return true;
+      }
+      return false;
     } else {
       const cardRoll = Math.random();
       if (cardRoll < 0.05) {
-        const isRed = Math.random() < 0.22;
-        const cardLabel = isRed ? "Kartu merah" : "Kartu kuning";
-        const cardActor = Math.random() < 0.65 ? `${p1} (${state.userShortRw})` : `${oppPlayer} (${m.opp.shortName})`;
-        const cardTeam = cardActor.includes(state.userShortRw) ? "USER" : "OPP";
-        updateBallVisual(m, {
-          tx: 0.45 + (Math.random() - 0.5) * 0.2,
-          ty: 0.25 + Math.random() * 0.5,
-          arc: 6,
-          showArrow: false,
-          team: cardTeam,
-          caption: `${cardLabel} ${cardActor}`
-        });
-        const cardLine = isRed
-          ? `${m.minute}'[KARTU MERAH] ${cardActor} tekelnya udah kayak mau motong rumput liar! Wasit langsung ngeluarin kartu merah!`
-          : `${m.minute}'[KARTU KUNING] ${cardActor} nyeruduk lawan tanpa permisi, wasit langsung nge-spuit kenceng banget!`;
-        SFX.card(isRed);
-        m.logs.unshift(`<span class="${isRed ? "log-danger" : "log-warn"}">${cardLine}</span>`);
-        return;
+        const eligibleUserPlayers = outfielders.filter((p) => !(m.redCardPlayerIds && m.redCardPlayerIds.includes(p.id)));
+        const userCand = eligibleUserPlayers.length
+          ? eligibleUserPlayers[Math.floor(Math.random() * eligibleUserPlayers.length)]
+          : null;
+        const isUserCard = Boolean(userCand && Math.random() < 0.65);
+
+        if (isUserCard) {
+          if (!m.yellowCards) m.yellowCards = {};
+          if (!Array.isArray(m.redCardPlayerIds)) m.redCardPlayerIds = [];
+          const prevYellow = Number(m.yellowCards[userCand.id] || 0);
+          const rawRed = Math.random() < 0.18;
+          const isRed = rawRed || prevYellow >= 1;
+
+          if (isRed) {
+            if (!m.redCardPlayerIds.includes(userCand.id)) {
+              m.redCardPlayerIds.push(userCand.id);
+            }
+            m.redCardCount = (m.redCardCount || 0) + 1;
+            userCand.isStarter = false;
+            state.morale = Math.max(15, state.morale - 8);
+            updateBallVisual(m, {
+              tx: 0.45 + (Math.random() - 0.5) * 0.2,
+              ty: 0.25 + Math.random() * 0.5,
+              arc: 6,
+              showArrow: false,
+              team: "USER",
+              caption: `Kartu merah ${userCand.name} (${state.userShortRw})`
+            });
+            const reasonRed = prevYellow >= 1 && !rawRed
+              ? `Kartu kuning kedua untuk ${userCand.name} (${state.userShortRw})`
+              : `Kartu merah langsung untuk ${userCand.name} (${state.userShortRw})`;
+            SFX.card(true);
+            m.logs.unshift(
+              `<span class="log-danger">${m.minute}' [KARTU MERAH] ${reasonRed}! Diusir keluar lapangan, Moral -8% & Overall tim turun!</span>`
+            );
+          } else {
+            m.yellowCards[userCand.id] = prevYellow + 1;
+            state.morale = Math.max(15, state.morale - 3);
+            updateBallVisual(m, {
+              tx: 0.45 + (Math.random() - 0.5) * 0.2,
+              ty: 0.25 + Math.random() * 0.5,
+              arc: 6,
+              showArrow: false,
+              team: "USER",
+              caption: `Kartu kuning ${userCand.name} (${state.userShortRw})`
+            });
+            SFX.card(false);
+            m.logs.unshift(
+              `<span class="log-warn">${m.minute}' [KARTU KUNING] ${userCand.name} (${state.userShortRw}) kena kartu kuning! Moral tim turun -3%.</span>`
+            );
+          }
+        } else {
+          const isRed = Math.random() < 0.20;
+          const cardLabel = isRed ? "Kartu merah" : "Kartu kuning";
+          const cardActor = `${oppPlayer} (${m.opp.shortName})`;
+          updateBallVisual(m, {
+            tx: 0.45 + (Math.random() - 0.5) * 0.2,
+            ty: 0.25 + Math.random() * 0.5,
+            arc: 6,
+            showArrow: false,
+            team: "OPP",
+            caption: `${cardLabel} ${cardActor}`
+          });
+          const cardLine = isRed
+            ? `${m.minute}' [KARTU MERAH] ${cardActor} tekelnya udah kayak mau motong rumput liar! Wasit langsung ngeluarin kartu merah!`
+            : `${m.minute}' [KARTU KUNING] ${cardActor} nyeruduk lawan tanpa permisi, wasit langsung nge-spuit kenceng banget!`;
+          SFX.card(isRed);
+          m.logs.unshift(`<span class="${isRed ? "log-danger" : "log-warn"}">${cardLine}</span>`);
+        }
+        return false;
       }
 
       const scenarios = [
@@ -3404,7 +3788,7 @@
           caption: `Umpan datar (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Umpan lambung ${p2} melambung tinggi banget, hampir nyapa layangan anak-anak gang sebelah!`,
+          text: `${m.minute}' Umpan lambung ${p2} melambung tinggi banget, hampir nyapa layangan anak-anak gang sebelah!`,
           tx: 0.84,
           ty: 0.34,
           arc: 24,
@@ -3412,7 +3796,7 @@
           caption: `Umpan lambung (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Umpan pendek santuy dari ${p1} (${state.userShortRw}) kayak lagi oper gorengan di poskamling.`,
+          text: `${m.minute}' Umpan pendek santuy dari ${p1} (${state.userShortRw}) kayak lagi oper gorengan di poskamling.`,
           tx: 0.62,
           ty: 0.54,
           arc: 5,
@@ -3420,7 +3804,7 @@
           caption: `Umpan pendek (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Umpan jauh ${p2} terbang jauh melintasi lapangan, penonton sampai mendongak bareng-bareng!`,
+          text: `${m.minute}' Umpan jauh ${p2} terbang jauh melintasi lapangan, penonton sampai mendongak bareng-bareng!`,
           tx: 0.88,
           ty: 0.62,
           arc: 26,
@@ -3428,7 +3812,7 @@
           caption: `Umpan jauh (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Umpan terobosan tajam ${p1} nembus celah sempit, bek ${m.opp.shortName} sampai muter badan!`,
+          text: `${m.minute}' Umpan terobosan tajam ${p1} nembus celah sempit, bek ${m.opp.shortName} sampai muter badan!`,
           tx: 0.86,
           ty: 0.45,
           arc: 8,
@@ -3436,7 +3820,7 @@
           caption: `Umpan terobosan (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Serangan berbahaya dari ${state.userShortRw}! Jantung warga di pinggir lapangan langsung deg-degan!`,
+          text: `${m.minute}' Serangan berbahaya dari ${state.userShortRw}! Jantung warga di pinggir lapangan langsung deg-degan!`,
           tx: 0.92,
           ty: 0.5,
           arc: 14,
@@ -3444,7 +3828,7 @@
           caption: `Serangan berbahaya dari ${state.userShortRw}`
         },
         {
-          text: `${m.minute}'Serangan berbahaya dari ${m.opp.shortName}! Awas lini belakang jangan bengong!`,
+          text: `${m.minute}' Serangan berbahaya dari ${m.opp.shortName}! Awas lini belakang jangan bengong!`,
           tx: 0.08,
           ty: 0.5,
           arc: 14,
@@ -3452,7 +3836,7 @@
           caption: `Serangan berbahaya dari ${m.opp.shortName}`
         },
         {
-          text: `${m.minute}'Bola mati buat ${state.userShortRw}! Semua pada pasang kuda-kuda kayak mau adu panco!`,
+          text: `${m.minute}' Bola mati buat ${state.userShortRw}! Semua pada pasang kuda-kuda kayak mau adu panco!`,
           tx: 0.78,
           ty: 0.28,
           arc: 16,
@@ -3460,7 +3844,7 @@
           caption: `Bola mati (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Sepak pojok buat ${state.userShortRw}! Tukang cilok di pojokan sampai ikut ngecek bola!`,
+          text: `${m.minute}' Sepak pojok buat ${state.userShortRw}! Tukang cilok di pojokan sampai ikut ngecek bola!`,
           tx: 0.96,
           ty: 0.12,
           arc: 22,
@@ -3468,7 +3852,7 @@
           caption: `Sepak pojok (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Throw in buat ${m.opp.shortName}! Lemparan ke dalam sambil ancang-ancang tiga langkah!`,
+          text: `${m.minute}' Throw in buat ${m.opp.shortName}! Lemparan ke dalam sambil ancang-ancang tiga langkah!`,
           tx: 0.35,
           ty: 0.04,
           arc: 15,
@@ -3476,7 +3860,7 @@
           caption: `Throw in (${m.opp.shortName})`
         },
         {
-          text: `${m.minute}'Bola di kaki ${p1} (${state.userShortRw}), digoyang dikit biar lawan pusing tujuh keliling!`,
+          text: `${m.minute}' Bola di kaki ${p1} (${state.userShortRw}), digoyang dikit biar lawan pusing tujuh keliling!`,
           tx: 0.66,
           ty: 0.46,
           arc: 6,
@@ -3484,7 +3868,7 @@
           caption: `Bola di kaki ${p1} (${state.userShortRw})`
         },
         {
-          text: `${m.minute}'Bola di kaki ${oppPlayer} (${m.opp.shortName}), buruan tutup ruang geraknya sebelum bikin ulah!`,
+          text: `${m.minute}' Bola di kaki ${oppPlayer} (${m.opp.shortName}), buruan tutup ruang geraknya sebelum bikin ulah!`,
           tx: 0.34,
           ty: 0.54,
           arc: 6,
@@ -3493,7 +3877,7 @@
         }
       ];
 
-      const krisnaActive = xi.find((p) =>p.id === 101);
+      const krisnaActive = xi.find((p) => p.id === 101);
       if (krisnaActive && Math.random() < 0.04) {
         if (Math.random() < 0.30) {
           SFX.goal();
@@ -3512,8 +3896,12 @@
             caption: `Goal!! ${krisnaActive.name} (${state.userShortRw})`,
             flash: `Goal!! ${krisnaActive.name} (${state.userShortRw})`
           });
-          m.logs.unshift(`<span class="log-goal">${m.minute}'GOALLL!! Tembakan terukur ${krisnaActive.name} merobek jala gawang ${m.opp.name}!</span>`);
-          return;
+          m.logs.unshift(`<span class="log-goal">${m.minute}' GOALLL!! Tembakan terukur ${krisnaActive.name} merobek jala gawang ${m.opp.name}!</span>`);
+          if (m.minute < 45 && m.minute < 90) {
+            triggerGoalKickOff(m, "OPP");
+            return true;
+          }
+          return false;
         } else {
           updateBallVisual(m, {
             tx: 0.96,
@@ -3523,8 +3911,8 @@
             team: "USER",
             caption: `Peluang ${krisnaActive.name} melenceng tipis!`
           });
-          m.logs.unshift(`${m.minute}'NYARIS!! Tendangan ${krisnaActive.name} cuma nyerempet mistar gawang ${m.opp.shortName}!`);
-          return;
+          m.logs.unshift(`${m.minute}' NYARIS!! Tendangan ${krisnaActive.name} cuma nyerempet mistar gawang ${m.opp.shortName}!`);
+          return false;
         }
       }
       const chosen = scenarios[Math.floor(Math.random() * scenarios.length)];
@@ -3537,113 +3925,115 @@
         caption: chosen.caption
       });
       m.logs.unshift(chosen.text);
+      return false;
     }
   }
 
+  function releasePlayedBonPlayers(m) {
+    const usedIds = new Set(m && m.usedBonIds ? Array.from(m.usedBonIds) : []);
+    getStartingEleven().forEach((p) => {
+      if (p.wage > 0) usedIds.add(p.id);
+    });
+    if (!usedIds.size) return [];
+
+    const releasedNames = [];
+    const remaining = [];
+    state.players.forEach((p) => {
+      if (p.wage > 0 && usedIds.has(p.id)) {
+        releasedNames.push(p.name);
+        if (state.bonBids && state.bonBids[p.id]) {
+          state.bonBids[p.id].userHired = false;
+        }
+      } else {
+        remaining.push(p);
+      }
+    });
+
+    if (releasedNames.length) {
+      state.players = remaining;
+      while (getStartingEleven().length < 11) {
+        const cand = state.players.find((pl) => !pl.isStarter && !pl.injured);
+        if (!cand) break;
+        cand.isStarter = true;
+      }
+    }
+    return releasedNames;
+  }
+
   function finishMatch(m) {
+    const releasedBon = releasePlayedBonPlayers(m);
+    if (releasedBon.length) {
+      m.logs.unshift(`<span class="log-half">90' Kontrak per laga berakhir: pemain bon (${releasedBon.join(", ")}) kini bebas kontrak.</span>`);
+    }
+
     if (m.isFriendly) {
       let prize = 75000;
-      if (m.userScore >m.oppScore) {
+      if (m.userScore > m.oppScore) {
         prize = 135000;
         state.morale = Math.min(100, state.morale + 8);
-        m.logs.unshift(`<span class="log-goal">90'UJI COBA MENANG ${m.userScore}-${m.oppScore}! Penonton puas kasih saweran +${formatRp(prize)} & Moral +8%!</span>`);
+        m.logs.unshift(`<span class="log-goal">90' UJI COBA MENANG ${m.userScore}-${m.oppScore}! Penonton puas kasih saweran +${formatRp(prize)} & Moral +8%!</span>`);
       } else if (m.userScore === m.oppScore) {
         prize = 95000;
-        state.morale = Math.min(100, state.morale + 4);
-        m.logs.unshift(`<span class="log-half">90'UJI COBA IMBANG ${m.userScore}-${m.oppScore}! Dapat saweran tiket +${formatRp(prize)} & Moral +4%.</span>`);
+        state.morale = Math.min(100, state.morale + 3);
+        m.logs.unshift(`<span class="log-half">90' UJI COBA IMBANG ${m.userScore}-${m.oppScore}! Kas dapat saweran +${formatRp(prize)} & Moral +3%.</span>`);
       } else {
         prize = 65000;
-        state.morale = Math.max(20, state.morale - 3);
-        m.logs.unshift(`<span class="log-warn">90'UJI COBA KALAH ${m.userScore}-${m.oppScore}. Evaluasi taktik! Saweran hiburan +${formatRp(prize)}.</span>`);
+        state.morale = Math.max(15, state.morale - 2);
+        m.logs.unshift(`<span class="log-warn">90' UJI COBA KALAH ${m.userScore}-${m.oppScore}. Evaluasi tipis, kas tetap dapat +${formatRp(prize)} dari lapak warga.</span>`);
       }
       state.cash += prize;
-
-      const trainChance = 0.35 + state.facilities.pitch * 0.12;
-      const localXI = getStartingEleven().filter((p) =>p.wage === 0);
-      if (localXI.length && Math.random() < trainChance) {
-        const lucky = localXI[Math.floor(Math.random() * localXI.length)];
-        const microUp = Number((0.05 + Math.random() * 0.05).toFixed(2));
-        lucky.skill = Number(Math.min(85.0, (lucky.skill || 66) + microUp).toFixed(2));
-        m.logs.unshift(`<span class="log-goal">Jam terbang uji coba bikin skill ${lucky.name} naik +${microUp.toFixed(2)} (OVR ${lucky.skill.toFixed(1)})!</span>`);
-      }
-
-      state.players.forEach((p) => {
-        if (p.isStarter) {
-          p.stamina = Math.max(20, p.stamina - (7 + Math.floor(Math.random() * 5)));
-        }
-      });
-
-      advanceCalendarWeek({ isIdleSkip: false, showRecap: false });
+      state.friendlyPlayedWeekKey = `${state.year}-${state.monthIdx}-${state.weekInMonth}`;
       saveGame();
       return;
     }
 
-    let userWon = false;
+    let userWon = m.userScore > m.oppScore;
     let penNote = "";
+    if (m.userScore === m.oppScore) {
+      userWon = Math.random() < 0.52;
+      penNote = userWon ? "(P 4-3)" : "(P 3-4)";
+      m.logs.unshift(
+        `<span class="${userWon ? "log-goal" : "log-danger"}">90' SKOR IMBANG ${m.userScore}-${m.oppScore}! Adu penalti dramatis ${penNote} — ${userWon ? state.userShortRw + " MENANG!" : m.opp.shortName + " MENANG!"}</span>`
+      );
+    }
+
+    const wonStage = state.stage;
     let prize = 0;
 
-    if (m.userScore >m.oppScore) {
-      userWon = true;
-      prize = state.stage === "FINAL" ? 650000 : 180000;
+    if (userWon) {
+      prize = wonStage === "FINAL" ? 650000 : wonStage === "SF" ? 320000 : wonStage === "QF" ? 210000 : 150000;
+      state.cash += prize;
       state.morale = Math.min(100, state.morale + 10);
-      m.logs.unshift(`<span class="log-goal">90'PELUIT PANJANG! Menang ${m.userScore}-${m.oppScore}! Lolos ke babak berikutnya & saweran +${formatRp(prize)}.</span>`);
-    } else if (m.userScore === m.oppScore) {
-      const penWin = Math.random() < 0.56;
-      userWon = penWin;
-      penNote = penWin ? "(P 4-3)" : "(P 3-4)";
-      if (userWon) {
-        prize = state.stage === "FINAL" ? 650000 : 150000;
-        state.morale = Math.min(100, state.morale + 8);
-        m.logs.unshift(`<span class="log-goal">90'ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, ${state.userShortRw} menang penalti 4-3! Saweran +${formatRp(prize)}.</span>`);
-      } else {
-        prize = 45000;
-        state.morale = Math.max(15, state.morale - 12);
-        m.logs.unshift(`<span class="log-danger">90'ADU PENALTI! Seri ${m.userScore}-${m.oppScore}, kalah adu penalti 3-4. Langkah terhenti!</span>`);
+      m.logs.unshift(
+        `<span class="log-goal">90' MENANG ${m.userScore}-${m.oppScore} ${penNote}! Hadiah turnamen +${formatRp(prize)} masuk Kas RW & Moral +10%!</span>`
+      );
+
+      if (wonStage === "FINAL") {
+        const quote = CHAMPION_GOKIL_QUOTES[Math.floor(Math.random() * CHAMPION_GOKIL_QUOTES.length)];
+        state.trophies.push({ year: state.year, team: state.userTeamName, quote });
+        state.showChampCelebration = true;
+        state.lastChampQuote = quote;
+        SFX.victory();
       }
     } else {
-      userWon = false;
-      prize = 40000;
-      state.morale = Math.max(15, state.morale - 12);
-      m.logs.unshift(`<span class="log-danger">90'Kalah ${m.userScore}-${m.oppScore}. ${state.userShortRw} gugur dari turnamen RW Cup!</span>`);
+      prize = 60000;
+      state.cash += prize;
+      state.morale = Math.max(15, state.morale - 8);
+      m.logs.unshift(
+        `<span class="log-danger">90' KALAH ${m.userScore}-${m.oppScore} ${penNote}. Kas hiburan +${formatRp(prize)}, Moral -8%. Langkah ${state.userShortRw} terhenti di babak ${getStageShortLabel(wonStage)}.</span>`
+      );
     }
 
-    state.cash += prize;
+    const otherResults = advanceKnockoutBracketAfterUserMatch(m.bracketSlot, userWon, m.userScore, m.oppScore, penNote);
+    otherResults.forEach((line) => {
+      m.logs.unshift(`<span class="log-half">${line}</span>`);
+    });
 
-    const injuryRisk = state.tactic === "HIGH_PRESS" ? 0.2 : 0.09;
-    state.players.forEach((p) => {
-      if (p.isStarter) {
-        p.stamina = Math.max(15, p.stamina - (10 + Math.floor(Math.random() * 8)));
-        if (!p.injured && Math.random() < injuryRisk) {
-          p.injured = true;
-          m.logs.unshift(`<span class="log-danger"> ${p.name} keseleo engkel seusai laga! Butuh tukang urut.</span>`);
-        }
+    if (!m.isFriendly) {
+      state.weeklyTrainedCount = 0;
+      if (state.weeklyActivityLog) {
+        state.weeklyActivityLog.usedIds = [];
       }
-    });
-
-    state.players = state.players.filter((p) =>p.wage === 0);
-    Object.keys(state.bonBids || {}).forEach((k) => {
-      if (state.bonBids[k]) state.bonBids[k].userHired = false;
-    });
-    while (state.players.filter((p) =>p.isStarter).length < 11) {
-      const nextSub = state.players.find((p) => !p.isStarter);
-      if (!nextSub) break;
-      nextSub.isStarter = true;
-    }
-
-    const otherLogs = advanceKnockoutBracketAfterUserMatch(m.bracketSlot, userWon, m.userScore, m.oppScore, penNote);
-    otherLogs.forEach((txt) => {
-      m.logs.unshift(`<span class="log-half"> ${txt}</span>`);
-    });
-
-    if (state.weekInMonth < 4) state.weekInMonth += 1;
-
-    if (userWon && state.stage === "DONE") {
-      const gokilQuote = CHAMPION_GOKIL_QUOTES[Math.floor(Math.random() * CHAMPION_GOKIL_QUOTES.length)];
-      state.trophies.push({ year: state.year, title: `Juara RW Cup ${state.year}` });
-      state.showChampCelebration = true;
-      state.lastChampQuote = gokilQuote;
-      SFX.victory();
-      m.logs.unshift(`<span class="log-goal">SELAMAT!! ${state.userTeamName} RESMI JUARA PIALA RW CUP ${state.year}!</span>`);
     }
 
     saveGame();
@@ -3653,373 +4043,531 @@
     updateHeader();
     const main = document.getElementById("mainContent");
     const m = liveMatch;
+    if (!m) return;
+
     const curSpeed = getTickMs();
+    const isPlaying = m.phase === "FIRST_HALF" || m.phase === "SECOND_HALF";
 
-    let phaseBadge = `${m.stageLabel} • ${m.minute}'`;
-    if (m.paused) phaseBadge = `PAUSE • ${m.minute}'`;
-    else if (m.phase === "HALF_TIME") phaseBadge = `HALF TIME (45')`;
-    else if (m.phase === "SECOND_HALF") phaseBadge = `${m.stageLabel} • ${m.minute}'`;
-    else if (m.phase === "FULL_TIME") phaseBadge = `FULL TIME (90')`;
-
-    let actionArea = "";
+    let actionHtml = "";
     if (m.phase === "HALF_TIME") {
-      actionArea = `
+      actionHtml = `
         <div class="ht-panel">
-          <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:4px;">
-            Turun Minum — Ubah Taktik Babak Kedua
+          <div style="font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:5px;text-align:center;">
+            TURUN MINUM (45') • Atur Taktik & Ganti Pemain Sebelum Babak 2
           </div>
-          <select id="selHtTactic"style="margin-bottom:6px;padding:6px 8px;font-size:11px;">
-            ${Object.values(TACTICS).map((t) => `<option value="${t.id}" ${state.tactic === t.id ? "selected" : ""}>${t.label}</option>`).join("")}
-          </select>
-          <div class="live-controls"style="grid-template-columns: 1fr 1fr;">
-            <button class="btn btn-sec"id="btnHtSub">Ganti Pemain (${m.subsUsed}/${m.maxSubs})</button>
-            <button class="btn btn-amber"id="btnKickOff2">Babak 2</button>
+          <div class="grid-2">
+            <button type="button" class="btn btn-sec" style="padding:7px 8px;font-size:11px;" id="btnHtPauseMenu">Taktik & Ganti Pemain</button>
+            <button type="button" class="btn" style="padding:7px 8px;font-size:11px;" id="btnStartSecondHalf">Kick-Off Babak 2</button>
           </div>
         </div>
       `;
     } else if (m.phase === "FULL_TIME") {
-      actionArea = `<button class="btn"id="btnBackMarkas">Kembali ke Markas RW</button>`;
+      actionHtml = `<button class="btn" id="btnFinishMatch">Selesai & Lanjut</button>`;
     } else {
-      actionArea = `
+      actionHtml = `
         <div class="live-controls">
-          <button class="btn btn-amber"id="btnPauseTactic">Pause</button>
-          <button class="btn btn-sec"disabled>${m.paused ? "Laga Dijeda..." : `Berjalan (${m.minute}' / ${m.half === 1 ? "45'" : "90'"})`}</button>
+          <button type="button" class="btn btn-sec" style="padding:7px 8px;font-size:11px;" id="btnPauseMatch">
+            ${m.paused ? "Lanjutkan" : "Taktik & Ganti Pemain"}
+          </button>
+          <button type="button" class="btn btn-amber" style="padding:7px 8px;font-size:11px;" id="btnOpenSettingsMatch">
+            Pengaturan Suara & Teks
+          </button>
         </div>
       `;
     }
 
     main.innerHTML = `
       <div class="card card-grow">
-        <div class="card-title">
-          <span>LIVE RW CUP • ${TACTICS[state.tactic].short}</span>
-          <span class="badge">${phaseBadge}</span>
-        </div>
         <div class="scoreboard">
-          <div style="width:38%;font-size:12px;font-weight:800;">${state.userShortRw}</div>
-          <div class="score-num">${m.userScore} - ${m.oppScore}</div>
-          <div style="width:38%;font-size:12px;font-weight:800;">${m.opp.shortName}</div>
-        </div>
-        <canvas id="pitchCanvas"></canvas>
-
-        <div class="speed-bar">
-          <span class="speed-label">Tempo Teks:</span>
-          <div class="speed-group">
-            <button type="button"class="speed-btn ${curSpeed === 3000 ? "active" : ""}"data-speed="3000">3 detik</button>
-            <button type="button"class="speed-btn ${curSpeed === 2000 ? "active" : ""}"data-speed="2000">2 detik</button>
-            <button type="button"class="speed-btn ${curSpeed === 1000 ? "active" : ""}"data-speed="1000">1 detik</button>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${state.userShortRw}</div>
+            <div style="font-size:9px;color:var(--muted);">${TACTICS[state.tactic].short}</div>
+          </div>
+          <div style="padding:0 10px;">
+            <div class="score-num">${m.userScore} - ${m.oppScore}</div>
+            <div style="font-size:10px;color:var(--primary);font-weight:700;">${m.minute}' • ${m.stageLabel}</div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.opp.shortName}</div>
+            <div style="font-size:9px;color:var(--muted);">OVR ${getRivalRating(m.opp.id).toFixed(1)}</div>
           </div>
         </div>
 
-        <div class="match-feed">
+        <canvas id="pitchCanvas"></canvas>
+
+        <div class="speed-bar">
+          <span class="speed-label">Kecepatan Teks:</span>
+          <div class="speed-group">
+            ${SPEED_OPTIONS.map(
+              (opt) =>
+                `<button type="button" class="speed-btn ${curSpeed === opt.ms ? "active" : ""}" data-speed-ms="${opt.ms}" ${!isPlaying && m.phase !== "HALF_TIME" ? "disabled" : ""}>${opt.ms / 1000} dtk</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <div class="match-feed" id="matchFeed">
           ${m.logs.map((l) => `<div class="log-item">${l}</div>`).join("")}
         </div>
-        ${actionArea}
+
+        ${actionHtml}
       </div>
     `;
 
     startPitchAnimation();
 
-    document.querySelectorAll("[data-speed]").forEach((btn) => {
-      btn.onclick = () =>setMatchSpeed(Number(btn.getAttribute("data-speed")));
+    document.querySelectorAll("[data-speed-ms]").forEach((btn) => {
+      btn.onclick = () => setMatchSpeed(Number(btn.getAttribute("data-speed-ms")));
     });
 
-    if (m.phase === "HALF_TIME") {
-      document.getElementById("selHtTactic").onchange = (e) => {
-        SFX.click();
-        state.tactic = e.target.value;
-        saveGame();
-      };
-      document.getElementById("btnHtSub").onclick = () => {
-        SFX.click();
-        selectedSubOutId = null;
-        renderPauseModalContent();
-      };
-      document.getElementById("btnKickOff2").onclick = startSecondHalf;
-    } else if (m.phase === "FULL_TIME") {
-      document.getElementById("btnBackMarkas").onclick = () => {
+    const btnPause = document.getElementById("btnPauseMatch");
+    if (btnPause) btnPause.onclick = openPauseModal;
+
+    const btnSetMatch = document.getElementById("btnOpenSettingsMatch");
+    if (btnSetMatch) btnSetMatch.onclick = () => openInGameSettingsModal(false);
+
+    const btnHtPause = document.getElementById("btnHtPauseMenu");
+    if (btnHtPause) btnHtPause.onclick = openPauseModal;
+
+    const btnStart2nd = document.getElementById("btnStartSecondHalf");
+    if (btnStart2nd) btnStart2nd.onclick = startSecondHalf;
+
+    const btnFinish = document.getElementById("btnFinishMatch");
+    if (btnFinish) {
+      btnFinish.onclick = () => {
         SFX.click();
         if (animFrameId) cancelAnimationFrame(animFrameId);
+        if (kickoffResumeTimer) {
+          clearTimeout(kickoffResumeTimer);
+          kickoffResumeTimer = null;
+        }
+        const wasFriendly = Boolean(m && m.isFriendly);
+        const wasChamp = Boolean(state.showChampCelebration && state.finished);
+        state.showChampCelebration = false;
+        saveGame();
         liveMatch = null;
+        currentTab = wasFriendly || wasChamp ? "home" : "table";
         render();
       };
-    } else {
-      document.getElementById("btnPauseTactic").onclick = openPauseModal;
     }
   }
 
-  function openEditPlayerNameModal(playerId) {
-    const player = state.players.find((p) =>p.id === playerId);
-    if (!player || player.wage >0) return;
+  function openPlayerDetailModal(playerId) {
+    const p = state.players.find((pl) => pl.id === playerId);
+    if (!p) return;
 
-    const safeVal = player.name.replace(/"/g, "&quot;");
+    const starters = getStartingEleven();
+    const isStarter = starters.some((s) => s.id === p.id);
+    const isBon = p.wage > 0;
+    const avgStam = getAvgStarterStamina();
+    const stamColor = p.stamina < 45 ? "#ef4444" : p.stamina < 70 ? "#f59e0b" : "#10b981";
+
+    const typeLabel = isBon
+      ? `Pemain Bon • Upah ${formatRp(p.wage)}/laga`
+      : "Pemain Lokal Kampung • Tanpa Upah Laga";
+
+    const descText = isBon
+      ? `${p.name} berposisi sebagai ${p.role} dengan julukan "${p.tag}". Skill ${Number(p.skill).toFixed(1)} dan stamina ${p.stamina}%. ${
+          p.injured ? "Saat ini sedang mengalami keseleo sehingga belum bisa diturunkan." : "Kondisi fisik siap membantu tim saat dibutuhkan."
+        }`
+      : `${p.name} (usia ${p.age} th) adalah warga lokal dengan peran ${p.role} (${p.tag}). Skill ${Number(p.skill).toFixed(1)} dan stamina ${p.stamina}%. ${
+          p.injured ? "Sedang mengalami keseleo dan perlu dipulihkan tukang urut." : "Siap bermain penuh demi nama baik RW."
+        }`;
+
+    let actionBtnHtml = "";
+    if (isBon && isStarter) {
+      actionBtnHtml = `
+        <button type="button" class="btn btn-sec" id="btnModalSetBench">Jadikan Cadangan</button>
+        <button type="button" class="btn btn-danger" id="btnModalReleaseBon">Putus Kontrak Bon (${p.name})</button>
+      `;
+    } else if (isBon && !isStarter) {
+      actionBtnHtml = `
+        <button type="button" class="btn" id="btnModalSetStarter">Jadikan Pemain Inti</button>
+        <button type="button" class="btn btn-danger" id="btnModalReleaseBon">Putus Kontrak Bon (${p.name})</button>
+      `;
+    } else if (isStarter) {
+      actionBtnHtml = `
+        <button type="button" class="btn btn-sec" id="btnModalSetBench">Jadikan Cadangan</button>
+      `;
+    } else {
+      actionBtnHtml = `
+        <button type="button" class="btn" id="btnModalSetStarter">Jadikan Pemain Inti</button>
+      `;
+    }
+
     showModal(`
-      <h3 style="margin-bottom:6px;font-size:15px;">Edit Nama Pemain</h3>
-      <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
-        Ubah nama <strong>${player.role}</strong>(${player.tag}) sesuai warga atau julukan di kampungmu.
-      </p>
-      <input type="text"id="inpEditPlayerName"maxlength="26"value="${safeVal}"placeholder="Masukkan nama pemain..." />
-      <div class="grid-2"style="margin-top:6px;">
-        <button class="btn btn-sec"id="btnCancelEditName">Batal</button>
-        <button class="btn"id="btnSaveEditName">Simpan Nama</button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+        <div>
+          <span class="badge" style="margin-left:0;margin-bottom:4px;">${p.role} • ${isBon ? "PEMAIN BON" : "WARGA LOKAL"}</span>
+          <h3 style="font-size:15.5px;color:#fff;margin-top:2px;">${p.name}</h3>
+          <div style="font-size:10.5px;color:#6ee7b7;font-weight:700;margin-top:2px;">${typeLabel}</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-sec" id="btnClosePlayerModal">Tutup</button>
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px;margin-bottom:10px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:8px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:5px;">
+            <div style="font-size:9px;color:var(--muted);">SKILL / OVR</div>
+            <div style="font-size:12.5px;font-weight:800;color:#fde047;">${Number(p.skill).toFixed(1)}</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:5px;">
+            <div style="font-size:9px;color:var(--muted);">STAMINA</div>
+            <div style="font-size:12.5px;font-weight:800;color:${stamColor};">${p.stamina}%</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:5px;">
+            <div style="font-size:9px;color:var(--muted);">STATUS</div>
+            <div style="font-size:11px;font-weight:800;color:${p.injured ? "#f87171" : isStarter ? "#34d399" : "#94a3b8"};">
+              ${p.injured ? "KESELEO" : isStarter ? "INTI (XI)" : "CADANGAN"}
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+          ${descText}
+        </p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${actionBtnHtml}
       </div>
     `);
 
-    const inp = document.getElementById("inpEditPlayerName");
-    if (inp) {
-      inp.focus();
-      inp.select();
-    }
-
-    document.getElementById("btnCancelEditName").onclick = () => {
+    document.getElementById("btnClosePlayerModal").onclick = () => {
       SFX.click();
       closeModal();
     };
-    document.getElementById("btnSaveEditName").onclick = () => {
-      const trimmed = (inp.value || "").trim();
-      if (!trimmed) {
-        showToast("Nama pemain tidak boleh kosong!");
-        return;
-      }
-      SFX.upgrade();
-      player.name = trimmed;
-      saveGame();
-      closeModal();
-      renderSquad();
-      showToast(`Nama diubah menjadi ${trimmed}`);
-    };
+
+    const btnBench = document.getElementById("btnModalSetBench");
+    if (btnBench) {
+      btnBench.onclick = () => {
+        if (starters.length <= 11) {
+          return alert("Minimal harus ada 11 pemain inti di lapangan! Pilih pemain cadangan lain untuk dijadikan inti terlebih dahulu.");
+        }
+        SFX.click();
+        p.isStarter = false;
+        saveGame();
+        closeModal();
+        renderSquad();
+        showToast(`${p.name} dipindahkan ke bangku cadangan`);
+      };
+    }
+
+    const btnStarter = document.getElementById("btnModalSetStarter");
+    if (btnStarter) {
+      btnStarter.onclick = () => {
+        if (p.injured) return alert("Pemain yang sedang keseleo tidak bisa dipasang sebagai pemain inti!");
+        SFX.click();
+        if (starters.length >= 11) {
+          const removableStarter =
+            [...starters].reverse().find((s) => s.id !== p.id && s.role !== "KIPER") ||
+            starters.find((s) => s.id !== p.id);
+          if (removableStarter) {
+            removableStarter.isStarter = false;
+          }
+        }
+        p.isStarter = true;
+        saveGame();
+        closeModal();
+        renderSquad();
+        showToast(`${p.name} dijadikan pemain inti!`);
+      };
+    }
+
+    const btnRelease = document.getElementById("btnModalReleaseBon");
+    if (btnRelease) {
+      btnRelease.onclick = () => {
+        if (!confirm(`Putus kontrak pemain bon ${p.name}?`)) return;
+        SFX.click();
+        if (p.isStarter) {
+          p.isStarter = false;
+          const nextLocal = state.players.find((pl) => pl.id !== p.id && !pl.injured);
+          if (nextLocal) nextLocal.isStarter = true;
+        }
+        if (state.bonBids && state.bonBids[p.id]) {
+          state.bonBids[p.id].userHired = false;
+        }
+        state.players = state.players.filter((pl) => pl.id !== p.id);
+        saveGame();
+        closeModal();
+        renderSquad();
+        showToast(`Kontrak bon ${p.name} diputus`);
+      };
+    }
   }
 
   function renderSquad() {
     const main = document.getElementById("mainContent");
-    const xiIds = new Set(getStartingEleven().map((p) =>p.id));
-    const listHtml = state.players
-      .map(
-        (p) => `
-        <div class="player-row">
-          <div class="player-info">
-            <h4>
-              ${p.name}
-              ${p.wage === 0 ? `<button type="button"class="btn-edit-name"data-edit-player="${p.id}"title="Edit Nama Pemain">Edit</button>` : ""}
-              <span class="badge">${p.role}</span>
-              ${xiIds.has(p.id) ? '<span class="badge"style="color:#6ee7b7;">INTI</span>' : '<span class="badge"style="color:#94a3b8;">CAD</span>'}
-              ${p.wage >0 ? '<span class="badge"style="color:#f59e0b;">BON</span>' : ""}
-            </h4>
-            <p>${p.tag} • Skill: <strong>${Number(p.skill).toFixed(1)}</strong> • Stamina: <strong style="color:${p.stamina < 45 ? "#ef4444" : "#10b981"}">${p.stamina}%</strong></p>
-          </div>
-          <div>
-            ${
-              p.injured
-                ? `<span class="badge"style="background:#7f1d1d;color:#fca5a5;">KESELEO</span>`
-                : `<span class="badge"style="background:#064e3b;color:#6ee7b7;">SIAP</span>`
-            }
-          </div>
-        </div>
-      `
-      )
-      .join("");
+    const starters = getStartingEleven();
+    const starterIds = new Set(starters.map((s) => s.id));
+    const avgStam = getAvgStarterStamina();
+    const sortedPlayers = [...state.players].sort((a, b) => {
+      const aStart = starterIds.has(a.id) ? 1 : 0;
+      const bStart = starterIds.has(b.id) ? 1 : 0;
+      if (aStart !== bStart) return bStart - aStart;
+      return b.skill - a.skill;
+    });
 
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>Daftar Pemain RW</span>
-          <span class="badge">OVR ${getBaseSquadOverall().toFixed(1)} • 11 Inti</span>
+          <span>Skuad (${starters.length}/11 Inti • Total ${state.players.length})</span>
+          <span class="badge">Stm Inti: ${avgStam}%</span>
         </div>
-        <div class="squad-list"style="overflow-y:auto;">
-          ${listHtml}
+        <div style="font-size:10px;color:var(--muted);margin-bottom:6px;">
+          Klik kotak nama pemain untuk melihat detail & mengatur status inti/cadangan atau putus bon.
+        </div>
+        <div class="squad-list">
+          ${sortedPlayers
+            .map((p) => {
+              const isStart = starterIds.has(p.id);
+              const isBon = p.wage > 0;
+              const stamColor = p.stamina < 45 ? "#ef4444" : p.stamina < 70 ? "#f59e0b" : "#10b981";
+              return `
+                <div class="player-row" data-player-card="${p.id}">
+                  <div class="player-info">
+                    <h4>
+                      ${p.name}
+                      <span class="badge">${p.role}</span>
+                      ${isStart ? '<span class="badge" style="background:#064e3b;color:#6ee7b7;">INTI</span>' : '<span class="badge" style="background:#1e293b;color:#94a3b8;">CAD</span>'}
+                      ${isBon ? `<span class="badge" style="background:#451a03;color:#fbbf24;">BON</span>` : ""}
+                      ${p.injured ? `<span class="badge" style="background:#7f1d1d;color:#fca5a5;">KESELEO</span>` : ""}
+                    </h4>
+                    <p>
+                      Skill ${Number(p.skill).toFixed(1)} • Stm <strong style="color:${stamColor}">${p.stamina}%</strong> • ${p.tag}
+                    </p>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8;font-weight:700;">›</span>
+                </div>
+              `;
+            })
+            .join("")}
         </div>
       </div>
     `;
 
-    document.querySelectorAll("[data-edit-player]").forEach((btn) => {
-      btn.onclick = () => {
+    document.querySelectorAll("[data-player-card]").forEach((row) => {
+      row.onclick = () => {
         SFX.click();
-        const id = Number(btn.getAttribute("data-edit-player"));
-        openEditPlayerNameModal(id);
+        const pid = Number(row.getAttribute("data-player-card"));
+        openPlayerDetailModal(pid);
       };
     });
   }
 
   function openBonLobbyModal(bonId) {
-    const target = BON_MARKET.find((b) =>b.id === bonId);
-    if (!target) return;
+    const b = BON_MARKET.find((item) => item.id === bonId);
+    if (!b) return;
     if (!state.bonBids) state.bonBids = generateBonMarketBids(state.userShortRw);
-    const bidInfo = state.bonBids[bonId] || { rivalName: "RW 01", rivalOffer: target.wage + 20000, lockedByRival: false, userHired: false };
+    const bid = state.bonBids[b.id] || {
+      rivalId: RIVALS[0].id,
+      rivalName: RIVALS[0].shortName,
+      rivalOffer: b.wage,
+      lockedByRival: false,
+      userHired: false
+    };
+    state.bonBids[b.id] = bid;
 
-    const outbidPrice = bidInfo.rivalOffer + 15000;
-    const sweetTalkPrice = Math.max(target.wage, bidInfo.rivalOffer - 10000);
+    const alreadyHired = state.players.some((p) => p.id === b.id);
+    const minOffer = Math.max(b.wage, bid.rivalOffer + 15000);
 
     showModal(`
-      <h3 style="margin-bottom:4px;font-size:15px;">Lobi & Rebutan Pemain Bon</h3>
-      <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-        <strong>${target.name}</strong>(${target.role} • Skill ${target.skill}) lagi diincar oleh <strong>${bidInfo.rivalName}</strong>!
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="font-size:15px;">Lobi Kontrak Pemain Bon</h3>
+        <span class="badge">${b.role} • Skill ${b.skill}</span>
+      </div>
+      <p style="font-size:11.5px;color:#e2e8f0;margin-bottom:4px;">
+        <strong>${b.name}</strong> — <em>"${b.tag}"</em>
+      </p>
+      <p style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+        Tarif dasar: <strong>${formatRp(b.wage)}</strong> • Kas RW saat ini: <strong style="color:#34d399;">${formatRp(state.cash)}</strong>
       </p>
 
       <div class="lobby-bid-box">
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-          <span style="color:var(--muted);">Tarif Dasar:</span>
-          <strong>${formatRp(target.wage)}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
-          <span style="color:#fca5a5;">Tawaran ${bidInfo.rivalName}:</span>
-          <strong style="color:#f87171;">${formatRp(bidInfo.rivalOffer)} + Es Teh</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;">
-          <span style="color:#6ee7b7;">Kas RW Kita:</span>
-          <strong style="color:#34d399;">${formatRp(state.cash)}</strong>
-        </div>
+        <div style="font-size:10.5px;font-weight:800;color:#fde047;margin-bottom:4px;">Status Persaingan Antar-RW</div>
+        ${
+          alreadyHired || bid.userHired
+            ? `<div style="font-size:11px;color:#34d399;font-weight:700;">Pemain ini sudah resmi membela ${state.userShortRw}!</div>`
+            : bid.lockedByRival
+            ? `<div style="font-size:11px;color:#f87171;font-weight:700;">Sudah dikunci oleh ${bid.rivalName} seharga ${formatRp(bid.rivalOffer)}!</div>`
+            : `<div style="font-size:11px;color:#fca5a5;">
+                 <strong>${bid.rivalName}</strong> menawar <strong>${formatRp(bid.rivalOffer)}</strong>!
+               </div>`
+        }
       </div>
 
-      <button class="btn"style="margin-bottom:6px;font-size:11px;"id="btnBidOutprice">
-         Salip Tawaran (${formatRp(outbidPrice)}) — Pasti Deal!
-      </button>
-      <button class="btn btn-amber"style="margin-bottom:6px;font-size:11px;"id="btnBidSweetTalk">
-         Lobi Nasi Padang + ${formatRp(sweetTalkPrice)} (Peluang 65%)
-      </button>
-      <button class="btn btn-sec"style="font-size:11px;"id="btnCloseLobby">Batal Lobi</button>
+      ${
+        alreadyHired || bid.userHired || bid.lockedByRival
+          ? `<button class="btn btn-sec" id="btnCloseBonLobby">Tutup</button>`
+          : `
+        <label style="font-size:10.5px;color:var(--muted);display:block;margin-bottom:3px;">
+          Ajukan Tawaran Kas RW (Minimal ${formatRp(minOffer)})
+        </label>
+        <input type="number" id="inpBidAmount" value="${minOffer}" step="15000" min="${minOffer}" style="margin-bottom:8px;" />
+        <div class="grid-2">
+          <button class="btn btn-sec" id="btnCloseBonLobby">Batal</button>
+          <button class="btn btn-amber" id="btnConfirmBonBid">Tawar & Rekrut</button>
+        </div>
+      `
+      }
     `);
 
-    const completeBonSigning = (finalWage) => {
-      if (bidInfo.userHired || state.players.some((p) =>p.id === target.id)) {
-        showToast(` ${target.name} sudah masuk skuad!`);
-        return;
-      }
-
-      SFX.upgrade();
-      const starters = getStartingEleven();
-      const weakestStarter = [...starters].sort((a, b) =>a.skill - b.skill)[0];
-      if (weakestStarter) weakestStarter.isStarter = false;
-
-      state.cash -= finalWage;
-      state.players.push({ ...target, wage: finalWage, age: 26, injured: false, isStarter: true });
-      state.bonBids[bonId] = {
-        ...bidInfo,
-        userHired: true
-      };
-      saveGame();
-      updateHeader();
-      closeModal();
-      renderBonMarket();
-      showToast(`Deal! ${target.name} sukses direbut dari ${bidInfo.rivalName} (-${formatRp(finalWage)})!`);
-    };
-
-    document.getElementById("btnBidOutprice").onclick = () => {
-      if (state.cash < outbidPrice) return alert("Kas RW nggak cukup buat nyalip tawaran RW sebelah!");
-      completeBonSigning(outbidPrice);
-    };
-
-    document.getElementById("btnBidSweetTalk").onclick = () => {
-      if (state.cash < sweetTalkPrice) return alert("Kas RW kurang buat bayar DP lobi ini!");
-      if (Math.random() < 0.65) {
-        completeBonSigning(sweetTalkPrice);
-      } else {
-        SFX.card(false);
-        bidInfo.rivalOffer += 20000;
-        saveGame();
-        showToast(` ${bidInfo.rivalName} langsung naikin tawaran jadi ${formatRp(bidInfo.rivalOffer)}!`);
-        openBonLobbyModal(bonId);
-      }
-    };
-
-    document.getElementById("btnCloseLobby").onclick = () => {
+    document.getElementById("btnCloseBonLobby").onclick = () => {
       SFX.click();
       closeModal();
     };
+
+    const btnConfirm = document.getElementById("btnConfirmBonBid");
+    if (btnConfirm) {
+      btnConfirm.onclick = () => {
+        const offer = Number(document.getElementById("inpBidAmount").value || 0);
+        if (offer < minOffer) {
+          return alert(`Tawaran minimal harus ${formatRp(minOffer)} untuk mengalahkan ${bid.rivalName}!`);
+        }
+        if (state.cash < offer) {
+          return alert("Kas RW tidak mencukupi untuk tawaran ini!");
+        }
+
+        state.cash = Math.max(0, state.cash - offer);
+        bid.userHired = true;
+        bid.rivalOffer = offer;
+        if (!Array.isArray(state.prepaidBonIds)) state.prepaidBonIds = [];
+        if (!state.prepaidBonIds.includes(b.id)) state.prepaidBonIds.push(b.id);
+
+        state.players.push({
+          id: b.id,
+          name: b.name,
+          role: b.role,
+          age: 26,
+          skill: b.skill,
+          stamina: b.stamina,
+          wage: offer,
+          tag: `${b.tag} (Bon ${formatRp(offer)})`,
+          injured: false,
+          isStarter: false
+        });
+
+        SFX.upgrade();
+        if (typeof updateHeader === "function") updateHeader();
+        saveGame();
+        closeModal();
+        renderBon();
+        showToast(`Berhasil memenangkan lobi ${b.name} (${formatRp(offer)})! Kas RW berkurang.`);
+      };
+    }
   }
 
-  function renderBonMarket() {
+  function renderBon() {
     const main = document.getElementById("mainContent");
     if (!state.bonBids) state.bonBids = generateBonMarketBids(state.userShortRw);
-    const hiredCount = state.players.filter((p) =>p.wage >0).length;
-
-    const listHtml = BON_MARKET.map((b) => {
-      const hiredPlayer = state.players.find((p) =>p.id === b.id);
-      const bidInfo = state.bonBids[b.id] || { rivalName: "RW 01", rivalOffer: b.wage + 15000, lockedByRival: false };
-      const displayName = hiredPlayer ? hiredPlayer.name : b.name;
-
-      let statusHtml = `<span class="bon-rival-alert">Diincar ${bidInfo.rivalName} (${formatRp(bidInfo.rivalOffer)})</span>`;
-      let btnLabel = "Lobi & Rebut";
-      let btnDisabled = false;
-      let btnClass = "btn btn-sm";
-
-      if (hiredPlayer) {
-        statusHtml = `<span style="color:#34d399;font-size:9.5px;font-weight:700;">Deal ${formatRp(hiredPlayer.wage)}</span>`;
-        btnLabel = "Terkontrak";
-        btnDisabled = true;
-        btnClass = "btn btn-sm btn-sec";
-      } else if (bidInfo.lockedByRival) {
-        statusHtml = `<span style="color:#94a3b8;font-size:9.5px;font-weight:700;">Direbut ${bidInfo.rivalName} bulan ini</span>`;
-        btnLabel = "Dibajak";
-        btnDisabled = true;
-        btnClass = "btn btn-sm btn-sec";
-      }
-
-      return `
-        <div class="bon-card-item">
-          <div class="player-info"style="min-width:0;flex:1;">
-            <h4 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ${displayName} <span class="badge">${b.role}</span>
-            </h4>
-            <p style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ${b.tag} • Skill <strong>${b.skill}</strong> • Stm <strong>${b.stamina}%</strong>
-            </p>
-            <div>${statusHtml}</div>
-          </div>
-          <div style="flex-shrink:0;">
-            <button class="${btnClass}"data-hire="${b.id}" ${btnDisabled ? "disabled" : ""}>
-              ${btnLabel}
-            </button>
-          </div>
-        </div>
-      `;
-    }).join("");
 
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>Bursa & Lobi Pemain Bon</span>
-          <span class="badge">${hiredCount} Deal • Siap RW Cup</span>
+          <span>Bursa Pemain Bon (Lobi Antar-RW)</span>
+          <span class="badge">Kas: ${formatRp(state.cash)}</span>
         </div>
-        <p style="font-size:10.5px;color:var(--muted);margin-bottom:6px;line-height:1.3;">
-          Lobi dan rebutan pemain bintang tarkam sebelum dibajak RW lain! Kontrak aktif saat Turnamen RW Cup.
+        <p style="font-size:10px;color:var(--muted);margin-bottom:6px;">
+          RW tetangga juga mengincar pemain bon! Masuk ke lobi dan ajukan tawaran lebih tinggi untuk merekrutnya.
         </p>
         <div class="bon-list-compact">
-          ${listHtml}
+          ${BON_MARKET.map((b) => {
+            const hired = state.players.some((p) => p.id === b.id);
+            const bid = state.bonBids[b.id] || { rivalName: "RW 01", rivalOffer: b.wage, lockedByRival: false };
+            const canAffordBase = state.cash >= Math.max(b.wage, bid.rivalOffer + 15000);
+            return `
+              <div class="bon-card-item">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    ${b.name} <span class="badge">${b.role} • Skill ${b.skill}</span>
+                  </div>
+                  <div style="font-size:9.5px;color:var(--muted);margin-top:1px;">
+                    Dasar ${formatRp(b.wage)} • ${b.tag}
+                  </div>
+                  ${
+                    hired
+                      ? `<span class="badge" style="background:#064e3b;color:#6ee7b7;margin-left:0;margin-top:3px;">SUDAH DI SKUAD</span>`
+                      : bid.lockedByRival
+                      ? `<span class="bon-rival-alert">Diambil ${bid.rivalName} (${formatRp(bid.rivalOffer)})</span>`
+                      : `<span class="bon-rival-alert">Diincar ${bid.rivalName}: ${formatRp(bid.rivalOffer)}</span>`
+                  }
+                </div>
+                <button class="btn btn-sm ${hired ? "btn-sec" : canAffordBase ? "btn-amber" : "btn-sec"}" data-open-bon-lobby="${b.id}" ${hired || bid.lockedByRival ? "disabled" : ""}>
+                  ${hired ? "Direkrut" : bid.lockedByRival ? "Ditutup" : "Masuk Lobi"}
+                </button>
+              </div>
+            `;
+          }).join("")}
         </div>
       </div>
     `;
 
-    document.querySelectorAll("[data-hire]").forEach((btn) => {
+    document.querySelectorAll("[data-open-bon-lobby]").forEach((btn) => {
       btn.onclick = () => {
         SFX.click();
-        const id = Number(btn.getAttribute("data-hire"));
-        openBonLobbyModal(id);
+        openBonLobbyModal(Number(btn.getAttribute("data-open-bon-lobby")));
       };
     });
   }
 
-  function renderBracketMatchCard(slot, placeholderHome, placeholderAway, extraClass) {
-    const hName = slot.home ? slot.home.shortName : placeholderHome;
-    const aName = slot.away ? slot.away.shortName : placeholderAway;
-    const hIsUser = slot.home && slot.home.isUser;
-    const aIsUser = slot.away && slot.away.isUser;
-    const hWon = slot.played && slot.winner && slot.winner.id === (slot.home && slot.home.id);
-    const aWon = slot.played && slot.winner && slot.winner.id === (slot.away && slot.away.id);
+  function renderBracketMatchCard(slot, extraClass = "") {
+    if (!slot) return "";
+    const hName = slot.home ? slot.home.shortName : "TBD";
+    const aName = slot.away ? slot.away.shortName : "TBD";
+    const hIsUser = Boolean(slot.home && slot.home.isUser);
+    const aIsUser = Boolean(slot.away && slot.away.isUser);
     const hasUser = hIsUser || aIsUser;
+    const hWin = Boolean(slot.played && slot.winner && slot.home && slot.winner.shortName === slot.home.shortName);
+    const aWin = Boolean(slot.played && slot.winner && slot.away && slot.winner.shortName === slot.away.shortName);
+    const hScore = slot.played ? slot.homeScore : "-";
+    const aScore = slot.played ? slot.awayScore : "-";
 
     return `
-      <div class="bracket-match-card ${hasUser ? "user-match" : ""} ${extraClass || ""}">
+      <div class="bracket-match-card ${extraClass} ${hasUser ? "user-match" : ""}">
         <div class="b-tag">
           <span>${slot.label}</span>
-          <span>${slot.played ? (slot.penNote || "FT") : "VS"}</span>
+          <span>${slot.penNote || (slot.played ? "FT" : "")}</span>
         </div>
-        <div class="b-team-row ${hWon ? "winner" : ""} ${hIsUser ? "is-user" : ""}">
+        <div class="b-team-row ${hWin ? "winner" : ""} ${hIsUser ? "is-user" : ""}">
           <span>${hName}</span>
-          <span class="b-score">${slot.played ? slot.homeScore : "-"}</span>
+          <span class="b-score">${hScore}</span>
         </div>
-        <div class="b-team-row ${aWon ? "winner" : ""} ${aIsUser ? "is-user" : ""}">
+        <div class="b-team-row ${aWin ? "winner" : ""} ${aIsUser ? "is-user" : ""}">
           <span>${aName}</span>
-          <span class="b-score">${slot.played ? slot.awayScore : "-"}</span>
+          <span class="b-score">${aScore}</span>
         </div>
+      </div>
+    `;
+  }
+
+  function renderStatLeaderboardBox(titleText, listData, unitLabel) {
+    const sorted = [...(listData || [])].sort((a, b) => b.count - a.count).slice(0, 3);
+    if (!sorted.length) {
+      return `
+        <div class="leader-box">
+          <div class="leader-title">${titleText}</div>
+          <div style="font-size:10px;color:var(--muted);padding:6px 0;text-align:center;">
+            Belum ada catatan di RW Cup ${state.year}.
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="leader-box">
+        <div class="leader-title">${titleText}</div>
+        ${sorted
+          .map((item, idx) => {
+            const isUserRow = item.team === state.userShortRw;
+            return `
+              <div class="stat-leader-row">
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${isUserRow ? "#fde047" : "#e2e8f0"};font-weight:${isUserRow ? "800" : "600"};">
+                  #${idx + 1} ${item.name} <span style="color:var(--muted);font-weight:500;">(${item.team})</span>
+                </span>
+                <span style="font-weight:800;color:#34d399;white-space:nowrap;">${item.count} ${unitLabel}</span>
+              </div>
+            `;
+          })
+          .join("")}
       </div>
     `;
   }
@@ -4027,123 +4575,61 @@
   function renderTable() {
     const main = document.getElementById("mainContent");
     const b = state.bracket;
-
-    const topScorers = [...(state.topScorers || [])].sort((a, b) =>b.count - a.count).slice(0, 3);
-    const topAssists = [...(state.topAssists || [])].sort((a, b) =>b.count - a.count).slice(0, 3);
-
-    const scorerListHtml = topScorers.length
-      ? topScorers
-          .map(
-            (s, idx) => `
-          <div class="stat-leader-row">
-            <span><strong>${idx + 1}.</strong> ${s.name} <span class="badge">${s.team}</span></span>
-            <strong style="color:#34d399;">${s.count}</strong>
-          </div>
-        `
-          )
-          .join("")
-      : `<div style="font-size:10px;color:var(--muted);padding:4px 0;">Belum ada gol tercipta.</div>`;
-
-    const assistListHtml = topAssists.length
-      ? topAssists
-          .map(
-            (a, idx) => `
-          <div class="stat-leader-row">
-            <span><strong>${idx + 1}.</strong> ${a.name} <span class="badge">${a.team}</span></span>
-            <strong style="color:#38bdf8;">${a.count}</strong>
-          </div>
-        `
-          )
-          .join("")
-      : `<div style="font-size:10px;color:var(--muted);padding:4px 0;">Belum ada assist tercatat.</div>`;
-
-    const allTeamsOvr = [
-      { shortName: state.userShortRw, name: state.userTeamName, ovr: getBaseSquadOverall(), isUser: true },
-      ...RIVALS.map((r) =>({ shortName: r.shortName, name: r.name, ovr: getRivalRating(r.id), isUser: false }))
-    ].sort((a, b) =>b.ovr - a.ovr);
-
-    const ovrListHtml = allTeamsOvr
-      .map(
-        (t, idx) => `
-        <div class="stat-leader-row"style="${t.isUser ? "background:rgba(16,185,129,0.14);border-radius:4px;padding:3px 5px;" : ""}">
-          <span style="color:${t.isUser ? "#fde047" : "#e2e8f0"};font-weight:${t.isUser ? "800" : "600"};">
-            <strong>${idx + 1}.</strong> ${t.name}
-          </span>
-          <strong style="color:#34d399;">OVR ${t.ovr.toFixed(1)}</strong>
-        </div>
-      `
-      )
-      .join("");
-
-    const champText = b.champion ? `Juara: ${b.champion.shortName}` : "9 Tim Gugur";
+    const champLabel = b.champion ? b.champion.shortName : "Belum Ada";
 
     main.innerHTML = `
-      <div class="card card-grow"style="overflow-y:auto;gap:8px;">
-        <div>
-          <div class="card-title">
-            <span>Bagan & Kekuatan Tim RW</span>
-            <span class="badge">${getStageShortLabel(state.stage)}</span>
-          </div>
+      <div class="card card-grow" style="overflow-y:auto;gap:8px;">
+        <div class="card-title" style="margin-bottom:0;">
+          <span>Bagan Gugur 9 Tim • RW Cup ${state.year}</span>
+          <span class="badge">${isAugustTournamentActive() ? getStageShortLabel(state.stage) : MONTHS_ID[state.monthIdx]}</span>
+        </div>
 
-          <div class="bracket-wrap">
-            <div style="max-width:210px;width:100%;margin:0 auto;">
-              ${renderBracketMatchCard(b.playoff, state.userShortRw, "RW 09", "playoff-card")}
+        <div class="bracket-wrap">
+          <div class="bracket-grid">
+            <div class="bracket-col">
+              ${renderBracketMatchCard(b.qf[0])}
+              ${renderBracketMatchCard(b.qf[1])}
+              ${renderBracketMatchCard(b.sf[0])}
             </div>
 
-            <div class="bracket-grid">
-              <div class="bracket-col">
-                ${renderBracketMatchCard(b.qf[0], "RW 01", "Pemenang PO", "")}
-                ${renderBracketMatchCard(b.sf[0], "Pemenang QF1", "Pemenang QF2", "")}
-                ${renderBracketMatchCard(b.qf[1], "RW 05", "RW 06", "")}
+            <div class="bracket-center-hub">
+              ${renderBracketMatchCard(b.playoff, "playoff-card")}
+              <div class="trophy-showcase">
+                ${renderRwCupTrophySvg()}
+                <div class="trophy-title">PIALA RW CUP</div>
+                <div class="trophy-champ">Juara: ${champLabel}</div>
               </div>
+              ${renderBracketMatchCard(b.final)}
+            </div>
 
-              <div class="bracket-center-hub">
-                <div class="trophy-showcase">
-                  ${renderRwCupTrophySvg()}
-                  <div class="trophy-title">PIALA RW CUP</div>
-                  <div class="trophy-champ">${champText}</div>
-                </div>
-                <div style="width:100%;">
-                  ${renderBracketMatchCard(b.final, "Finalis Kiri", "Finalis Kanan", "playoff-card")}
-                </div>
-              </div>
-
-              <div class="bracket-col">
-                ${renderBracketMatchCard(b.qf[2], "RW 07", "RW 08", "")}
-                ${renderBracketMatchCard(b.sf[1], "Pemenang QF3", "Pemenang QF4", "")}
-                ${renderBracketMatchCard(b.qf[3], "RW 02", "RW 03", "")}
-              </div>
+            <div class="bracket-col">
+              ${renderBracketMatchCard(b.qf[2])}
+              ${renderBracketMatchCard(b.qf[3])}
+              ${renderBracketMatchCard(b.sf[1])}
             </div>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <div class="leader-box">
-            <div class="leader-title">Nilai Overall 9 Tim RW (Update Bulanan)</div>
-            ${ovrListHtml}
-          </div>
-          <div class="leader-box">
-            <div class="leader-title">Top Skorer (Turnamen RW Cup)</div>
-            ${scorerListHtml}
-          </div>
-          <div class="leader-box">
-            <div class="leader-title">Top Assist (Turnamen RW Cup)</div>
-            ${assistListHtml}
-          </div>
+          ${renderStatLeaderboardBox("Top Skor RW Cup", state.topScorers, "Gol")}
+          ${renderStatLeaderboardBox("Top Assist RW Cup", state.topAssists, "Ast")}
         </div>
       </div>
     `;
   }
 
+  function syncBottomNavActive() {
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === currentTab);
+    });
+  }
+
   function render() {
-    injectAudioStylesAndControls();
-    updateHeader();
-    updateAudioQuickButton();
     if (currentScene === "TITLE") {
       renderTitleScreen();
       return;
     }
-    if (currentScene === "SETUP" || !state) {
+    if (currentScene === "SETUP") {
       renderSetup();
       return;
     }
@@ -4151,14 +4637,11 @@
       renderLiveMatch();
       return;
     }
-
-    document.querySelectorAll(".nav-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-tab") === currentTab);
-    });
-
+    updateHeader();
+    syncBottomNavActive();
     if (currentTab === "home") renderHome();
     else if (currentTab === "squad") renderSquad();
-    else if (currentTab === "bon") renderBonMarket();
+    else if (currentTab === "bon") renderBon();
     else if (currentTab === "table") renderTable();
   }
 
@@ -4167,18 +4650,21 @@
       if (liveMatch) return;
       SFX.click();
       currentTab = btn.getAttribute("data-tab");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
       render();
     };
   });
 
-  const btnHeaderSettings = document.getElementById("btnHeaderSettings");
-  if (btnHeaderSettings) {
-    btnHeaderSettings.onclick = () => {
+  const btnHdrSet = document.getElementById("btnHeaderSettings");
+  if (btnHdrSet) {
+    btnHdrSet.onclick = () => {
       SFX.click();
-      openInGameSettingsModal();
+      openInGameSettingsModal(false);
     };
   }
 
+  injectAudioStylesAndControls();
   state = loadGame();
   currentScene = "TITLE";
   render();
