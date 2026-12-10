@@ -1679,6 +1679,8 @@
       }
     }
 
+    applyWeeklyIssueAndFeedEffects();
+
     const nextOpp = RIVALS[Math.floor(Math.random() * RIVALS.length)];
     state.friendlyOppId = nextOpp.id;
 
@@ -4808,10 +4810,51 @@
     }
   ];
 
+  function getWeekSeedIndex() {
+    if (!state) return 0;
+    const totalWeeks = ((state.year || 2027) * 48) + ((state.monthIdx || 0) * 4) + ((state.weekInMonth || 1) - 1);
+    return Math.abs(totalWeeks);
+  }
+
   function getActiveRwIssue() {
     if (!state) return RW_ALL_ISSUES[0];
-    const idx = ((state.monthIdx || 0) + (state.weekInMonth || 1)) % RW_ALL_ISSUES.length;
+    const idx = getWeekSeedIndex() % RW_ALL_ISSUES.length;
     return RW_ALL_ISSUES[idx];
+  }
+
+  function applyWeeklyIssueAndFeedEffects() {
+    if (!state) return;
+    const issue = getActiveRwIssue();
+    const seed = getWeekSeedIndex();
+    const leadPost = KARANG_TARUNA_FEED[seed % KARANG_TARUNA_FEED.length];
+
+    // Efek langsung dari Issue RW pekan ini
+    if (issue.id === "iss_rw01" || issue.id === "iss_rw06") {
+      state.players.forEach((p) => {
+        if (p.wage === 0) p.skill = Number(Math.min(85.0, (p.skill || 66) + 0.04).toFixed(2));
+      });
+    } else if (issue.id === "iss_rw02" || issue.id === "iss_rw03") {
+      state.players.forEach((p) => {
+        p.stamina = Math.min(100, p.stamina + 3);
+      });
+    } else if (issue.id === "iss_rw05" || issue.id === "iss_rw07") {
+      state.morale = Math.min(100, state.morale + 3);
+    } else if (issue.id === "iss_rw08" || issue.id === "iss_rw09") {
+      state.cash += 15000;
+    }
+
+    // Efek tambahan dari kabar Karang Taruna / Feed pekan ini
+    if (leadPost) {
+      if (leadPost.id === "kt_2" || leadPost.id === "kt_8") {
+        state.cash += 20000;
+      } else if (leadPost.id === "kt_1" || leadPost.id === "kt_5") {
+        state.players.forEach((p) => {
+          if (p.wage === 0) p.skill = Number(Math.min(85.0, (p.skill || 66) + 0.03).toFixed(2));
+        });
+      } else {
+        state.morale = Math.min(100, state.morale + 2);
+      }
+    }
   }
 
   function openAllRwIssuesModal() {
@@ -4900,7 +4943,15 @@
       comments: 11
     };
 
-    const allPosts = [userPost, ...KARANG_TARUNA_FEED];
+    const rotOffset = getWeekSeedIndex() % KARANG_TARUNA_FEED.length;
+    const rotatedFeed = [
+      ...KARANG_TARUNA_FEED.slice(rotOffset),
+      ...KARANG_TARUNA_FEED.slice(0, rotOffset)
+    ].map((item, idx) => ({
+      ...item,
+      time: idx === 0 ? `${getCalendarShortLabel()} • Terbaru` : `${(idx + 1) * 2} jam lalu • ${getCalendarShortLabel()}`
+    }));
+    const allPosts = [userPost, ...rotatedFeed];
     const rwFilters = ["ALL", userRwLabel, ...RIVALS.map((r) => r.shortName)];
     const uniqueFilters = [...new Set(rwFilters)];
     const filteredPosts =
@@ -4911,10 +4962,13 @@
     main.innerHTML = `
       <div class="card card-grow">
         <div class="card-title">
-          <span>Feed Karang Taruna Semua RW</span>
+          <span>Feed Karang Taruna (${getCalendarShortLabel()})</span>
           <span class="badge">${filteredPosts.length} Kiriman</span>
         </div>
 
+        <div style="font-size:10px;color:#6ee7b7;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);border-radius:7px;padding:5px 7px;margin-bottom:6px;">
+          <strong>Efek Pekan Ini (${getActiveRwIssue().rw}):</strong> ${getActiveRwIssue().impact}
+        </div>
         <div class="feed-filter-bar" id="feedFilterBar">
           ${uniqueFilters
             .map(
