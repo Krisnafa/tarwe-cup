@@ -14,6 +14,15 @@
     "\"Strategi kelas Eropa rasa gorengan poskamling terbukti ampuh! Spanduk ucapan selamat langsung dipasang di gapura desa!\""
   ];
 
+  function escapeAttr(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   const SPEED_OPTIONS = [
     { ms: 3000, label: "3 detik (Santai)" },
     { ms: 2000, label: "2 detik (Normal)" },
@@ -1023,6 +1032,7 @@
       }
       if (!Array.isArray(parsed.topScorers)) parsed.topScorers = [];
       if (!Array.isArray(parsed.topAssists)) parsed.topAssists = [];
+      if (!Array.isArray(parsed.dynamicFeedPosts)) parsed.dynamicFeedPosts = [];
       if (parsed.players && !parsed.players.some((p) => typeof p.isStarter === "boolean")) {
         parsed.players.forEach((p, i) => {
           p.isStarter = i < 11;
@@ -1187,6 +1197,7 @@
       rivalRatings: initRivalRatings(),
       weeklyTrainedCount: 0,
       bonBids: generateBonMarketBids(userShortRw),
+      dynamicFeedPosts: [],
       friendlyOppId: RIVALS[1].id,
       showChampCelebration: false,
       lastChampQuote: "",
@@ -1648,6 +1659,8 @@
     let isAugustStart = false;
     let monthlyOvrList = [];
 
+    state.dynamicFeedPosts = [];
+    likedPostIds = {};
     state.weekInMonth += 1;
     if (state.weekInMonth > 4) {
       state.weekInMonth = 1;
@@ -2607,6 +2620,12 @@
           p.stamina = Math.max(20, p.stamina - 6);
         });
         state.morale = Math.min(100, state.morale + 3);
+        pushDynamicFeedPost({
+          tag: "Latihan Skuad",
+          text: `Sesi latihan ${state.userTeamName} tuntas! Skill lokal naik +${microGain.toFixed(2)} poin (OVR ${getBaseSquadOverall().toFixed(1)}) dan moral +3%.`,
+          likes: 21,
+          comments: 5
+        });
         saveGame();
         render();
         showToast(`Latihan sukses! Overall tim naik +${microGain.toFixed(2)} poin (OVR ${getBaseSquadOverall().toFixed(1)})`);
@@ -2621,6 +2640,12 @@
         state.cash += gain;
         state.morale = Math.min(100, state.morale + 5);
         markWeeklyActivityUsed("fundraise");
+        pushDynamicFeedPost({
+          tag: "Cari Dana RW",
+          text: `Bazar & jimpitan warga ${state.userShortRw} berjalan lancar! Kas RW bertambah +${formatRp(gain)} dan moral tim naik +5%.`,
+          likes: 27,
+          comments: 6
+        });
         saveGame();
         render();
         showToast(`Bazar & Jimpitan Warga sukses! Kas +${formatRp(gain)} & Moral +5%`);
@@ -2669,6 +2694,12 @@
         state.cash -= 40000;
         markWeeklyActivityUsed("drink");
         state.players.forEach((p) => (p.stamina = Math.min(100, p.stamina + 15)));
+        pushDynamicFeedPost({
+          tag: "Logistik Air",
+          text: `Stok air mineral dus mendarat di markas ${state.userShortRw}! Stamina seluruh pemain pulih +15% siap digeber.`,
+          likes: 19,
+          comments: 3
+        });
         saveGame();
         render();
         showToast("Stamina seluruh skuad bertambah +15!");
@@ -2683,6 +2714,12 @@
         state.cash -= 50000;
         markWeeklyActivityUsed("kopi");
         state.morale = Math.min(100, state.morale + 12);
+        pushDynamicFeedPost({
+          tag: "Kopi & Gorengan",
+          text: `Nongkrong kopi & gorengan bareng warga bikin suasana ${state.userShortRw} makin guyub! Moral skuad naik +12%.`,
+          likes: 33,
+          comments: 9
+        });
         saveGame();
         render();
         showToast("Moral & kekompakan warga naik +12%!");
@@ -2699,6 +2736,12 @@
         state.cash -= 75000;
         markWeeklyActivityUsed("massage");
         state.players.forEach((p) => (p.injured = false));
+        pushDynamicFeedPost({
+          tag: "Tukang Urut",
+          text: `Tukang urut langganan ${state.userShortRw} sudah turun tangan! Pemain yang keseleo kini pulih dan siap merumput lagi.`,
+          likes: 24,
+          comments: 4
+        });
         saveGame();
         render();
         showToast("Pemain keseleo sudah pulih & siap tanding!");
@@ -2710,6 +2753,12 @@
       SFX.click();
       playActivityLoading("event", () => {
         markWeeklyActivityUsed("event");
+        pushDynamicFeedPost({
+          tag: "Event Kampung",
+          text: `Ada kejutan event kampung seru di sekitar ${state.userShortRw} pekan ini! Warga ikut meramaikan dinamika tim.`,
+          likes: 29,
+          comments: 7
+        });
         saveGame();
         triggerRandomEvent();
       });
@@ -4006,6 +4055,18 @@
       }
       state.cash += prize;
       state.friendlyPlayedWeekKey = `${state.year}-${state.monthIdx}-${state.weekInMonth}`;
+      const matchVerdict =
+        m.userScore > m.oppScore
+          ? `MENANG ${m.userScore}-${m.oppScore}`
+          : m.userScore === m.oppScore
+          ? `IMBANG ${m.userScore}-${m.oppScore}`
+          : `KALAH ${m.userScore}-${m.oppScore}`;
+      pushDynamicFeedPost({
+        tag: "Laga Uji Coba",
+        text: `Hasil laga persahabatan ${state.userTeamName} vs ${m.opp.name}: ${matchVerdict}! Saweran kas masuk +${formatRp(prize)}.`,
+        likes: 36,
+        comments: 11
+      });
       saveGame();
       return;
     }
@@ -4196,6 +4257,27 @@
           p.injured ? "Sedang mengalami keseleo dan perlu dipulihkan tukang urut." : "Siap bermain penuh demi nama baik RW."
         }`;
 
+    const editNameHtml = !isBon
+      ? `
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 9px;margin-bottom:10px;">
+          <label for="inpLocalPlayerName" style="font-size:10px;color:var(--muted);display:block;margin-bottom:4px;font-weight:700;">
+            Edit Nama Pemain Lokal
+          </label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input
+              type="text"
+              id="inpLocalPlayerName"
+              maxlength="28"
+              value="${escapeAttr(p.name)}"
+              placeholder="Masukkan nama baru pemain lokal"
+              style="flex:1;min-width:0;padding:6px 8px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:12px;"
+            />
+            <button type="button" class="btn btn-sm" id="btnSaveLocalPlayerName" style="white-space:nowrap;">Simpan Nama</button>
+          </div>
+        </div>
+      `
+      : "";
+
     let actionBtnHtml = "";
     if (isBon && isStarter) {
       actionBtnHtml = `
@@ -4250,10 +4332,54 @@
         </p>
       </div>
 
+      ${editNameHtml}
+
       <div style="display:flex;flex-direction:column;gap:6px;">
         ${actionBtnHtml}
       </div>
     `);
+
+    const btnSaveName = document.getElementById("btnSaveLocalPlayerName");
+    const inpName = document.getElementById("inpLocalPlayerName");
+    if (btnSaveName && inpName && !isBon) {
+      const applyRename = () => {
+        const nextName = inpName.value.trim().replace(/\s+/g, " ");
+        if (!nextName) {
+          alert("Nama pemain lokal tidak boleh kosong!");
+          inpName.focus();
+          return;
+        }
+        if (nextName === p.name) {
+          closeModal();
+          return;
+        }
+        const oldName = p.name;
+        p.name = nextName;
+        if (Array.isArray(state.topScorers)) {
+          state.topScorers.forEach((row) => {
+            if (row.name === oldName && row.team === state.userShortRw) row.name = nextName;
+          });
+        }
+        if (Array.isArray(state.topAssists)) {
+          state.topAssists.forEach((row) => {
+            if (row.name === oldName && row.team === state.userShortRw) row.name = nextName;
+          });
+        }
+        SFX.click();
+        saveGame();
+        closeModal();
+        renderSquad();
+        showToast(`Nama pemain diubah menjadi ${nextName}`);
+      };
+
+      btnSaveName.onclick = applyRename;
+      inpName.onkeydown = (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          applyRename();
+        }
+      };
+    }
 
     document.getElementById("btnClosePlayerModal").onclick = () => {
       SFX.click();
@@ -4317,7 +4443,6 @@
       };
     }
   }
-
   function renderSquad() {
     const main = document.getElementById("mainContent");
     const starters = getStartingEleven();
@@ -4927,6 +5052,28 @@
     `;
   }
 
+  function pushDynamicFeedPost({ tag, text, timeLabel, likes = 18, comments = 4 }) {
+    if (!state) return;
+    if (!Array.isArray(state.dynamicFeedPosts)) state.dynamicFeedPosts = [];
+    const userRwLabel = state.userShortRw || "RW 04";
+    const post = {
+      id: `dyn_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      rw: userRwLabel,
+      account: `Karang Taruna ${userRwLabel}`,
+      handle: `@kt.${userRwLabel.toLowerCase().replace(/\s+/g, "")}`,
+      color: (state.userKit && state.userKit.primary) || "#10b981",
+      time: timeLabel || `${getCalendarShortLabel()} • Baru saja`,
+      tag: tag || "Update Skuad",
+      text,
+      likes,
+      comments
+    };
+    state.dynamicFeedPosts.unshift(post);
+    if (state.dynamicFeedPosts.length > 40) {
+      state.dynamicFeedPosts = state.dynamicFeedPosts.slice(0, 40);
+    }
+  }
+
   function renderFeed() {
     const main = document.getElementById("mainContent");
     const userRwLabel = state.userShortRw || "RW 04";
@@ -4951,7 +5098,8 @@
       ...item,
       time: idx === 0 ? `${getCalendarShortLabel()} • Terbaru` : `${(idx + 1) * 2} jam lalu • ${getCalendarShortLabel()}`
     }));
-    const allPosts = [userPost, ...rotatedFeed];
+    const dynPosts = Array.isArray(state.dynamicFeedPosts) ? state.dynamicFeedPosts : [];
+    const allPosts = [userPost, ...dynPosts, ...rotatedFeed];
     const rwFilters = ["ALL", userRwLabel, ...RIVALS.map((r) => r.shortName)];
     const uniqueFilters = [...new Set(rwFilters)];
     const filteredPosts =
