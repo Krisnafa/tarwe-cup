@@ -326,6 +326,110 @@
         { text: "Bantu Ngumpetin Motor Sambil Pemanasan (Moral +8%, Stamina -4)", cash: 0, morale: 8, staminaDelta: -4 },
         { text: "Patungan Beli Knalpot Standar Bekas (-Rp 85.000, Moral +5%)", cash: -85000, morale: 5 }
       ]
+    },
+    {
+      title: "Bola Nyangkut di Pohon Mangga",
+      desc: "Tendangan keras saat latihan nyangkut di dahan paling atas pohon mangga milik Bu RT, persis di samping mangga matang!",
+      options: [
+        { text: "Panjat Pelan & Izin Bu RT (Moral +6%, Stamina -3)", cash: 0, morale: 6, staminaDelta: -3 },
+        { text: "Lempar Sandal Sekampung Sampai Turun (Skill +0.05, Stamina -5)", cash: 0, morale: 3, skillDelta: 0.05, staminaDelta: -5 }
+      ]
+    },
+    {
+      title: "Ronda Malam & Ketupat Sayur Poskamling",
+      desc: "Giliran jaga malam di poskamling dibarengi diskusi taktik tarkam sambil makan ketupat sayur hangat.",
+      options: [
+        { text: "Bedah Taktik Bareng Warga (-Rp 45.000, Moral +8%, Skill +0.04)", cash: -45000, morale: 8, skillDelta: 0.04 },
+        { text: "Begadang Main Domino Sampai Subuh (Moral +5%, Stamina -6)", cash: 0, morale: 5, staminaDelta: -6 }
+      ]
+    },
+    {
+      title: "Sponsor Warung Bakmi & Es Jeruk",
+      desc: "Pemilik warung bakmi di simpang jalan mau pasang spanduk kecil di pinggir lapangan kalau tim rutin promo.",
+      options: [
+        { text: "Pasang Spanduk & Traktir Warga (+Rp 120.000, Moral +4%)", cash: 120000, morale: 4 },
+        { text: "Minta Diskon Mie Ayam Skuad (Stamina +10, Moral +5%)", cash: 0, morale: 5, staminaDelta: 10 }
+      ]
+    },
+    {
+      title: "Lampu Penerang Lapangan Kedip-Kedip",
+      desc: "Kabel lampu sorot darurat di pinggir lapangan sempat korslet ringan pas sesi latihan sore.",
+      options: [
+        { text: "Panggil Tukang Listrik Kampung (-Rp 65.000, Moral +6%)", cash: -65000, morale: 6 },
+        { text: "Latihan Refleks Dalam Cahaya Remang (Skill +0.07, Stamina -5)", cash: 0, morale: 2, skillDelta: 0.07, staminaDelta: -5 }
+      ]
+    },
+    {
+      title: "Tamu Dadakan Mantan Pemain Tarkam",
+      desc: "Bang Udin, legenda tarkam kecamatan yang sekarang jualan tahu gejrot, mampir kasih tips eksekusi bola mati.",
+      options: [
+        { text: "Beli Tahu Gejrot Sepiring Tiap Anak (-Rp 55.000, Skill +0.07, Moral +5%)", cash: -55000, morale: 5, skillDelta: 0.07 },
+        { text: "Dengerin Wejangan Gratis Aja (Moral +6%, Skill +0.03)", cash: 0, morale: 6, skillDelta: 0.03 }
+      ]
+    },
+    {
+      title: "Lomba Bakar Jagung & Sate Usus",
+      desc: "Pemuda gang ngadain bakar-bakar jagung dan sate usus di halaman balai warga menjelang akhir pekan.",
+      options: [
+        { text: "Patungan Kas Buat Pesta Kecil (-Rp 70.000, Moral +12%, Stamina +6)", cash: -70000, morale: 12, staminaDelta: 6 },
+        { text: "Fokus Jaga Pola Makan Skuad (Stamina +5, Moral -3%)", cash: 0, morale: -3, staminaDelta: 5 }
+      ]
+    },
+    {
+      title: "Banjir Cileuncang di Gang Masuk",
+      desc: "Genangan air setinggi mata kaki muncul di gang masuk gara-gara saluran tersumbat daun bambu.",
+      options: [
+        { text: "Bersihkan Got Bareng Karang Taruna (Moral +9%, Stamina -5)", cash: 0, morale: 9, staminaDelta: -5 },
+        { text: "Lewat Jalur Memutar Lewat Kebun (Stamina -4, Moral +2%)", cash: 0, morale: 2, staminaDelta: -4 }
+      ]
+    },
+    {
+      title: "Kuis Tebak Skor Warga di Warung",
+      desc: "Warga bikin tebak-tebakan skor laga RW berikutnya dengan taruhan recehan buat kas tim.",
+      options: [
+        { text: "Ikut Ramein & Masukkan Kas (+Rp 110.000, Moral +4%)", cash: 110000, morale: 4 },
+        { text: "Bikin Janji Main Ngotot Biar Menang (Moral +9%)", cash: 0, morale: 9 }
+      ]
+    },
+    {
+      title: "Rompi Latihan Sobek Kena Pagar Kawat",
+      desc: "Beberapa rompi latihan warna-warni robek pas pemain nyelonong lewat pagar kawat samping lapangan.",
+      options: [
+        { text: "Jahit Ulang & Beli Tambahan (-Rp 60.000, Moral +5%)", cash: -60000, morale: 5 },
+        { text: "Pakai Kaos Polos Sisa Agustusan (Moral +4%, Stamina -2)", cash: 0, morale: 4, staminaDelta: -2 }
+      ]
+    },
+    {
+      title: "Sesi Foto Bareng Suporter Cilik",
+      desc: "Bocah-bocah SD minta foto bareng pemain sambil bawa kertas gambar jagoan tarkam mereka.",
+      options: [
+        { text: "Layani Foto & Kasih Semangat (Moral +11%)", cash: 0, morale: 11 },
+        { text: "Ajak Tos Massal Sebelum Latihan (Moral +8%, Stamina +4)", cash: 0, morale: 8, staminaDelta: 4 }
+      ]
+    },
+    {
+      title: "Jualan Es Dawet Keliling Lewat",
+      desc: "Abang es dawet ayu lewat pas pemain lagi istirahat minum setelah drill lari bolak-balik.",
+      options: [
+        { text: "Traktir Semangkuk Seorang (-Rp 65.000, Stamina +10, Moral +5%)", cash: -65000, morale: 5, staminaDelta: 10 },
+        { text: "Cukup Air Putih Galon Aja (Moral +1%, Stamina +3)", cash: 0, morale: 1, staminaDelta: 3 }
+      ]
+    },
+    {
+      title: "Perselisihan Kecil Soal Giliran Pakai Lapangan",
+      desc: "Tim voli RT sebelah juga mau pakai lapangan buat pemanasan sore di jam yang berdekatan.",
+      options: [
+        { text: "Bagi Jam Pakai Secara Adil (Moral +9%)", cash: 0, morale: 9 },
+        { text: "Ajak Adu Penalti 3 Tendangan Buat Penentu (Skill +0.06, Moral +5%, Stamina -4)", cash: 0, morale: 5, skillDelta: 0.06, staminaDelta: -4 }
+      ]
+    },
+    {
+      title: "Sumbangan Donatur Perantauan",
+      desc: "Warga asli RW yang merantau di kota besar ngirim transferan dadakan buat penyemangat tim kampung.",
+      options: [
+        { text: "Masukkan Kas & Kabarkan ke Warga (+Rp 180.000, Moral +7%)", cash: 180000, morale: 7 },
+        { text: "Pakai Sebagian Buat Perlengkapan Latihan (-Rp 50.000, Skill +0.06, Moral +6%)", cash: -50000, morale: 6, skillDelta: 0.06 }
+      ]
     }
   ];
 
@@ -337,6 +441,7 @@
   let matchTimer = null;
   let kickoffResumeTimer = null;
   let animFrameId = null;
+  let endPitchAnimId = null;
   let toastTimeout = null;
   let loadingTimeout = null;
   let selectedSubOutId = null;
@@ -1203,6 +1308,7 @@
       lastChampQuote: "",
       stage: "PRESEASON",
       eliminated: false,
+      eliminatedStage: "",
       tactic: "POSSESSION",
       textSpeedMs: 2000,
       players: JSON.parse(JSON.stringify(INITIAL_PLAYERS)),
@@ -1334,6 +1440,7 @@
         state.stage = "QF";
       } else {
         state.eliminated = true;
+        state.eliminatedStage = state.stage;
         b.qf.forEach((m) => {
           const res = simulateAiKnockoutMatch(m);
           if (res) logsOut.push(`${res.label}: ${res.home.shortName} ${res.homeScore}-${res.awayScore} ${res.penNote} ${res.away.shortName}`);
@@ -1377,6 +1484,7 @@
         state.stage = "SF";
       } else {
         state.eliminated = true;
+        state.eliminatedStage = state.stage;
         b.sf.forEach((m) => {
           const res = simulateAiKnockoutMatch(m);
           if (res) logsOut.push(`${res.label}: ${res.home.shortName} ${res.homeScore}-${res.awayScore} ${res.penNote} ${res.away.shortName}`);
@@ -1410,6 +1518,7 @@
         state.stage = "FINAL";
       } else {
         state.eliminated = true;
+        state.eliminatedStage = state.stage;
         const finRes = simulateAiKnockoutMatch(b.final);
         if (finRes) {
           b.champion = finRes.winner;
@@ -1423,6 +1532,10 @@
 
     if (state.stage === "FINAL") {
       b.champion = slot.winner;
+      if (!userWon) {
+        state.eliminated = true;
+        state.eliminatedStage = "FINAL";
+      }
       state.stage = "DONE";
       state.finished = true;
       return logsOut;
@@ -1679,6 +1792,7 @@
         state.bracket = buildTournamentBracket(userTeamObj);
         state.stage = "PLAYOFF";
         state.eliminated = false;
+        state.eliminatedStage = "";
         state.finished = false;
         state.showChampCelebration = false;
         state.topScorers = [];
@@ -1687,6 +1801,7 @@
         state.stage = "PRESEASON";
         state.finished = false;
         state.eliminated = false;
+        state.eliminatedStage = "";
         state.showChampCelebration = false;
         state.bonBids = generateBonMarketBids(state.userShortRw);
       }
@@ -2268,18 +2383,411 @@
     };
   }
 
-  function renderConfettiHtml() {
-    const colors = ["#fde047", "#34d399", "#38bdf8", "#f43f5e", "#a855f7", "#fb923c"];
-    let html = '<div class="confetti-layer">';
-    for (let i = 0; i < 26; i++) {
-      const left = (i * 3.85) % 100;
-      const delay = ((i * 0.23) % 2.4).toFixed(2);
-      const dur = (2.1 + (i % 5) * 0.35).toFixed(2);
-      const col = colors[i % colors.length];
-      html += `<div class="confetti-piece" style="left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`;
+  function stopEndTourneyPitchAnimation() {
+    if (endPitchAnimId) {
+      cancelAnimationFrame(endPitchAnimId);
+      endPitchAnimId = null;
     }
-    html += "</div>";
-    return html;
+  }
+
+  function startEndTourneyPitchAnimation(isChamp) {
+    stopEndTourneyPitchAnimation();
+    const canvas = document.getElementById("endTourneyPitchCanvas");
+    if (!canvas) return;
+
+    const kit = (state && state.userKit) || { primary: "#dc2626", secondary: "#ffffff", collar: "#fde047" };
+    const squad = (state && Array.isArray(state.players) && state.players.length > 0)
+      ? getStartingEleven()
+      : [];
+
+    const confettiColors = ["#fde047", "#34d399", "#38bdf8", "#f43f5e", "#a855f7", "#fb923c"];
+    const particles = [];
+    for (let i = 0; i < (isChamp ? 34 : 26); i++) {
+      particles.push({
+        x: Math.random(),
+        y: Math.random(),
+        speed: isChamp ? (0.004 + Math.random() * 0.006) : (0.014 + Math.random() * 0.01),
+        drift: isChamp ? ((Math.random() - 0.5) * 0.004) : -0.002,
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 0.14,
+        color: confettiColors[i % confettiColors.length]
+      });
+    }
+
+    // 11 starting players gathered on pitch
+    const champSpots = [
+      { nx: 0.50, ny: 0.54, captain: true, phase: 0.0 },
+      { nx: 0.38, ny: 0.56, captain: false, phase: 0.7 },
+      { nx: 0.62, ny: 0.56, captain: false, phase: 1.4 },
+      { nx: 0.27, ny: 0.50, captain: false, phase: 2.1 },
+      { nx: 0.73, ny: 0.50, captain: false, phase: 2.8 },
+      { nx: 0.43, ny: 0.41, captain: false, phase: 3.5 },
+      { nx: 0.57, ny: 0.41, captain: false, phase: 4.2 },
+      { nx: 0.32, ny: 0.35, captain: false, phase: 4.9 },
+      { nx: 0.68, ny: 0.35, captain: false, phase: 5.6 },
+      { nx: 0.19, ny: 0.66, captain: false, phase: 1.1 },
+      { nx: 0.81, ny: 0.66, captain: false, phase: 3.9 }
+    ];
+
+    const sadSpots = [
+      { nx: 0.50, ny: 0.58, kneel: true, phase: 0.0 },
+      { nx: 0.37, ny: 0.62, kneel: true, phase: 0.9 },
+      { nx: 0.63, ny: 0.60, kneel: false, phase: 1.8 },
+      { nx: 0.25, ny: 0.53, kneel: false, phase: 2.5 },
+      { nx: 0.75, ny: 0.54, kneel: true, phase: 3.1 },
+      { nx: 0.42, ny: 0.44, kneel: false, phase: 3.9 },
+      { nx: 0.58, ny: 0.43, kneel: false, phase: 4.6 },
+      { nx: 0.30, ny: 0.37, kneel: false, phase: 5.2 },
+      { nx: 0.70, ny: 0.38, kneel: false, phase: 5.8 },
+      { nx: 0.17, ny: 0.68, kneel: false, phase: 1.4 },
+      { nx: 0.84, ny: 0.69, kneel: false, phase: 4.1 }
+    ];
+
+    let tick = 0;
+    const renderFrame = () => {
+      const el = document.getElementById("endTourneyPitchCanvas");
+      if (!el || !state || !state.finished || currentScene !== "GAME" || currentTab !== "home") {
+        endPitchAnimId = null;
+        return;
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const tw = Math.round(rect.width * dpr);
+        const th = Math.round(rect.height * dpr);
+        if (el.width !== tw || el.height !== th) {
+          el.width = tw;
+          el.height = th;
+        }
+      }
+
+      const ctx = el.getContext("2d");
+      const w = el.width;
+      const h = el.height;
+      tick += 0.055;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Sky & stadium atmosphere
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.28);
+      if (isChamp) {
+        skyGrad.addColorStop(0, "#1e1b4b");
+        skyGrad.addColorStop(1, "#78350f");
+      } else {
+        skyGrad.addColorStop(0, "#090d16");
+        skyGrad.addColorStop(1, "#1e293b");
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Stadium spotlight beams for champion
+      if (isChamp) {
+        ctx.save();
+        const beamPulse = 0.12 + Math.sin(tick * 1.4) * 0.05;
+        ctx.fillStyle = `rgba(253, 224, 71, ${beamPulse.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.12, h * 0.12);
+        ctx.lineTo(w * 0.34, h * 0.78);
+        ctx.lineTo(w * 0.56, h * 0.78);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.88, h * 0.12);
+        ctx.lineTo(w * 0.44, h * 0.78);
+        ctx.lineTo(w * 0.66, h * 0.78);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2.5D Pitch surface
+      const tl = projectPitch25D(0, 0, w, h);
+      const tr = projectPitch25D(1, 0, w, h);
+      const br = projectPitch25D(1, 1, w, h);
+      const bl = projectPitch25D(0, 1, w, h);
+
+      // Perimeter banner
+      ctx.fillStyle = isChamp ? "#b45309" : "#334155";
+      ctx.fillRect(tl.sx, tl.sy - dpr * 8, tr.sx - tl.sx, dpr * 8);
+
+      // Grass stripes
+      const stripes = 10;
+      for (let i = 0; i < stripes; i++) {
+        const nx0 = i / stripes;
+        const nx1 = (i + 1) / stripes;
+        const p00 = projectPitch25D(nx0, 0, w, h);
+        const p10 = projectPitch25D(nx1, 0, w, h);
+        const p11 = projectPitch25D(nx1, 1, w, h);
+        const p01 = projectPitch25D(nx0, 1, w, h);
+        ctx.beginPath();
+        ctx.moveTo(p00.sx, p00.sy);
+        ctx.lineTo(p10.sx, p10.sy);
+        ctx.lineTo(p11.sx, p11.sy);
+        ctx.lineTo(p01.sx, p01.sy);
+        ctx.closePath();
+        if (isChamp) {
+          ctx.fillStyle = i % 2 === 0 ? "#15803d" : "#166534";
+        } else {
+          ctx.fillStyle = i % 2 === 0 ? "#14532d" : "#0f3d21";
+        }
+        ctx.fill();
+      }
+
+      // Pitch lines
+      ctx.strokeStyle = isChamp ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.45)";
+      ctx.lineWidth = Math.max(1.2, dpr * 1.2);
+      ctx.beginPath();
+      ctx.moveTo(tl.sx, tl.sy);
+      ctx.lineTo(tr.sx, tr.sy);
+      ctx.lineTo(br.sx, br.sy);
+      ctx.lineTo(bl.sx, bl.sy);
+      ctx.closePath();
+      ctx.stroke();
+
+      const midTop = projectPitch25D(0.5, 0, w, h);
+      const midBot = projectPitch25D(0.5, 1, w, h);
+      ctx.beginPath();
+      ctx.moveTo(midTop.sx, midTop.sy);
+      ctx.lineTo(midBot.sx, midBot.sy);
+      ctx.stroke();
+
+      const center = projectPitch25D(0.5, 0.5, w, h);
+      ctx.beginPath();
+      ctx.ellipse(center.sx, center.sy, w * 0.08, h * 0.09, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Draw mini 2D vector player
+      const drawPitchPlayer = (px, py, scale, opts) => {
+        const s = scale * dpr;
+        ctx.save();
+        ctx.translate(px, py);
+
+        // Ground shadow
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(0, 2 * s, 7.5 * s, 3.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const jumpY = opts.jumpY || 0;
+        ctx.translate(0, -jumpY * s);
+
+        if (opts.kneel) {
+          // Kneeling / slumped posture on grass
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(-5.5 * s, -4.5 * s, 11 * s, 4.5 * s);
+          ctx.fillStyle = kit.primary || "#dc2626";
+          ctx.beginPath();
+          ctx.roundRect(-5.5 * s, -12.5 * s, 11 * s, 8.5 * s, 2.5 * s);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = Math.max(1, 1.1 * s);
+          ctx.stroke();
+          ctx.fillStyle = kit.secondary || "#ffffff";
+          ctx.fillRect(-2 * s, -12 * s, 4 * s, 7.5 * s);
+          // Drooped head
+          ctx.fillStyle = "#f1c27d";
+          ctx.beginPath();
+          ctx.arc(0, -15 * s, 4.2 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.arc(0, -16.2 * s, 4.1 * s, Math.PI, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Legs
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(-4.2 * s, -6.5 * s, 3.3 * s, 6.5 * s);
+          ctx.fillRect(0.9 * s, -6.5 * s, 3.3 * s, 6.5 * s);
+          // Socks
+          ctx.fillStyle = kit.secondary || "#ffffff";
+          ctx.fillRect(-4.2 * s, -3 * s, 3.3 * s, 2.5 * s);
+          ctx.fillRect(0.9 * s, -3 * s, 3.3 * s, 2.5 * s);
+
+          // Torso (Jersey)
+          ctx.fillStyle = kit.primary || "#dc2626";
+          ctx.beginPath();
+          ctx.roundRect(-5.5 * s, -16.5 * s, 11 * s, 10.5 * s, 2.2 * s);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = Math.max(1, 1.1 * s);
+          ctx.stroke();
+
+          // Jersey stripe
+          ctx.fillStyle = kit.secondary || "#ffffff";
+          ctx.fillRect(-1.8 * s, -16 * s, 3.6 * s, 9.5 * s);
+
+          // Arms
+          ctx.strokeStyle = "#f1c27d";
+          ctx.lineWidth = Math.max(1.8, 2.4 * s);
+          ctx.lineCap = "round";
+          if (opts.celebrate) {
+            const wave = Math.sin(tick * 2.4 + opts.phase) * 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-5.5 * s, -14.5 * s);
+            ctx.lineTo(-9.5 * s, (-21 + wave) * s);
+            ctx.moveTo(5.5 * s, -14.5 * s);
+            ctx.lineTo(9.5 * s, (-21 - wave) * s);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(-5.5 * s, -14.5 * s);
+            ctx.lineTo(-7.2 * s, -7.5 * s);
+            ctx.moveTo(5.5 * s, -14.5 * s);
+            ctx.lineTo(7.2 * s, -7.5 * s);
+            ctx.stroke();
+          }
+
+          // Head
+          const headOffsetY = opts.celebrate ? -20.5 * s : -19.2 * s;
+          ctx.fillStyle = "#f1c27d";
+          ctx.beginPath();
+          ctx.arc(0, headOffsetY, 4.3 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = Math.max(1, 1.1 * s);
+          ctx.stroke();
+
+          // Hair
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.arc(0, headOffsetY - 1.1 * s, 4.2 * s, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          // Trophy held aloft by captain!
+          if (opts.hasTrophy) {
+            const ty = -29.5 * s;
+            ctx.fillStyle = "rgba(253, 224, 71, 0.35)";
+            ctx.beginPath();
+            ctx.arc(0, ty - 2 * s, 10 * s, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = Math.max(1.4, 1.8 * s);
+            ctx.beginPath();
+            ctx.arc(-4.5 * s, ty - 3 * s, 2.5 * s, Math.PI * 0.5, Math.PI * 1.5);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(4.5 * s, ty - 3 * s, 2.5 * s, -Math.PI * 0.5, Math.PI * 0.5);
+            ctx.stroke();
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = Math.max(1, 1.1 * s);
+            ctx.beginPath();
+            ctx.moveTo(-4.8 * s, ty - 6.5 * s);
+            ctx.lineTo(4.8 * s, ty - 6.5 * s);
+            ctx.lineTo(3.2 * s, ty + 0.5 * s);
+            ctx.lineTo(-3.2 * s, ty + 0.5 * s);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#d97706";
+            ctx.fillRect(-1.4 * s, ty + 0.5 * s, 2.8 * s, 3 * s);
+            ctx.fillStyle = "#1e293b";
+            ctx.fillRect(-4 * s, ty + 3.5 * s, 8 * s, 2.2 * s);
+          }
+        }
+
+        if (opts.label) {
+          ctx.font = `bold ${Math.max(7, Math.round(7.2 * s))}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillStyle = opts.hasTrophy ? "#fde047" : "rgba(248, 250, 252, 0.88)";
+          ctx.fillText(opts.label, 0, 10.5 * s);
+        }
+
+        ctx.restore();
+      };
+
+      const spots = isChamp ? champSpots : sadSpots;
+      const ordered = spots
+        .map((sp, idx) => ({ ...sp, idx }))
+        .sort((a, b) => a.ny - b.ny);
+
+      ordered.forEach((sp) => {
+        const proj = projectPitch25D(sp.nx, sp.ny, w, h);
+        const playerObj = squad[sp.idx];
+        const shortLabel = (sp.idx === 0 || sp.idx === 1 || sp.idx === 2) && playerObj
+          ? playerObj.name.split(" ")[0]
+          : "";
+
+        if (isChamp) {
+          const bounce = Math.abs(Math.sin(tick * 2.1 + sp.phase)) * (sp.captain ? 5.5 : 4.2);
+          drawPitchPlayer(proj.sx, proj.sy, proj.scale * 1.08, {
+            celebrate: true,
+            hasTrophy: sp.captain,
+            jumpY: bounce,
+            phase: sp.phase,
+            label: sp.captain ? `${shortLabel || "Kapten"} 🏆` : shortLabel
+          });
+        } else {
+          const sighY = Math.sin(tick * 0.9 + sp.phase) * 0.5;
+          drawPitchPlayer(proj.sx, proj.sy, proj.scale * 1.05, {
+            celebrate: false,
+            kneel: sp.kneel,
+            jumpY: sighY,
+            phase: sp.phase,
+            label: shortLabel
+          });
+        }
+      });
+
+      // Particles: Confetti for Champion vs Light Drizzle Rain for Elimination
+      particles.forEach((pt) => {
+        if (isChamp) {
+          pt.y += pt.speed;
+          pt.x += pt.drift + Math.sin(tick + pt.rot) * 0.0015;
+          pt.rot += pt.rotSpd;
+          if (pt.y > 1.05) {
+            pt.y = -0.05;
+            pt.x = Math.random();
+          }
+          ctx.save();
+          ctx.translate(pt.x * w, pt.y * h);
+          ctx.rotate(pt.rot);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(-3 * dpr, -2 * dpr, 6 * dpr, 4 * dpr);
+          ctx.restore();
+        } else {
+          pt.y += pt.speed;
+          pt.x += pt.drift;
+          if (pt.y > 1.05) {
+            pt.y = -0.05;
+            pt.x = Math.random();
+          }
+          if (pt.x < 0) pt.x += 1;
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.34)";
+          ctx.lineWidth = Math.max(1, dpr * 1);
+          ctx.beginPath();
+          ctx.moveTo(pt.x * w, pt.y * h);
+          ctx.lineTo((pt.x - 0.008) * w, (pt.y + 0.045) * h);
+          ctx.stroke();
+        }
+      });
+
+      // Bottom pitch caption strip
+      const stripH = 19 * dpr;
+      ctx.fillStyle = isChamp ? "rgba(6, 78, 59, 0.88)" : "rgba(127, 29, 29, 0.88)";
+      ctx.fillRect(0, h - stripH, w, stripH);
+      ctx.fillStyle = isChamp ? "#fde047" : "#fecaca";
+      ctx.font = `bold ${Math.round(9.5 * dpr)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        isChamp
+          ? `SKUAD ${state.userShortRw.toUpperCase()} ANGKAT PIALA DI TENGAH LAPANGAN!`
+          : `SKUAD ${state.userShortRw.toUpperCase()} TERTUNDUK LESU DI LAPANGAN...`,
+        w / 2,
+        h - stripH / 2
+      );
+
+      endPitchAnimId = requestAnimationFrame(renderFrame);
+    };
+
+    endPitchAnimId = requestAnimationFrame(renderFrame);
   }
 
   const SPANDUK_STORAGE_KEY = "tarwe_spanduk_iklan_v1";
@@ -2366,24 +2874,24 @@
       const champName = state.bracket.champion ? state.bracket.champion.shortName : "RW 01";
       const gokilText = state.lastChampQuote || CHAMPION_GOKIL_QUOTES[0];
 
+      const elimStageLabel = state.eliminatedStage ? getStageShortLabel(state.eliminatedStage) : "Babak Gugur";
       if (isChamp) {
         main.innerHTML = `
           <div class="champ-celebration-wrap">
-            ${renderConfettiHtml()}
             <div style="z-index:2;width:100%;">
               <div class="badge" style="background:#f59e0b;color:#0f172a;font-size:10px;padding:3px 10px;">KONVOI JUARA RW CUP ${state.year}</div>
-              <h2 style="font-size:18px;font-weight:900;color:#fde047;margin-top:6px;text-shadow:0 2px 8px rgba(0,0,0,0.6);">
+              <h2 style="font-size:17px;font-weight:900;color:#fde047;margin-top:4px;text-shadow:0 2px 8px rgba(0,0,0,0.6);">
                 ${state.userTeamName.toUpperCase()} JUARA!
               </h2>
             </div>
 
-            <div class="trophy-bounce-hero" style="z-index:2;">
-              ${renderRwCupTrophySvg()}
+            <div class="end-pitch-stage">
+              <canvas id="endTourneyPitchCanvas"></canvas>
             </div>
 
             <div class="gokil-quote-box">
               ${gokilText}
-              <div style="margin-top:5px;color:#6ee7b7;font-weight:800;font-size:10px;">
+              <div style="margin-top:4px;color:#6ee7b7;font-weight:800;font-size:10px;">
                 Koleksi Trofi Kampung: ${state.trophies.length} Piala • Kas RW: ${formatRp(state.cash)}
               </div>
             </div>
@@ -2396,16 +2904,26 @@
         `;
       } else {
         main.innerHTML = `
-          <div class="card card-grow" style="text-align:center;justify-content:center;">
-            <div class="badge" style="background:#7f1d1d;color:#fca5a5;font-size:11px;padding:4px 12px;margin-bottom:8px;">GUGUR DARI TURNAMEN</div>
-            <h3 style="margin-bottom:6px;font-size:16px;">Langkah Terhenti di RW Cup ${state.year}</h3>
-            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
-              <strong>${state.userTeamName}</strong> tersingkir di babak gugur. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
-            </p>
-            <p style="font-size:11px;color:#6ee7b7;margin-bottom:14px;">
-              Tenang Bos! Lanjut ke bulan September ${state.year} buat bangun skuad, kumpulin dana, dan balas dendam di RW Cup ${state.year + 1}!
-            </p>
-            <div class="grid-2">
+          <div class="elim-sad-wrap">
+            <div style="z-index:2;width:100%;">
+              <div class="badge" style="background:#7f1d1d;color:#fca5a5;font-size:10px;padding:3px 10px;">GUGUR DI ${elimStageLabel.toUpperCase()}</div>
+              <h2 style="font-size:16px;font-weight:900;color:#fca5a5;margin-top:4px;text-shadow:0 2px 8px rgba(0,0,0,0.6);">
+                LANGKAH ${state.userShortRw.toUpperCase()} TERHENTI!
+              </h2>
+            </div>
+
+            <div class="end-pitch-stage">
+              <canvas id="endTourneyPitchCanvas"></canvas>
+            </div>
+
+            <div class="elim-quote-box">
+              <strong>${state.userTeamName}</strong> tersingkir di ${elimStageLabel}. Juara RW Cup ${state.year} diraih oleh <strong>${champName}</strong>.
+              <div style="margin-top:4px;color:#6ee7b7;font-weight:700;font-size:10px;">
+                Evaluasi skuad & balas dendam di RW Cup ${state.year + 1}!
+              </div>
+            </div>
+
+            <div class="grid-2" style="width:100%;z-index:2;">
               <button class="btn btn-sec" id="btnViewBracketEnd">Lihat Bagan</button>
               <button class="btn" id="btnContinueNextMonth">Lanjut September ${state.year}</button>
             </div>
@@ -2413,18 +2931,23 @@
         `;
       }
 
+      startEndTourneyPitchAnimation(isChamp);
+
       document.getElementById("btnViewBracketEnd").onclick = () => {
         SFX.click();
+        stopEndTourneyPitchAnimation();
         currentTab = "table";
         render();
       };
       document.getElementById("btnContinueNextMonth").onclick = () => {
         SFX.click();
+        stopEndTourneyPitchAnimation();
         state.monthIdx = 8;
         state.weekInMonth = 1;
         state.stage = "PRESEASON";
         state.finished = false;
         state.eliminated = false;
+        state.eliminatedStage = "";
         state.showChampCelebration = false;
         state.bonBids = generateBonMarketBids(state.userShortRw);
         applyMonthlyOverallFluctuation();
@@ -2480,7 +3003,7 @@
           </div>
 
           <div class="card-title" style="margin-bottom:4px;">
-            <span>Laga Persahabatan & Pemanasan</span>
+            <span>${isTourneyMonth ? `RW Cup ${state.year}` : "Laga Persahabatan & Pemanasan"}</span>
             <span class="badge">OVR ${userOvr.toFixed(1)} • Stm ${avgStam}%</span>
           </div>
 
@@ -2493,7 +3016,7 @@
               </div>
               <div class="vs-center-col">
                 <div class="vs-badge">VS</div>
-                <div class="vs-week-pill">Uji Coba</div>
+                <div class="vs-week-pill">${isTourneyMonth && stageShort ? stageShort : "Uji Coba"}</div>
               </div>
               <div class="jersey-side">
                 ${renderJerseySvg(friendlyOpp.kit, `fr_${oppNum}`)}
@@ -2501,7 +3024,7 @@
                 <div class="jersey-team-sub">OVR ${oppOvr.toFixed(1)}</div>
               </div>
             </div>
-            <div class="next-match-sub">Lawan: ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})</div>
+            <div class="next-match-sub">${isTourneyMonth && tourneyOpp ? `${stageShort} • Lawan: ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})` : `Lawan: ${friendlyOpp.shortName} (OVR ${oppOvr.toFixed(1)})`}</div>
           </div>
 
           ${isTourneyMonth && tourneyOpp ? `
@@ -3230,7 +3753,7 @@
       const rawCaption = String(v.holderText || "");
       const isKickOffCaption = rawCaption.trim().toLowerCase() === "kick-off";
       const statusPrefix = !isKickOffCaption && liveMatch.paused ? "[PAUSE] " : "";
-      ctx.fillText(`${statusPrefix}${rawCaption}`, w / 2, barY + barH / 2);
+      ctx.fillText(`${statusPrefix}${rawCaption}`, w / 2, barY + barH / 2, w * 0.90);
 
       animFrameId = requestAnimationFrame(step);
     };
@@ -3535,11 +4058,22 @@
       redCardPlayerIds: [],
       redCardCount: 0,
       visual: createVisualState(),
-      logs: [
-        `<span class="log-half">0' ${fullBanner}</span>`,
-        `<span class="log-half">0' Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
-        `0' PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`
-      ]
+      logs: (() => {
+        const pitchConditions = [
+          "Kondisi lapangan berangin sepoi dari arah sawah, bola lambung bisa sedikit melenceng!",
+          "Permukaan lapangan agak berdebu di tengah, umpan datar nyusut tanah bakal lari kencang!",
+          "Suasana pinggir lapangan ramai suporter warga bawa kentongan & terompet!",
+          "Sore cerah bersahabat, rumput tepi lapangan agak licin bekas embun sore!",
+          "Lapangan tarkam penuh gengsi—salah sedikit langsung disoraki satu kampung!"
+        ];
+        const condNote = pitchConditions[Math.floor(Math.random() * pitchConditions.length)];
+        return [
+          `<span class="log-half">0' ${fullBanner}</span>`,
+          `<span class="log-half">0' Analisa Taktik: ${state.userShortRw} (OVR ${getBaseSquadOverall().toFixed(1)} • ${TACTICS[state.tactic].short}) vs ${opp.shortName} (OVR ${getRivalRating(opp.id).toFixed(1)} • ${oppTacObj.short}) → ${matchup.label}</span>`,
+          `0' PRIITTT!! Kick-off babak pertama dimulai! ${isFriendly ? "Ajang pemanasan & cari saweran penonton!" : "Sistem gugur, wajib menang!"}`,
+          `0' INFO LAPANGAN: ${condNote}`
+        ];
+      })()
     };
 
     renderLiveMatch();
@@ -3736,7 +4270,10 @@
         `${m.minute}' GOALLL!! ${scorerName} nendang pake dengkul apa meriam tuh?! Jala ${m.opp.name} sampai mau copot!`,
         `${m.minute}' GOL GOKIL! Umpan ${assisterName} disontek manja sama ${scorerName}, kiper ${m.opp.shortName} cuma melongo liatin es teh plastik!`,
         `${m.minute}' JLEB!! ${scorerName} ngolongin bek lawan lalu nyemes bola ke gawang ${m.opp.name}. Warga langsung joget di pinggir lapangan!`,
-        `${m.minute}' GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`
+        `${m.minute}' GOL BERKELAS! Tendangan pisang ${scorerName} melengkung kayak sendok bakso, masuk telak ke pojok gawang ${m.opp.shortName}!`,
+        `${m.minute}' DORRR!! ${scorerName} nyamber bola muntah tanpa ampun, gawang ${m.opp.shortName} bergetar sampai ke tiang bendera!`,
+        `${m.minute}' SONTIKAN MAUT! Kerjasama apik bareng ${assisterName} bikin ${scorerName} berdiri bebas dan sukses menceploskan bola!`,
+        `${m.minute}' GOL DRAMATIS! Bola sempat mantul tanah sebelum disambar ${scorerName}—suporter ${state.userShortRw} langsung lompat pagar!`
       ];
       m.logs.unshift(`<span class="log-goal">${goalLines[Math.floor(Math.random() * goalLines.length)]}</span>`);
       if ((m.phase === "FIRST_HALF" && m.minute < 45) || (m.phase === "SECOND_HALF" && m.minute < 90)) {
@@ -3767,7 +4304,9 @@
         `${m.minute}' WADUH KEBOBOLAN! Bek kita malah ngobrolin cicilan motor, ${oppPlayer} (${m.opp.name}) nyelonong bikin gol${reasonText}!`,
         `${m.minute}' ADUHH! ${oppPlayer} dari ${m.opp.name} nyolong bola pas lini belakang lagi lengah, gawang ${state.userShortRw} jebol!`,
         `${m.minute}' YAH MASUK! Bola mantul batu kerikil lapangan, ${gk.name} kalah langkah sama tembakan ${oppPlayer} (${m.opp.shortName}).`,
-        `${m.minute}' KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`
+        `${m.minute}' KEBOBOLAN NIH! Serangan kilat ${m.opp.name} bikin pertahanan kita kelabakan kayak ketemu satpol PP!`,
+        `${m.minute}' SAYANG SEKALI! ${oppPlayer} (${m.opp.shortName}) nyelinap di tiang jauh dan menyundul bola masuk ke gawang ${state.userShortRw}.`,
+        `${m.minute}' TERTEMBUS! Bola liar di kotak penalti disambar cepat oleh ${oppPlayer} (${m.opp.shortName}), ${gk.name} sudah berusaha menjangkau!`
       ];
       m.logs.unshift(`<span class="log-danger">${concedeLines[Math.floor(Math.random() * concedeLines.length)]}</span>`);
       if ((m.phase === "FIRST_HALF" && m.minute < 45) || (m.phase === "SECOND_HALF" && m.minute < 90)) {
@@ -3946,6 +4485,46 @@
           arc: 6,
           team: "OPP",
           caption: `Bola di kaki ${oppPlayer} (${m.opp.shortName})`
+        },
+        {
+          text: `${m.minute}' Bola sempat nyasar ke pinggir lapangan dekat lapak gorengan, langsung ditendang balik oleh warga!`,
+          tx: 0.55,
+          ty: 0.14,
+          arc: 18,
+          team: "USER",
+          caption: `Bola balik pinggir`
+        },
+        {
+          text: `${m.minute}' Duel keras perebutan bola antara ${p1} dan ${oppPlayer} (${m.opp.shortName}) di tengah lapangan—wasit meniup peluit peringatan!`,
+          tx: 0.5,
+          ty: 0.5,
+          arc: 7,
+          team: "USER",
+          caption: `Duel lini tengah`
+        },
+        {
+          text: `${m.minute}' ${gk.name} sigap menangkap bola lambung silang dari ${m.opp.shortName}, lalu langsung lempar cepat ke ${p2}!`,
+          tx: 0.65,
+          ty: 0.45,
+          arc: 12,
+          team: "USER",
+          caption: `Lemparan cepat ${gk.name}`
+        },
+        {
+          text: `${m.minute}' Tembakan jarak jauh ${p1} (${state.userShortRw}) meluncur deras, tapi masih ditepis tipis oleh kiper ${m.opp.shortName}!`,
+          tx: 0.91,
+          ty: 0.46,
+          arc: 15,
+          team: "USER",
+          caption: `Tepis kiper ${m.opp.shortName}`
+        },
+        {
+          text: `${m.minute}' ${oppPlayer} (${m.opp.shortName}) menusuk dari sisi sayap, namun ${p2} cepat menutup jalur umpan silangnya!`,
+          tx: 0.25,
+          ty: 0.72,
+          arc: 8,
+          team: "USER",
+          caption: `Blok sayap ${p2}`
         }
       ];
 
@@ -4082,6 +4661,7 @@
     }
 
     const wonStage = state.stage;
+    const stageShort = getStageShortLabel(wonStage);
     let prize = 0;
 
     if (userWon) {
@@ -4098,19 +4678,52 @@
         state.showChampCelebration = true;
         state.lastChampQuote = quote;
         SFX.victory();
+        pushDynamicFeedPost({
+          tag: `Juara RW Cup ${state.year}`,
+          text: `JUARA RW CUP ${state.year}! ${state.userTeamName} menaklukkan ${m.opp.shortName} ${m.userScore}-${m.oppScore} ${penNote} di partai puncak! ${quote}`,
+          likes: 94,
+          comments: 29
+        });
+      } else {
+        pushDynamicFeedPost({
+          tag: `RW Cup • ${stageShort}`,
+          text: `Hasil ${stageShort} RW Cup ${state.year}: ${state.userShortRw} menang ${m.userScore}-${m.oppScore} ${penNote} atas ${m.opp.shortName}! Hadiah +${formatRp(prize)} masuk Kas RW.`,
+          likes: 58,
+          comments: 14
+        });
       }
     } else {
       prize = 60000;
       state.cash += prize;
       state.morale = Math.max(15, state.morale - 8);
       m.logs.unshift(
-        `<span class="log-danger">90' KALAH ${m.userScore}-${m.oppScore} ${penNote}. Kas hiburan +${formatRp(prize)}, Moral -8%. Langkah ${state.userShortRw} terhenti di babak ${getStageShortLabel(wonStage)}.</span>`
+        `<span class="log-danger">90' KALAH ${m.userScore}-${m.oppScore} ${penNote}. Kas hiburan +${formatRp(prize)}, Moral -8%. Langkah ${state.userShortRw} terhenti di babak ${stageShort}.</span>`
       );
+      pushDynamicFeedPost({
+        tag: `RW Cup • ${stageShort}`,
+        text: `Langkah ${state.userShortRw} di RW Cup ${state.year} terhenti di babak ${stageShort} setelah kalah ${m.userScore}-${m.oppScore} ${penNote} dari ${m.opp.shortName}. Kas hiburan +${formatRp(prize)} diterima.`,
+        likes: 44,
+        comments: 16
+      });
     }
 
     const otherResults = advanceKnockoutBracketAfterUserMatch(m.bracketSlot, userWon, m.userScore, m.oppScore, penNote);
     otherResults.forEach((line) => {
       m.logs.unshift(`<span class="log-half">${line}</span>`);
+      const parts = line.split(":");
+      if (parts.length >= 2) {
+        const matchLabel = parts[0].trim();
+        const detail = parts.slice(1).join(":").trim();
+        const rwMatch = detail.match(/RW\s*\d{2}/);
+        const rwTag = rwMatch ? rwMatch[0] : undefined;
+        pushDynamicFeedPost({
+          rw: rwTag,
+          tag: `RW Cup • ${matchLabel}`,
+          text: `Update ${matchLabel} RW Cup ${state.year}: ${detail}.`,
+          likes: 27,
+          comments: 7
+        });
+      }
     });
 
     if (!m.isFriendly) {
@@ -4225,11 +4838,11 @@
           kickoffResumeTimer = null;
         }
         const wasFriendly = Boolean(m && m.isFriendly);
-        const wasChamp = Boolean(state.showChampCelebration && state.finished);
+        const isTourneyFinished = Boolean(state && state.finished);
         state.showChampCelebration = false;
         saveGame();
         liveMatch = null;
-        currentTab = wasFriendly || wasChamp ? "home" : "table";
+        currentTab = wasFriendly || isTourneyFinished ? "home" : "table";
         render();
       };
     }
@@ -5052,16 +5665,22 @@
     `;
   }
 
-  function pushDynamicFeedPost({ tag, text, timeLabel, likes = 18, comments = 4 }) {
+  function pushDynamicFeedPost({ tag, text, timeLabel, likes = 18, comments = 4, rw, account, handle, color }) {
     if (!state) return;
     if (!Array.isArray(state.dynamicFeedPosts)) state.dynamicFeedPosts = [];
     const userRwLabel = state.userShortRw || "RW 04";
+    const postRw = rw || userRwLabel;
+    const matchedRival = RIVALS.find((r) => r.shortName === postRw);
+    const postColor = color
+      || (postRw === userRwLabel && state.userKit && state.userKit.primary)
+      || (matchedRival && matchedRival.kit && matchedRival.kit.primary)
+      || "#10b981";
     const post = {
       id: `dyn_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      rw: userRwLabel,
-      account: `Karang Taruna ${userRwLabel}`,
-      handle: `@kt.${userRwLabel.toLowerCase().replace(/\s+/g, "")}`,
-      color: (state.userKit && state.userKit.primary) || "#10b981",
+      rw: postRw,
+      account: account || `Karang Taruna ${postRw}`,
+      handle: handle || `@kt.${postRw.toLowerCase().replace(/[^a-z0-9]/g, "")}`,
+      color: postColor,
       time: timeLabel || `${getCalendarShortLabel()} • Baru saja`,
       tag: tag || "Update Skuad",
       text,
@@ -5098,8 +5717,56 @@
       ...item,
       time: idx === 0 ? `${getCalendarShortLabel()} • Terbaru` : `${(idx + 1) * 2} jam lalu • ${getCalendarShortLabel()}`
     }));
+    const tourneyBulletinPosts = [];
+    if (isAugustTournamentActive() && state.bracket) {
+      const curStageLabel = state.finished ? "Selesai" : getStageShortLabel(state.stage);
+      const nextSlot = getUserCurrentMatchSlot();
+      const nextOpp = nextSlot ? getOpponentFromSlot(nextSlot) : null;
+      const champShort = state.bracket.champion ? state.bracket.champion.shortName : null;
+
+      tourneyBulletinPosts.push({
+        id: `tourney_live_${state.year}_${state.stage}`,
+        rw: userRwLabel,
+        account: `Panitia RW Cup ${state.year}`,
+        handle: `@panitia.rwcup${state.year}`,
+        color: "#f59e0b",
+        time: `${getCalendarShortLabel()} • Turnamen`,
+        tag: `RW Cup ${state.year}`,
+        text: champShort
+          ? `Turnamen RW Cup ${state.year} tuntas! ${champShort} resmi menyabet gelar juara tahun ini.`
+          : nextOpp
+          ? `Agenda RW Cup ${state.year} (${curStageLabel}): ${userRwLabel} dijadwalkan bentrok melawan ${nextOpp.shortName} (OVR ${getRivalRating(nextOpp.id).toFixed(1)}).`
+          : `Babak ${curStageLabel} RW Cup ${state.year} sedang berlangsung di lapangan kampung.`,
+        likes: 52,
+        comments: 13
+      });
+
+      const completedAi = [
+        ...(Array.isArray(state.bracket.qf) ? state.bracket.qf : []),
+        ...(Array.isArray(state.bracket.sf) ? state.bracket.sf : []),
+        ...(state.bracket.final ? [state.bracket.final] : [])
+      ].filter((sl) => sl && sl.played && sl.home && sl.away);
+
+      completedAi.slice(-3).forEach((sl, idx) => {
+        const winShort = sl.winner ? sl.winner.shortName : "";
+        const rwTag = winShort && winShort.startsWith("RW") ? winShort : userRwLabel;
+        tourneyBulletinPosts.push({
+          id: `tourney_slot_${state.year}_${sl.id}_${idx}`,
+          rw: rwTag,
+          account: `Panitia RW Cup ${state.year}`,
+          handle: `@panitia.rwcup${state.year}`,
+          color: "#0284c7",
+          time: `${getCalendarShortLabel()} • Hasil Bagan`,
+          tag: `RW Cup • ${sl.label}`,
+          text: `${sl.label}: ${sl.home.shortName} ${sl.homeScore} - ${sl.awayScore} ${sl.away.shortName}${sl.penNote ? " " + sl.penNote : ""}.`,
+          likes: 31,
+          comments: 6
+        });
+      });
+    }
+
     const dynPosts = Array.isArray(state.dynamicFeedPosts) ? state.dynamicFeedPosts : [];
-    const allPosts = [userPost, ...dynPosts, ...rotatedFeed];
+    const allPosts = [userPost, ...tourneyBulletinPosts, ...dynPosts, ...rotatedFeed];
     const rwFilters = ["ALL", userRwLabel, ...RIVALS.map((r) => r.shortName)];
     const uniqueFilters = [...new Set(rwFilters)];
     const filteredPosts =
