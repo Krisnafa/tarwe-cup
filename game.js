@@ -1745,6 +1745,7 @@
     const overlay = document.getElementById("modalOverlay");
     const box = document.getElementById("modalBox");
     box.innerHTML = html;
+    overlay.style.zIndex = "80";
     overlay.classList.remove("hidden");
   }
 
@@ -2332,6 +2333,14 @@
       spandukIklanCache = data || null;
     }
     applySpandukIklanToDom();
+
+    const issueBoxEl = document.getElementById("rwIssueBox");
+    if (issueBoxEl) {
+      issueBoxEl.onclick = () => {
+        SFX.click();
+        openAllRwIssuesModal();
+      };
+    }
   };
 
   function renderHome() {
@@ -2515,6 +2524,7 @@
             </div>
           </div>
 
+          ${renderRwIssueBox()}
           ${renderSpandukIklanBox()}
         </div>
 
@@ -2722,6 +2732,16 @@
     }
 
     applySpandukIklanToDom();
+
+    const issueBoxEl = document.getElementById("rwIssueBox");
+    if (issueBoxEl) {
+      issueBoxEl.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        SFX.click();
+        openAllRwIssuesModal();
+      };
+    }
   }
 
   function triggerRandomEvent() {
@@ -4619,6 +4639,343 @@
     `;
   }
 
+  let activeFeedFilter = "ALL";
+  let likedPostIds = {};
+
+  const RW_ALL_ISSUES = [
+    {
+      id: "iss_rw01",
+      rw: "RW 01",
+      title: "Komplek Elite Sewa Pelatih Kebugaran & Rompi GPS",
+      summary: "Warga RW 01 patungan beli rompi pelacak lari dan sesi pemanasan pagi.",
+      detail: "Pengurus RW 01 (Komplek Elite) mendatangkan pelatih fisik akhir pekan ini untuk memantau sprint pemain. Namun beberapa warga mengeluhkan jadwal latihan yang memakai lapangan utama jam 07.00 pagi sehingga anak-anak harus mengalah.",
+      impact: "Tiki-Taka RW 01 makin rapi, tapi rawan kelelahan jika dipaksa main tempo tinggi."
+    },
+    {
+      id: "iss_rw02",
+      rw: "RW 02",
+      title: "Kebon Bambu Benahi Drainase Pinggir Lapangan",
+      summary: "Genangan air di sisi timur lapangan mulai disurvei karang taruna RW 02.",
+      detail: "Pemuda Karang Taruna RW 02 (Kebon Bambu) menggali parit kecil di pinggir lapangan agar bola tidak nyangkut saat hujan gerimis. Bambu bekas pagar sementara ditumpuk di dekat gawang utara.",
+      impact: "Lari sayap RW 02 lebih kencang di pinggir lapangan."
+    },
+    {
+      id: "iss_rw03",
+      rw: "RW 03",
+      title: "Kampung Kulon Fokus Latihan Sapuan & Bola Mati",
+      summary: "Bek tengah RW 03 mempertebal lini pertahanan jelang laga antar-RW.",
+      detail: "Sesi sore RW 03 (Kampung Kulon) difokuskan pada komunikasi lini belakang, sapuan bola jauh, dan disiplin menjaga kotak penalti. Warga juga menyiapkan posko air minum di sudut lapangan.",
+      impact: "Blok pertahanan RW 03 solid menghadapi serangan balik langsung."
+    },
+    {
+      id: "iss_rw05",
+      rw: "RW 05",
+      title: "Pasar Lama Perketat Pressing & Perebutan Bola",
+      summary: "Skuad RW 05 menggeber drill pressing tinggi usai jam buka lapak pasar.",
+      detail: "Pemain RW 05 (Pasar Lama) berlatih menekan pembawa bola sejak sepertiga lapangan lawan. Suasana latihan cukup panas dan penuh teriakan penyemangat dari pedagang sekitar.",
+      impact: "Tekanan awal RW 05 agresif, namun stamina bisa cepat terkuras di babak kedua."
+    },
+    {
+      id: "iss_rw06",
+      rw: "RW 06",
+      title: "Pinggir Kali Asah Umpan Pendek & Pergerakan Tanpa Bola",
+      summary: "Pemuda RW 06 memperbanyak rondo kecil di area lapang terbuka.",
+      detail: "Karang Taruna RW 06 (Pinggir Kali) menggelar latihan operan satu-dua sentuhan untuk menjaga alur bola tetap mengalir meski angin sore cukup kencang dari arah kali.",
+      impact: "Aliran bola pendek RW 06 cukup licin saat ruang terbuka."
+    },
+    {
+      id: "iss_rw07",
+      rw: "RW 07",
+      title: "Gang Senggol Panaskan Persaingan Gengsi Antar-Gang",
+      summary: "Suporter Gang Senggol mulai menyiapkan yel-yel & spanduk kampung.",
+      detail: "Warga RW 07 (Gang Senggol) mulai merapikan spanduk dukungan dan latihan chant bersama di pos ronda. Persaingan antar-RW makin terasa hangat menjelang jadwal tanding.",
+      impact: "Semangat dan tekanan suporter RW 07 tinggi di laga-laga krusial."
+    },
+    {
+      id: "iss_rw08",
+      rw: "RW 08",
+      title: "Stasiun Lama Rapikan Koordinasi Bertahan & Transisi",
+      summary: "Skuad RW 08 menyusun ulang jarak antar-lini saat kehilangan bola.",
+      detail: "Tim RW 08 (Stasiun Lama) berlatih menutup celah di depan kotak penalti dan mengatur posisi gelandang bertahan agar tidak mudah ditembus umpan terobosan.",
+      impact: "Disiplin posisi bertahan RW 08 cukup rapat saat menghadapi direct ball."
+    },
+    {
+      id: "iss_rw09",
+      rw: "RW 09",
+      title: "Perumahan Baru Uji Transisi Cepat dari Lini Kedua",
+      summary: "Pemain RW 09 mengasah lari diagonal saat merebut bola.",
+      detail: "Skuad RW 09 (Perumahan Baru) berlatih memindahkan bola cepat ke ruang kosong begitu lawan kehilangan penguasaan bola, disertai evaluasi akurasi umpan panjang.",
+      impact: "Serangan balik RW 09 berbahaya jika lini belakang lawan lambat turun."
+    }
+  ];
+
+  const KARANG_TARUNA_FEED = [
+    {
+      id: "kt_1",
+      rw: "RW 01",
+      account: "Karang Taruna RW 01",
+      handle: "@kt.rw01_komplek",
+      color: "#2563eb",
+      time: "18 mnt lalu",
+      tag: "Latihan & Taktik",
+      text: "Alhamdulillah drill umpan pendek dan penguasaan bola pagi ini kelar. Teman-teman tetap jaga rendah hati, semua RW punya kekuatan masing-masing di lapangan.",
+      likes: 24,
+      comments: 5
+    },
+    {
+      id: "kt_2",
+      rw: "RW 02",
+      account: "Karang Taruna RW 02",
+      handle: "@kt.rw02_kebonbambu",
+      color: "#16a34a",
+      time: "42 mnt lalu",
+      tag: "Kerja Bakti",
+      text: "Sore tadi bareng warga bersihin rumput liar sama parit sisi timur lapangan. Matur nuwun buat bapak-bapak yang udah nyumbang kopi panas buat tim kerja bakti!",
+      likes: 31,
+      comments: 8
+    },
+    {
+      id: "kt_3",
+      rw: "RW 03",
+      account: "Karang Taruna RW 03",
+      handle: "@kt.rw03_kulon",
+      color: "#ca8a04",
+      time: "1 jam lalu",
+      tag: "Info Skuad",
+      text: "Lini belakang RW 03 lagi fokus latihan sapuan bersih dan komunikasi antar-bek. Jangan lupa pemanasan yang cukup ya rek sebelum mulai lari keliling lapangan.",
+      likes: 19,
+      comments: 3
+    },
+    {
+      id: "kt_4",
+      rw: "RW 05",
+      account: "Karang Taruna RW 05",
+      handle: "@kt.rw05_pasarlama",
+      color: "#ea580c",
+      time: "2 jam lalu",
+      tag: "Kabar Warga",
+      text: "Habis beres-beres lapak pasar, anak-anak lanjut latihan pressing dan perebutan bola. Tetap jaga sportivitas ya, menang kalah di lapangan yang penting silaturahmi antar-RW tetap guyub.",
+      likes: 28,
+      comments: 6
+    },
+    {
+      id: "kt_5",
+      rw: "RW 06",
+      account: "Karang Taruna RW 06",
+      handle: "@kt.rw06_pinggirkali",
+      color: "#0d9488",
+      time: "3 jam lalu",
+      tag: "Catatan Latihan",
+      text: "Angin pinggir kali lumayan kencang sore ini, jadi latihan operan pendek dirapetin jaraknya. Semangat buat semua tim RW yang lagi nyiapin skuad!",
+      likes: 22,
+      comments: 4
+    },
+    {
+      id: "kt_6",
+      rw: "RW 07",
+      account: "Karang Taruna RW 07",
+      handle: "@kt.rw07_gangsenggol",
+      color: "#7c3aed",
+      time: "4 jam lalu",
+      tag: "Suporter RW",
+      text: "Spanduk dan yel-yel Karang Taruna RW 07 sudah mulai dijahit ulang. Kita dukung tim kampung dengan tertib dan penuh semangat!",
+      likes: 35,
+      comments: 9
+    },
+    {
+      id: "kt_7",
+      rw: "RW 08",
+      account: "Karang Taruna RW 08",
+      handle: "@kt.rw08_stasiun",
+      color: "#475569",
+      time: "5 jam lalu",
+      tag: "Evaluasi Tim",
+      text: "Fokus latihan hari ini: transisi bertahan dan jaga jarak antar-pemain biar nggak gampang ketarik keluar posisi. Tetap solid!",
+      likes: 17,
+      comments: 2
+    },
+    {
+      id: "kt_8",
+      rw: "RW 09",
+      account: "Karang Taruna RW 09",
+      handle: "@kt.rw09_perumahan",
+      color: "#0284c7",
+      time: "6 jam lalu",
+      tag: "Agenda Pekan",
+      text: "Warga RW 09 ramai nonton latihan sore dan patungan air mineral buat pemain. Terima kasih dukungannya buat seluruh skuad!",
+      likes: 26,
+      comments: 5
+    }
+  ];
+
+  function getActiveRwIssue() {
+    if (!state) return RW_ALL_ISSUES[0];
+    const idx = ((state.monthIdx || 0) + (state.weekInMonth || 1)) % RW_ALL_ISSUES.length;
+    return RW_ALL_ISSUES[idx];
+  }
+
+  function openAllRwIssuesModal() {
+    if (!state) return;
+    const featured = getActiveRwIssue();
+    const userRwLabel = state.userShortRw || "RW Kita";
+    const userIssueItem = {
+      id: "iss_user",
+      rw: userRwLabel,
+      title: `${userRwLabel} Matangkan Persiapan & Kas Skuad`,
+      summary: `Manajer ${state.managerName} mengawal kondisi fisik, moral (${state.morale}%), dan kas tim.`,
+      detail: `Di ${state.userTeamName}, karang taruna dan warga terus memantau kesiapan skuad (OVR ${getBaseSquadOverall().toFixed(1)}, stamina inti ${getAvgStarterStamina()}%) serta pengelolaan kas (${formatRp(state.cash)}).`,
+      impact: `Taktik aktif saat ini: ${TACTICS[state.tactic] ? TACTICS[state.tactic].short : state.tactic}.`
+    };
+    const allItems = [userIssueItem, ...RW_ALL_ISSUES];
+
+    showModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="font-size:14.5px;color:#fde047;">Issue Semua RW</h3>
+        <span class="badge">${allItems.length} RW</span>
+      </div>
+      <p style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+        Ringkasan isu & dinamika terkini dari seluruh RW sebelum & saat kompetisi berlangsung.
+      </p>
+
+      <div style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.45);border-radius:8px;padding:8px;margin-bottom:8px;">
+        <div style="font-size:9px;font-weight:900;color:#fde047;margin-bottom:2px;">ISSUE UTAMA PEKAN INI • ${featured.rw}</div>
+        <div style="font-size:12px;font-weight:800;color:#fff;margin-bottom:3px;">${featured.title}</div>
+        <div style="font-size:10.5px;color:#e2e8f0;line-height:1.38;margin-bottom:4px;">${featured.detail}</div>
+        <div style="font-size:9.5px;color:#6ee7b7;font-weight:700;">Dampak: ${featured.impact}</div>
+      </div>
+
+      <div style="max-height:215px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+        ${allItems
+          .map(
+            (it) => `
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="font-size:11px;color:#fde047;">${it.rw}</strong>
+              <span style="font-size:9px;color:var(--muted);">${it.summary}</span>
+            </div>
+            <div style="font-size:10.5px;color:#cbd5e1;line-height:1.35;margin-top:3px;">${it.title} — ${it.detail}</div>
+            <div style="font-size:9.5px;color:#34d399;margin-top:2px;">${it.impact}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+
+      <button type="button" class="btn" id="btnCloseRwIssuesModal">Tutup</button>
+    `);
+
+    document.getElementById("btnCloseRwIssuesModal").onclick = () => {
+      SFX.click();
+      closeModal();
+    };
+  }
+
+  function renderRwIssueBox() {
+    const issue = getActiveRwIssue();
+    return `
+      <div class="rw-issue-card" id="rwIssueBox" title="Klik untuk melihat keterangan lengkap issue semua RW">
+        <div class="rw-issue-top">
+          <span class="rw-issue-tag">ISSUE SEMUA RW • ${issue.rw}</span>
+          <span class="rw-issue-hint">Klik detail ›</span>
+        </div>
+        <div class="rw-issue-headline">${issue.title}</div>
+        <div class="rw-issue-sub">${issue.summary}</div>
+      </div>
+    `;
+  }
+
+  function renderFeed() {
+    const main = document.getElementById("mainContent");
+    const userRwLabel = state.userShortRw || "RW 04";
+    const userPost = {
+      id: "kt_user",
+      rw: userRwLabel,
+      account: `Karang Taruna ${userRwLabel}`,
+      handle: `@kt.${userRwLabel.toLowerCase().replace(/\s+/g, "")}`,
+      color: (state.userKit && state.userKit.primary) || "#10b981",
+      time: "Baru saja",
+      tag: "Markas Kita",
+      text: `Salam kompak dari Karang Taruna ${userRwLabel} (${state.userTeamName})! Moral tim ${state.morale}%, stamina inti ${getAvgStarterStamina()}%, siap gas terus di bawah arahan Manajer ${state.managerName}.`,
+      likes: 40,
+      comments: 11
+    };
+
+    const allPosts = [userPost, ...KARANG_TARUNA_FEED];
+    const rwFilters = ["ALL", userRwLabel, ...RIVALS.map((r) => r.shortName)];
+    const uniqueFilters = [...new Set(rwFilters)];
+    const filteredPosts =
+      activeFeedFilter === "ALL"
+        ? allPosts
+        : allPosts.filter((p) => p.rw === activeFeedFilter);
+
+    main.innerHTML = `
+      <div class="card card-grow">
+        <div class="card-title">
+          <span>Feed Karang Taruna Semua RW</span>
+          <span class="badge">${filteredPosts.length} Kiriman</span>
+        </div>
+
+        <div class="feed-filter-bar" id="feedFilterBar">
+          ${uniqueFilters
+            .map(
+              (flt) =>
+                `<button type="button" class="feed-chip ${activeFeedFilter === flt ? "active" : ""}" data-feed-flt="${flt}">${flt === "ALL" ? "Semua RW" : flt}</button>`
+            )
+            .join("")}
+        </div>
+
+        <div class="feed-scroll-list">
+          ${filteredPosts
+            .map((post) => {
+              const isLiked = Boolean(likedPostIds[post.id]);
+              const totalLikes = post.likes + (isLiked ? 1 : 0);
+              const initials = post.rw.replace("RW ", "R");
+              return `
+                <div class="kt-post-card">
+                  <div class="kt-post-header">
+                    <div class="kt-post-author">
+                      <div class="kt-avatar" style="background:${post.color};">${initials}</div>
+                      <div style="min-width:0;">
+                        <div style="font-size:11px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                          ${post.account} <span class="badge">${post.tag}</span>
+                        </div>
+                        <div style="font-size:9px;color:var(--muted);">${post.handle} • ${post.time}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="kt-post-body">${post.text}</div>
+                  <div class="kt-post-footer">
+                    <button type="button" class="kt-like-btn" data-like-post="${post.id}">
+                      ${isLiked ? "✓ Didukung" : "Dukung"} (${totalLikes})
+                    </button>
+                    <span>${post.comments} komentar warga</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll("[data-feed-flt]").forEach((btn) => {
+      btn.onclick = () => {
+        SFX.click();
+        activeFeedFilter = btn.getAttribute("data-feed-flt");
+        renderFeed();
+      };
+    });
+
+    document.querySelectorAll("[data-like-post]").forEach((btn) => {
+      btn.onclick = () => {
+        SFX.click();
+        const pid = btn.getAttribute("data-like-post");
+        likedPostIds[pid] = !likedPostIds[pid];
+        renderFeed();
+      };
+    });
+  }
+
   function syncBottomNavActive() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-tab") === currentTab);
@@ -4644,6 +5001,7 @@
     else if (currentTab === "squad") renderSquad();
     else if (currentTab === "bon") renderBon();
     else if (currentTab === "table") renderTable();
+    else if (currentTab === "feed") renderFeed();
   }
 
   document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -4656,6 +5014,20 @@
       render();
     };
   });
+
+  const mainEl = document.getElementById("mainContent");
+  if (mainEl && !mainEl._rwIssueDelegated) {
+    mainEl._rwIssueDelegated = true;
+    mainEl.addEventListener("click", (e) => {
+      const box = e.target && e.target.closest ? e.target.closest("#rwIssueBox") : null;
+      if (box && currentScene === "GAME" && currentTab === "home" && !liveMatch) {
+        e.preventDefault();
+        e.stopPropagation();
+        SFX.click();
+        openAllRwIssuesModal();
+      }
+    });
+  }
 
   const btnHdrSet = document.getElementById("btnHeaderSettings");
   if (btnHdrSet) {

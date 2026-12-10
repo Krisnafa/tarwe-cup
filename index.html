@@ -881,7 +881,7 @@
       background: var(--card);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 20;
     }
 
@@ -1339,6 +1339,174 @@
       pointer-events: none;
     }
 
+    /* Box Issue Semua RW & Tab Feed Karang Taruna */
+    .rw-issue-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 9px;
+      padding: 6px 8px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .rw-issue-card:hover {
+      border-color: #fde047;
+    }
+
+    .rw-issue-card:active {
+      transform: scale(0.99);
+    }
+
+    .rw-issue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .rw-issue-tag {
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(120, 53, 15, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .rw-issue-hint {
+      font-size: 8.5px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .rw-issue-headline {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rw-issue-sub {
+      font-size: 9px;
+      color: #cbd5e1;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feed-filter-bar {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .feed-chip {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .feed-chip.active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: var(--primary);
+    }
+
+    .feed-scroll-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 6px;
+    }
+
+    .kt-post-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .kt-post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kt-post-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .kt-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .kt-post-body {
+      font-size: 11px;
+      color: #e2e8f0;
+      line-height: 1.38;
+    }
+
+    .kt-post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(51, 65, 85, 0.7);
+      padding-top: 4px;
+    }
+
+    .kt-like-btn {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: #6ee7b7;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media (max-height: 700px) {
       #pitchCanvas { height: 124px; }
       header { padding: 6px 9px; }
@@ -1384,6 +1552,7 @@
       <button class="nav-btn" data-tab="squad">Skuad</button>
       <button class="nav-btn" data-tab="bon">Pemain Bon</button>
       <button class="nav-btn" data-tab="table">Bagan Cup</button>
+      <button class="nav-btn" data-tab="feed">Feed</button>
     </nav>
   </div>
 
