@@ -2448,7 +2448,7 @@
         : "padding:5px 7px;font-size:10px;";
 
     main.innerHTML = `
-      <div class="card card-grow" style="justify-content:space-between;overflow-y:auto;">
+      <div class="card card-grow" style="justify-content:flex-start;gap:4px;overflow-y:auto;">
         <div>
           <div class="cal-strip">
             <span><strong>${monthName} ${state.year}</strong> • ${isTourneyMonth ? "Babak " + stageShort : "Minggu ke-" + state.weekInMonth + "/4"}</span>
@@ -2497,7 +2497,7 @@
             <span>Upgrade Fasilitas Kampung</span>
             <span class="badge">${state.trophies.length} Trofi</span>
           </div>
-          <div class="facility-grid">
+          <div class="facility-grid" style="margin-bottom:4px;">
             <div class="fac-card">
               <div class="fac-title">Lapangan</div>
               <div class="fac-lvl">Lv.${state.facilities.pitch} (+Skill)</div>
@@ -2514,10 +2514,11 @@
               <button class="fac-btn" id="btnUpPos">Up ${formatRp(posCost)}</button>
             </div>
           </div>
+
+          ${renderSpandukIklanBox()}
         </div>
 
         <div>
-          ${renderSpandukIklanBox()}
           <div class="card-title" style="margin-bottom:4px;">
             <span>Aktivitas & Cari Dana (6 Opsi)</span>
             <span class="badge">${state.weeklyActivityLog.usedIds.length}/6</span>
